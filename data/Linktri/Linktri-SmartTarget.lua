@@ -48,15 +48,17 @@ function user_pretarget(spell, spellMap, eventArgs)
 	local t = spell.targets
 	if not t then return end
 
-	if st_has(t, 'Enemy') then
-		-- Offensive: only in swarm mode, so single-target fights keep instant <t>.
-		if state.SwarmTarget.value then
-			change_target('<stnpc>')
-		end
-	elseif st_has(t, 'Party') or st_has(t, 'Ally') or st_has(t, 'Player') then
+	-- Support is checked FIRST: Cure I-VI, Full Cure and Curing Waltz I-V can also target enemies
+	-- (they damage undead), so "can target Enemy" alone does not mean offensive.
+	if st_has(t, 'Party') or st_has(t, 'Ally') or st_has(t, 'Player') then
 		-- Support: engaged <t> is the mob, so let you pick a player instead.
 		if spell.target.type ~= 'SELF' and spell.target.type ~= 'PLAYER' then
 			change_target('<stpc>')
+		end
+	elseif st_has(t, 'Enemy') then
+		-- Offensive: only in swarm mode, so single-target fights keep instant <t>.
+		if state.SwarmTarget.value then
+			change_target('<stnpc>')
 		end
 	end
 	-- Self-only (no Enemy/Party/Ally/Player): leave alone.
