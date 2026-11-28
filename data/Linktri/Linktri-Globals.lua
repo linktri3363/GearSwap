@@ -289,3 +289,6 @@ function user_self_command(commandArgs, eventArgs)
 		eventArgs.handled = true
 	end
 end
+
+-- LINKTRI 2026-11-28: engaged <t> -> <stpc> (support) / <stnpc> (SwarmTarget, Ctrl+Alt+S). Comment out to roll back.
+include('Linktri-SmartTarget.lua')
