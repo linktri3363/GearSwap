@@ -579,7 +579,7 @@ function init_gear_sets()
     sets.weapons.Ranged = {main = "Gleti's Knife", sub = "Nusku Shield", range = "Fomalhaut"} -- Nusku Shield: R.Acc/R.Atk+20
     sets.weapons.Leaden = {main = "Tauret", sub = "Nusku Shield", range = "Fomalhaut"}        -- Tauret: MAB+16, Magic Damage+217
     sets.weapons.DualLeaden = {main = "Tauret", sub = "Gleti's Knife", range = "Fomalhaut"}
-    -- original weapon sets (Rostam, Fomalhaut, Ataktos, Blurred Knife +1, Atoyac, Kustawi +1 are not owned):
+    -- original weapon sets (Rostam, Ataktos, Blurred Knife +1, Atoyac, Kustawi +1 are not owned):
     -- sets.weapons.Default = {main = "Naegling", sub = "Nusku Shield", range = "Fomalhaut"}
     -- sets.weapons.Ranged = {main = "Rostam", sub = "Nusku Shield", range = "Fomalhaut"}
     -- sets.weapons.Evisceration = {main = "Tauret", sub = "Nusku Shield", range = "Ataktos"}
