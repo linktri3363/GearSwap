@@ -6,7 +6,7 @@ near_porter = false
 -- and referenced ~80 unowned items (Rostam, Fomalhaut, Ataktos, every Camulus's Mantle, Luzaf's Ring,
 -- Comm. Charm +2, Regal gear, Fotia, Laksa. +3, Meghanada, Carmine, Adhemar Jacket, ...). Each changed
 -- line keeps its original in a comment.
--- Roles: Phantom Roll support (Compensator + Lanun/Chasseur's), ranged damage (Vanir Gun) and Savage Blade
+-- Roles: Phantom Roll support (Compensator + Lanun/Chasseur's), ranged damage (Fomalhaut, 2026-11-29; was Vanir Gun) and Savage Blade
 -- melee (Naegling). Death Penalty is in progress - add it to the weapon sets once it's finished.
 -- Snapshot available from gear: Ikenga's Hat 6 + Vest 9 + Clogs 5, Lanun Gants +3 13, Lanun Trews +3 10,
 -- Crepuscular Ring 3 = 46% (cap 70% including Flurry). (2026-11-10: was 41% with Lanun Gants +1 / Chas. Culottes +3.)
@@ -21,7 +21,7 @@ function user_job_setup()
     state.IdleMode:options("Normal", "PDT", "Refresh")
     state.HybridMode:options("Normal", "DT")
     state.ExtraMeleeMode = M {["description"] = "Extra Melee Mode", "None", "DWMax"}
-    -- LINKTRI: weapon list rebuilt around owned weapons (Naegling, Tauret, Gleti's Knife, Nusku Shield, Vanir Gun).
+    -- LINKTRI: weapon list rebuilt around owned weapons (Naegling, Tauret, Gleti's Knife, Nusku Shield, Fomalhaut; was Vanir Gun).
     -- original: "Default","Ranged","Savage","Evisceration","DualWeapons","DualSavageWeapons","DualEvisceration",
     --           "DualLeadenRanged","DualLeadenMelee","DualAeolian","DualLeadenMeleeAcc","DualRanged","DualProcWeapons","None"
     state.Weapons:options(
@@ -34,9 +34,9 @@ function user_job_setup()
     )
     state.CompensatorMode:options("Always", "300", "1000", "Never")
 
-    gear.RAbullet = "Voluspa Bullet" -- LINKTRI 2026-10-31: R.Acc/R.Atk+20, DMG 270 (original: "Eminent Bullet")
-    gear.WSbullet = "Voluspa Bullet" -- LINKTRI 2026-10-31 (original: "Eminent Bullet")
-    gear.MAbullet = "Voluspa Bullet" -- LINKTRI 2026-10-31 (was "Eminent Bullet"; original: "Orichalc. Bullet", not owned)
+    gear.RAbullet = "Chrono Bullet" -- LINKTRI 2026-11-29: DMG 300, R.Acc/R.Atk+20, refilled by Fomalhaut/Chr. Bul. Pouch (was "Voluspa Bullet"; original: "Eminent Bullet")
+    gear.WSbullet = "Chrono Bullet" -- LINKTRI 2026-11-29 (was "Voluspa Bullet"; original: "Eminent Bullet")
+    gear.MAbullet = "Chrono Bullet" -- LINKTRI 2026-11-29 (was "Voluspa Bullet"; original: "Orichalc. Bullet", not owned)
     gear.QDbullet = "Eminent Bullet" -- LINKTRI: original: "Animikii Bullet" (not owned). Quick Draw uses up one of these.
     options.ammo_warning_limit = 15
     --Ikenga_vest_bonus = 190  -- It is 190 at R20. Uncomment if you need to manually adjust because you are using below R20
@@ -483,7 +483,8 @@ function init_gear_sets()
 
     -- Resting sets
     sets.resting = {}
-    -- sets.BulletPouch = {waist = "Chr. Bul. Pouch"} -- LINKTRI: not owned
+    -- LINKTRI 2026-11-29: Chr. Bul. Pouch now owned. Sel refills Chrono Bullets on its own (AutoAmmoMode, below 98):
+    -- it uses Fomalhaut first, then the pouch. No set needed.
 
     -- Idle sets
     sets.idle = {
@@ -571,12 +572,13 @@ function init_gear_sets()
 
     -- Weapons sets
     -- LINKTRI: rebuilt around owned weapons. Naegling and Tauret ride in PorterPacker's COR list.
-    -- Vanir Gun is the shooting gun (Compensator comes in for rolls through CompensatorMode).
-    sets.weapons.Savage = {main = "Naegling", sub = "Nusku Shield", range = "Vanir Gun"}
-    sets.weapons.DualSavage = {main = "Naegling", sub = "Gleti's Knife", range = "Vanir Gun"}
-    sets.weapons.Ranged = {main = "Gleti's Knife", sub = "Nusku Shield", range = "Vanir Gun"} -- Nusku Shield: R.Acc/R.Atk+20
-    sets.weapons.Leaden = {main = "Tauret", sub = "Nusku Shield", range = "Vanir Gun"}        -- Tauret: MAB+16, Magic Damage+217
-    sets.weapons.DualLeaden = {main = "Tauret", sub = "Gleti's Knife", range = "Vanir Gun"}
+    -- Fomalhaut is the gun (Compensator comes in for rolls through CompensatorMode). Sel adds its TP Bonus+500
+    -- to ranged WS for the Moonshade/MaxTP logic. Every range below was "Vanir Gun" before 2026-11-29.
+    sets.weapons.Savage = {main = "Naegling", sub = "Nusku Shield", range = "Fomalhaut"}
+    sets.weapons.DualSavage = {main = "Naegling", sub = "Gleti's Knife", range = "Fomalhaut"}
+    sets.weapons.Ranged = {main = "Gleti's Knife", sub = "Nusku Shield", range = "Fomalhaut"} -- Nusku Shield: R.Acc/R.Atk+20
+    sets.weapons.Leaden = {main = "Tauret", sub = "Nusku Shield", range = "Fomalhaut"}        -- Tauret: MAB+16, Magic Damage+217
+    sets.weapons.DualLeaden = {main = "Tauret", sub = "Gleti's Knife", range = "Fomalhaut"}
     -- original weapon sets (Rostam, Fomalhaut, Ataktos, Blurred Knife +1, Atoyac, Kustawi +1 are not owned):
     -- sets.weapons.Default = {main = "Naegling", sub = "Nusku Shield", range = "Fomalhaut"}
     -- sets.weapons.Ranged = {main = "Rostam", sub = "Nusku Shield", range = "Fomalhaut"}
