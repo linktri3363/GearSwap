@@ -292,3 +292,7 @@ end
 
 -- LINKTRI 2026-11-28: engaged <t> -> <stpc> (support) / <stnpc> (SwarmTarget, Ctrl+Alt+S). Comment out to roll back.
 include('Linktri-SmartTarget.lua')
+
+-- LINKTRI 2026-11-29: EB2 GearSwap adapter (pDIF auto-swap: PDL pieces on capped weapon skills).
+-- Does nothing until //eb gs install puts EB2-GearSwap.lua in GearSwap\libs. Comment out to roll back.
+if gearswap.pathsearch({'EB2-GearSwap.lua'}) then include('EB2-GearSwap.lua') end
