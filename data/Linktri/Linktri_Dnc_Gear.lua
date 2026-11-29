@@ -562,6 +562,36 @@ function init_gear_sets()
 
     sets.precast.WS["Aeolian Edge"].TH = set_combine(sets.precast.WS["Aeolian Edge"], sets.TreasureHunter)
 
+    -- LINKTRI 2026-11-29: PDL sets for EB2 pDIF auto-swap (EB2-GearSwap.lua, included from Linktri-Globals).
+    -- When EB2 says your hits on the target are capped (//eb pdif autoswap on), these pieces go on TOP of the
+    -- weapon skill set chosen above. Capped = extra Attack/WSD-for-Attack is wasted; PDL raises the cap.
+    -- Gear PDL multiplies the whole pDIF cap (BG-Wiki). Sortie earring stays in ear2 (not touched here).
+    --   Etoile Gorget +2 PDL+10% · Macu. Earring +1 PDL+8% (already ear2) · Maculele Tights +3 PDL+10%
+    --   Ephramad's Ring PDL+10% · Crepuscular Pebble PDL+3% · Gleti's PDL 5-9% per piece
+    -- Every weapon skill not listed below gets the general pieces:
+    sets.PDL = {
+        neck = "Etoile Gorget +2",          -- PDL+10% (replaces Asperity Necklace / other necks)
+        ring1 = "Ephramad's Ring",          -- PDL+10% (replaces Ilabrat Ring)
+    }
+    -- Single-hit WSD weapon skills: the WSD pieces lose less than PDL gains once capped
+    sets.PDL["Rudra's Storm"] = {
+        ammo = "Crepuscular Pebble",        -- PDL+3% vs Oshasha's WSD+3% (small gain when capped)
+        legs = "Maculele Tights +3",        -- PDL+10% vs Nyame Flanchard WSD+11%
+    }
+    sets.PDL["Shark Bite"] = sets.PDL["Rudra's Storm"]
+    sets.PDL["Ruthless Stroke"] = {
+        ammo = "Crepuscular Pebble",        -- vs Oshasha's Treatise
+        legs = "Maculele Tights +3",        -- vs Horos Tights +4
+    }
+    -- Multi-hit: WSD only boosts the first hit, PDL boosts every hit
+    sets.PDL["Pyrrhic Kleos"] = {
+        legs = "Maculele Tights +3",        -- vs Nyame Flanchard
+    }
+    sets.PDL["Exenterator"] = {}            -- general pieces only (legs already Maculele Tights +3)
+    sets.PDL["Evisceration"] = {}           -- general pieces only (already full Gleti's)
+    -- Magical weapon skill: PDL does nothing
+    sets.PDL["Aeolian Edge"] = false
+
     -- Enhanced TP-based swapping sets
     sets.MaxTP = {
         ear1 = "Sherida Earring",
@@ -944,6 +974,17 @@ end
 -- user_job_post_precast worked around that; Sel's version now covers it (and Aeneas) directly.
 -- Also removed unused get_tp_threshold / get_custom_tp_set (never called) and check_party_buffs.
 
+-- LINKTRI 2026-11-29: EB2 pDIF auto-swap filter (see EB2-GearSwap.lua). With Saber Dance up, keep the
+-- legs the weapon skill set chose (Horos Tights +4 for Rudra's Storm, Step 4 below) instead of PDL legs.
+function eb2_pdl_filter(spell, set)
+    if state.Buff['Saber Dance'] and set.legs then
+        local s = set_combine(set, {})
+        s.legs = nil
+        return s
+    end
+    return set
+end
+
 -- ======================================================================
 -- JOB POST PRECAST - Content-aware WS gear optimization
 -- Overrides DNC.lua's job_post_precast (gear file loads after). Replicates DNC.lua's
@@ -982,7 +1023,11 @@ function job_post_precast(spell, spellMap, eventArgs)
 
     -- Step 3: ContentMode-aware PDL swaps for high-buff content (Odyssey/Sortie),
     -- where attack is high enough to hit the pDIF cap.
-    if is_high_buff_situation() then
+    -- LINKTRI 2026-11-29: now a FALLBACK. When EB2 has a pDIF verdict for this target, EB2 decides
+    -- (sets.PDL above via EB2-GearSwap.lua); this only runs when EB2 has no verdict (not loaded,
+    -- autoswap off, or still counting hits).
+    local eb2_decides = EB2GS and EB2GS.pdif_decided and EB2GS.pdif_decided(spell)
+    if is_high_buff_situation() and not eb2_decides then
         -- All WSs: Ephramad's Ring in ring1 for PDL+10% (Climactic Flourish set only touches head)
         equip({ring1 = "Ephramad's Ring"})
 
