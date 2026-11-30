@@ -3,9 +3,9 @@ near_porter = false
 -- ======================================================================================================
 -- LINKTRI REBUILD 2026-10-30: every set below rebuilt from the Oct 30 RNG inventory export (plus Arcadian
 -- Socks +1, owned but missing from the export). The previous version was Selindrile's template and
--- referenced ~55 unowned items (Fomalhaut, Kustawi, every Belenus's Cape, Regal Ring, Fotia, Orion +3,
+-- referenced ~55 unowned items (Kustawi, every Belenus's Cape, Regal Ring, Fotia, Orion +3,
 -- Carmine, Adhemar Jacket, Iskur, Yemaya, ...). Each changed set keeps its original in a comment.
--- Weapons: Vanir Gun, Gleti's Crossbow, Hangaku-no-Yumi and Ullr, with Gleti's Knife / Nusku Shield.
+-- Weapons: Fomalhaut (2026-11-29; was Vanir Gun), Gleti's Crossbow, Hangaku-no-Yumi and Ullr, with Gleti's Knife / Nusku Shield.
 -- Snapshot: Amini Gapette +3 9 + Ikenga's Vest 9 + Ikenga's Gloves 7 + Ikenga's Trousers 8 + Meg. Jam. +2 10
 -- + Crepuscular Ring 3 = 46% from gear (cap 70% including Flurry).
 -- ======================================================================================================
@@ -25,13 +25,15 @@ function user_job_setup()
 
 	-- original: WeaponType = {['Fail-Not'] = "Bow", ['Fomalhaut'] = "Gun", ['Ataktos'] = "Gun"}
 	-- (RNG.lua reads the weapon type from the game data, so this table is informational.)
-	WeaponType =  {['Vanir Gun'] = "Gun",
+	WeaponType =  {['Fomalhaut'] = "Gun",
+	               ['Vanir Gun'] = "Gun",
 	               ['Gleti\'s Crossbow'] = "Crossbow",
 	               ['Hangaku-no-Yumi'] = "Bow",
 	               ['Ullr'] = "Bow",
 	               }
 
 -- LINKTRI 2026-10-31: Voluspa Arrow / Bolt / Bullet (all R.Acc/R.Atk+20; DMG 105 / 132 / 270).
+-- LINKTRI 2026-11-29: Gun now uses Chrono Bullet (DMG 300, R.Acc/R.Atk+20), refilled by Fomalhaut / Chr. Bul. Pouch.
 -- Hauksbok "Unlimited" entries only equip if you own them.
 DefaultAmmo = {
     ['Bow'] = {
@@ -45,11 +47,11 @@ DefaultAmmo = {
         ['MagicAccUnlimited'] = "Hauksbok Arrow"
     },
     ['Gun'] = {
-        ['Default'] = "Voluspa Bullet",  -- was "Eminent Bullet"
-        ['WS'] = "Voluspa Bullet",  -- was "Eminent Bullet"
-        ['Acc'] = "Voluspa Bullet",  -- was "Eminent Bullet"
-        ['Magic'] = "Voluspa Bullet",  -- was "Eminent Bullet"
-        ['MagicAcc'] = "Voluspa Bullet",  -- was "Eminent Bullet"
+        ['Default'] = "Chrono Bullet",  -- was "Voluspa Bullet" (originally "Eminent Bullet")
+        ['WS'] = "Chrono Bullet",  -- was "Voluspa Bullet" (originally "Eminent Bullet")
+        ['Acc'] = "Chrono Bullet",  -- was "Voluspa Bullet" (originally "Eminent Bullet")
+        ['Magic'] = "Chrono Bullet",  -- was "Voluspa Bullet" (originally "Eminent Bullet")
+        ['MagicAcc'] = "Chrono Bullet",  -- was "Voluspa Bullet" (originally "Eminent Bullet")
         ['Unlimited'] = "Hauksbok Bullet",
         ['MagicUnlimited'] = "Hauksbok Bullet",
         ['MagicAccUnlimited'] = "Hauksbok Bullet" -- original: "Animikii Bullet" (not owned)
@@ -278,20 +280,21 @@ function init_gear_sets()
     sets.Kiting = {ring2="Shneddick Ring +1"} -- original: legs="Carmine Cuisses +1" (not owned)
 	sets.DayIdle = {}
 	sets.NightIdle = {}
-	-- sets.BulletPouch = {waist="Chr. Bul. Pouch"} -- LINKTRI: not owned
+	-- LINKTRI 2026-11-29: Chr. Bul. Pouch now owned. Sel refills Chrono Bullets on its own (AutoAmmoMode, below 98):
+	-- it uses Fomalhaut first, then the pouch. No set needed.
 
 	-- Weapons sets
 	-- LINKTRI: rebuilt around owned weapons. Melee hand: Gleti's Knife + Nusku Shield (R.Acc/R.Atk+20, Store TP+3).
 	-- Magic: Malevolence (MAB+34, Magic Damage+118) with Vampirism as the dual-wield partner (/NIN or /DNC).
-	sets.weapons.Gun = {main="Gleti's Knife",sub="Nusku Shield",range="Vanir Gun"}
+	sets.weapons.Gun = {main="Gleti's Knife",sub="Nusku Shield",range="Fomalhaut"} -- was Vanir Gun
 	sets.weapons.Crossbow = {main="Gleti's Knife",sub="Nusku Shield",range="Gleti's Crossbow"}
 	sets.weapons.Bow = {main="Gleti's Knife",sub="Nusku Shield",range="Hangaku-no-Yumi"}
 	sets.weapons.Ullr = {main="Gleti's Knife",sub="Nusku Shield",range="Ullr"}
-	sets.weapons.MagicGun = {main="Malevolence",sub="Nusku Shield",range="Vanir Gun"}
-	sets.weapons.DualMagicGun = {main="Malevolence",sub="Vampirism",range="Vanir Gun"}
+	sets.weapons.MagicGun = {main="Malevolence",sub="Nusku Shield",range="Fomalhaut"} -- was Vanir Gun
+	sets.weapons.DualMagicGun = {main="Malevolence",sub="Vampirism",range="Fomalhaut"} -- was Vanir Gun
 	-- LINKTRI 2026-11-02: Savage Blade melee (needs /NIN or /DNC; Sel skips "Dual" sets when you can't dual wield)
 	sets.weapons.DualSavage = {main="Naegling",sub="Gleti's Knife",range="Gleti's Crossbow"}
-	-- original weapon sets (Kustawi +1, Kustawi, Fomalhaut, Blurred Knife +1, Naegling, Tauret are not in your RNG inventory):
+	-- original weapon sets (Kustawi +1, Kustawi, Blurred Knife +1, Naegling, Tauret are not in your RNG inventory):
 	-- sets.weapons.Default = {main="Kustawi +1",sub="Nusku Shield",range="Fomalhaut"}
 	-- sets.weapons.DualWeapons = {main="Kustawi +1",sub="Kustawi",range="Fomalhaut"}
 	-- sets.weapons.DualSavageWeapons = {main="Naegling",sub="Blurred Knife +1",range="Fomalhaut"}
