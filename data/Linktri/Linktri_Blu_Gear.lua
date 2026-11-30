@@ -450,7 +450,7 @@ sets.weapons.Naegbron = {
         neck="Voltsurge Torque",
         ear1="Etiolation Earring", -- original: "Enchntr. Earring +1" (not owned)
         ear2="Loquac. Earring",
-        body="Assim. Jubbah +2",
+        body="Assim. Jubbah +3", -- 2026-11-30: was "Assim. Jubbah +2"
         hands="Assim. Bazu. +2",
         ring1="Kishar Ring",
         ring2="Lebeche Ring",
@@ -478,12 +478,12 @@ sets.weapons.Naegbron = {
 
     -- LINKTRI 2026-11-01: Diamondhide, Magic Barrier, Occultation, Plasma Charge and Reactor Cool scale with
     -- Blue Magic skill (BLU.lua maps them to SkillBasedBuff; this set didn't exist, so they fell back to the base set).
-    -- Skill: Luh. Keffiyeh +3 17, Assim. Jubbah +2 22, Hashi. Earring +1 11, Stikini x2 10, Cornflower Cape 5,
-    -- Hashishin Tayt +3 33, Luhlaza Charuqs +3 12 = +110.
+    -- Skill: Luh. Keffiyeh +3 17, Assim. Jubbah +3 24, Hashi. Earring +1 11, Stikini x2 10, Cornflower Cape 5,
+    -- Hashishin Tayt +3 33, Luhlaza Charuqs +3 12 = +112.
     sets.midcast['Blue Magic'].SkillBasedBuff = set_combine(sets.midcast['Blue Magic'].Buff, {
         head="Luh. Keffiyeh +3", -- LINKTRI 2026-11-02: original: "Luh. Keffiyeh +1"
         ear2="Hashi. Earring +1",
-        body="Assim. Jubbah +2",
+        body="Assim. Jubbah +3", -- 2026-11-30: was "Assim. Jubbah +2"
         ring1="Stikini Ring",
         ring2="Stikini Ring",
         back="Cornflower Cape",
