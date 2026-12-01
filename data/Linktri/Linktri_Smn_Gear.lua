@@ -123,7 +123,7 @@ function init_gear_sets()
         head="Beckoner's Horn +3",          -- MP+154
         neck="Adad Amulet",ear1="C. Palug Earring",
         ear2="Etiolation Earring",          -- MP+50
-        body="Con. Doublet +2",             -- MP+201  -- LINKTRI 2026-11-04: original: "Beck. Doublet +3" (MP+171)
+        body="Con. Doublet +3",             -- MP+211  -- 2026-12-01: was Con. Doublet +2; original: "Beck. Doublet +3" (MP+171)
         hands="Beck. Bracers +3",           -- MP+114
         ring1="Mephitas's Ring",ring2="Stikini Ring",
         back="Conveyance Cape",waist="Regal Belt",
