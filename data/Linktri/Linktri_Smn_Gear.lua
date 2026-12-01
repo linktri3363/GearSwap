@@ -1,7 +1,7 @@
 near_porter = false
 
 -- LINKTRI (2026-10-20) SMN audit notes:
---   * Owned: full Beckoner's +3, Glyphic +3 and Convoker's +2 sets (Convoker's +2 since 2026-11-04; was +1). Every "Beckoner's +1" slot (not owned) was
+--   * Owned: full Beckoner's +3, Glyphic +3 and Convoker's sets (Convoker's +2 since 2026-11-04; Doublet/Horn/Bracers +3 since 2026-12-01). Every "Beckoner's +1" slot (not owned) was
 --     re-evaluated: kept as the +3 piece where that piece is right for the set, otherwise the best owned piece.
 --     Items replaced keep an "original:" comment.
 --   * Fixed sides to avoid "Failed to equip" mirror swaps:
@@ -386,12 +386,12 @@ function init_gear_sets()
                                    -- The avatar-engaged gear is sets.AvatarEngaged below, applied in Normal idle only.
 
     -- LINKTRI 2026-11-04: avatar meleeing while you stand back (you idle, avatar engaged, IdleMode Normal, no F10/F11
-    -- defense mode). Avatar Double Attack +5 (Bracers) +15% (Glyphic Doublet) +4% (Incarnation), crit +20%, Store TP +5.
+    -- defense mode). Avatar Double Attack +10 (Convo. Bracers +3) +15% (Glyphic Doublet) +4% (Incarnation), crit +20%, Store TP +5.
     -- Perpetuation stays covered: Glyphic Doublet -6 + Beck. Pigaches +3 -9 = -15. Costs Refresh 1-2 (Assid. Pants)
     -- and DT 24% (Bunzi's Gloves 8, Beck. Doublet 13, Regal Belt 3): about -35% DT while it's on.
     sets.AvatarEngaged = {
         body={name="Glyphic Doublet +3", augments={'Reduces Sp. "Blood Pact" MP cost',}},
-        hands="Convo. Bracers +2",
+        hands="Convo. Bracers +3",  -- 2026-12-01: avatar Double Attack +10 (was Convo. Bracers +2, +5)
         waist="Incarnation Sash",
         legs="Convo. Spats +2"}
 
