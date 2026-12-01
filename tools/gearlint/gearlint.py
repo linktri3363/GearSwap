@@ -124,7 +124,9 @@ def load_items(res_dir):
         for key in ('en', 'enl'):
             n = it[key]
             if n:
-                by_name.setdefault(n.lower(), info)
+                lst = by_name.setdefault(n.lower(), [])
+                if info not in lst:
+                    lst.append(info)   # some names have several IDs (relic/mythic/empyrean/aeonic/prime stages)
     return by_name
 
 
@@ -228,14 +230,15 @@ def lint_job(job, gear_file, items_file, items_db):
                 continue
             if name.lower() in ('empty', ''):
                 continue
-            it = items_db.get(name.lower())
+            lst = items_db.get(name.lower())
+            it = lst[0] if lst else None
             if not it:
                 findings.append(('unknown-item', path, slot, name, 'no item has this name (typo or wrong abbreviation?)'))
                 continue
             sid = SLOTS[slot]
-            if it['jobs'] and not (it['jobs'] & jobbit):
+            if not any((not x['jobs']) or (x['jobs'] & jobbit) for x in lst):
                 findings.append(('wrong-job', path, slot, name, f'{job} cannot equip this'))
-            if it['slots'] and not (it['slots'] & (1 << sid)):
+            if not any((not x['slots']) or (x['slots'] & (1 << sid)) for x in lst):
                 ok_slots = [SLOT_NAME[i] for i in range(16) if it['slots'] & (1 << i)]
                 findings.append(('wrong-slot', path, slot, name, 'goes in ' + '/'.join(ok_slots)))
             if it['flags'] & RARE:
