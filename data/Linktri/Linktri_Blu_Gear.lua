@@ -317,7 +317,7 @@ sets.weapons.Naegbron = {
     -- Blue Magic Skill for learning spells
     sets.midcast['Blue Magic'] = sets.midcast['Blue Magic'] or {}
     sets.midcast['Blue Magic'].Learning = {
-        hands="Assim. Bazu. +2"
+        hands="Assim. Bazu. +3" -- 2026-11-30: was +2
     }
 
     -- Physical Blue Magic
@@ -451,7 +451,7 @@ sets.weapons.Naegbron = {
         ear1="Etiolation Earring", -- original: "Enchntr. Earring +1" (not owned)
         ear2="Loquac. Earring",
         body="Assim. Jubbah +3", -- 2026-11-30: was "Assim. Jubbah +2"
-        hands="Assim. Bazu. +2",
+        hands="Assim. Bazu. +3", -- 2026-11-30: was +2
         ring1="Kishar Ring",
         ring2="Lebeche Ring",
         back="Perimede Cape",
@@ -899,8 +899,8 @@ sets.weapons.Naegbron = {
 
     -- Special sets
 
-    sets.buff['Burst Affinity'] = {legs="Assim. Shalwar +2", feet="Hashi. Basmak +3"}
-    sets.buff['Chain Affinity'] = {feet="Assim. Charuqs +2"}  -- original: +1 (you own the +2)
+    sets.buff['Burst Affinity'] = {legs="Assim. Shalwar +3", feet="Hashi. Basmak +3"} -- 2026-11-30: legs was "Assim. Shalwar +2"
+    sets.buff['Chain Affinity'] = {feet="Assim. Charuqs +3"}  -- Chain Affinity+24, Skillchain Bonus+10 (2026-11-30: was +2; original: +1)
     sets.buff.Convergence = {head="Luh. Keffiyeh +3"} -- LINKTRI 2026-11-02: original: "Luh. Keffiyeh +1"
     sets.buff.Diffusion = {feet="Luhlaza Charuqs +3"} -- LINKTRI 2026-11-01: original: "Luhlaza Charuqs +1"
     -- LINKTRI 2026-11-01: Azure Lore had no set. Luh. Bazubands +3 (enhances Azure Lore).
@@ -908,13 +908,13 @@ sets.weapons.Naegbron = {
     sets.buff.Efflux = {back=gear.nuke_jse_back, legs="Hashishin Tayt +3"}  -- any Rosmerta's Cape has Efflux TP Bonus +250; original back: gear.stp_jse_back
 
     -- Learning Mode set
-    sets.Learning = {hands="Assim. Bazu. +2"}
+    sets.Learning = {hands="Assim. Bazu. +3"} -- 2026-11-30: was +2
 
     -- Magic Burst set
     sets.MagicBurst = {
         -- body="Samnuha Coat", -- LINKTRI 2026-11-02: removed; Hashishin Mintan +3 (MAB+54) out-damages its MB II+8
         -- hands="Amalric Gages +1", -- removed: not owned
-        -- legs="Assim. Shalwar +2", -- LINKTRI 2026-11-02: removed; Hashishin Tayt +3 (MAB+53) out-damages its MB+5
+        -- legs="Assim. Shalwar +3", -- LINKTRI 2026-11-02: removed; Hashishin Tayt +3 (MAB+53) still out-damages the +3's MB+10
         ring1="Jhakri Ring", -- original: "Mujin Band" (not owned)
         -- ring2="Locus Ring", -- removed: not owned
     }
