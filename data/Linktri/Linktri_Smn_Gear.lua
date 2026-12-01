@@ -279,11 +279,12 @@ function init_gear_sets()
     --   Gelos Earring (not owned), Chironic Gloves (SMN can't equip), Conveyance Cape
     sets.midcast.Pet.MagicalBloodPactRage = {main="Espiritus",sub="Umbra Strap",ammo={name="Epitaph", augments={'Path: A'}},
         head={name="Glyphic Horn +3", augments={'Enhances "Astral Flow" effect',}},neck="Adad Amulet",ear1="Lugalbanda Earring",ear2="Beck. Earring +1",
-        body="Beck. Doublet +3",hands="Beck. Bracers +3",ring1="Stikini Ring",ring2="Stikini Ring",
+        body="Udug Jacket",hands="Beck. Bracers +3",ring1="Stikini Ring",ring2="Stikini Ring", -- LINKTRI 2026-12-01: Udug avatar MAB+45 M.Acc+45 (was "Beck. Doublet +3")
         back=gear.magic_jse_back,waist="Regal Belt",legs={name="Enticer's Pants", augments={'MP+50','Pet: Accuracy+15 Pet: Rng. Acc.+15','Pet: Mag. Acc.+15','Pet: Damage taken -5%'}},feet="Beck. Pigaches +3"}
 
     -- Resistant mode: avatar Magic Accuracy. original: {head="Beckoner's Horn +1",feet="Beck. Pigaches +1"} (not owned)
-    sets.midcast.Pet.MagicalBloodPactRage.Acc = {head="Beckoner's Horn +3",legs="Beck. Spats +3"}
+    -- LINKTRI 2026-12-01: + Beck. Doublet +3 body (avatar M.Acc+64) now that the normal set uses Udug Jacket.
+    sets.midcast.Pet.MagicalBloodPactRage.Acc = {head="Beckoner's Horn +3",body="Beck. Doublet +3",legs="Beck. Spats +3"}
 
     -- Spirits cast magic spells, which can be identified in standard ways.
 
@@ -302,12 +303,18 @@ function init_gear_sets()
     sets.midcast.Pet['Flaming Crush'].Acc = set_combine(sets.midcast.Pet.MagicalBloodPactRage.Acc, {})
 
     -- original: each of these = Physical set with Enticer's Pants legs (now in the Physical set itself)
-    sets.midcast.Pet['Mountain Buster'] = set_combine(sets.midcast.Pet.PhysicalBloodPactRage, {})
+    -- LINKTRI 2026-12-01: single-hit physical pacts (Mountain Buster, Rock Buster, Crescent Fang, Spinning Dive) use
+    -- Con. Doublet +3 (Blood Pact damage +16, avatar Acc+45): Glyphic Doublet's avatar Double Attack only helps
+    -- multi-hit pacts. Resistant mode still swaps in Beck. Doublet +3 (avatar Acc+64) through the .Acc sets.
+    sets.midcast.Pet.SingleHitPhysical = set_combine(sets.midcast.Pet.PhysicalBloodPactRage, {body="Con. Doublet +3"})
+    sets.midcast.Pet['Mountain Buster'] = set_combine(sets.midcast.Pet.SingleHitPhysical, {})
     sets.midcast.Pet['Mountain Buster'].Acc = set_combine(sets.midcast.Pet.PhysicalBloodPactRage.Acc, {})
-    sets.midcast.Pet['Rock Buster'] = set_combine(sets.midcast.Pet.PhysicalBloodPactRage, {})
+    sets.midcast.Pet['Rock Buster'] = set_combine(sets.midcast.Pet.SingleHitPhysical, {})
     sets.midcast.Pet['Rock Buster'].Acc = set_combine(sets.midcast.Pet.PhysicalBloodPactRage.Acc, {})
-    sets.midcast.Pet['Crescent Fang'] = set_combine(sets.midcast.Pet.PhysicalBloodPactRage, {})
+    sets.midcast.Pet['Crescent Fang'] = set_combine(sets.midcast.Pet.SingleHitPhysical, {})
     sets.midcast.Pet['Crescent Fang'].Acc = set_combine(sets.midcast.Pet.PhysicalBloodPactRage.Acc, {})
+    sets.midcast.Pet['Spinning Dive'] = set_combine(sets.midcast.Pet.SingleHitPhysical, {})
+    sets.midcast.Pet['Spinning Dive'].Acc = set_combine(sets.midcast.Pet.PhysicalBloodPactRage.Acc, {})
     sets.midcast.Pet['Eclipse Bite'] = set_combine(sets.midcast.Pet.PhysicalBloodPactRage, {})
     sets.midcast.Pet['Eclipse Bite'].Acc = set_combine(sets.midcast.Pet.PhysicalBloodPactRage.Acc, {})
     sets.midcast.Pet['Blindside'] = set_combine(sets.midcast.Pet.PhysicalBloodPactRage, {})
