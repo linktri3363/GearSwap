@@ -17,11 +17,25 @@ wrong slot doesn't cause an error. The set just ends up weaker than you think. G
 | dt-ring | Defending Ring is used without Murky Ring (house rule). |
 | unresolved | GearLint couldn't follow the code that builds this piece (info only). |
 
-## Where to see results
+## In game
 
-Every time you push a change to `data/Linktri`, GitHub runs it on its own.
-Open the repo on GitHub, click **Actions**, click **GearLint**, then open the newest run.
-The report is on that page. A finding never blocks or fails anything.
+A few seconds after a job loads, GearLint checks your sets and prints a short red warning in chat
+if something is wrong. It prints nothing when everything is fine.
+
+- `//gs c gearlint` checks now and lists everything (says "clean" if nothing is wrong).
+- `//gs c gearlint owned` lists set pieces that aren't in any bag you can reach (on a slip or a mule).
+
+To turn it off, put `--` in front of the `include('Linktri-GearLint.lua')` line in Linktri-Globals.lua.
+
+## On GitHub
+
+Every time you push a change to `data/Linktri`, GitHub runs GearLint on its own. Your change always goes through.
+
+- **Broken code** (GearSwap can't load the file): the run fails with a red X and GitHub emails you.
+- **Gear problems:** GearLint opens an issue called "GearLint: gear problems found" on the repo's
+  Issues tab, so you get notified. It adds a comment each time you push while problems remain, and
+  closes the issue once everything is clean. Issues are visible to anyone, because the repo is public.
+- The full report is under **Actions** > **GearLint** > the newest run.
 
 ## Run it on your own PC (optional)
 

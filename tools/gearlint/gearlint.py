@@ -26,8 +26,9 @@ Checks:
 Ignore list (tools/gearlint/ignore.txt): one rule per line, "<check> <JOB or *> <item name or *>",
 e.g.  "wrong-slot * Nyame Helm"  or  "unresolved DNC *". Lines starting with # are comments.
 """
-import argparse, glob, os, re, sys
+import argparse, glob, json, os, re, sys
 from lupa import luajit21 as LJ
+from lupa import lua51 as L51
 
 JOBS = {'WAR': 1, 'MNK': 2, 'WHM': 3, 'BLM': 4, 'RDM': 5, 'THF': 6, 'PLD': 7, 'DRK': 8, 'BST': 9, 'BRD': 10,
         'RNG': 11, 'SAM': 12, 'NIN': 13, 'DRG': 14, 'SMN': 15, 'BLU': 16, 'COR': 17, 'PUP': 18, 'DNC': 19,
@@ -264,17 +265,34 @@ def main():
     ap.add_argument('--data', default='data/Linktri', help='folder with <Name>_<Job>_Gear.lua files')
     ap.add_argument('--job', help='only this job (e.g. DNC)')
     ap.add_argument('--markdown', help='also write a markdown report here')
+    ap.add_argument('--summary-json', help='write counts (errors, broken files) here for CI')
+    ap.add_argument('--fail-on-broken', action='store_true', help='exit 1 if any .lua file has broken code')
     ap.add_argument('--show-info', action='store_true', help='also list "unresolved" (info) findings')
     args = ap.parse_args()
 
     items_db = load_items(args.resources)
+    total = {'error': 0, 'rule': 0, 'info': 0}
+    md = ['# GearLint report', '']
     here = os.path.dirname(os.path.abspath(__file__))
     rules = load_ignore(os.path.join(here, 'ignore.txt'))
     items_file = next(iter(glob.glob(os.path.join(args.data, '*-Items.lua'))), None)
 
+    # Broken code check: every .lua in the folder, strict Lua 5.1 (what Windower runs; no goto).
+    broken = []
+    checker = L51.LuaRuntime().eval('function(s, n) local f, e = loadstring(s, "=" .. n) return e or "" end')
+    for lf in sorted(glob.glob(os.path.join(args.data, '*.lua'))):
+        err = checker(open(lf, encoding='utf-8', errors='replace').read(), os.path.basename(lf))
+        if err:
+            broken.append((os.path.basename(lf), err))
+    if broken:
+        print('BROKEN CODE (GearSwap cannot load these files):')
+        md.append('## Broken code (GearSwap cannot load these files)')
+        for n, e in broken:
+            print(f'   {e}')
+            md.append(f'- `{e}`')
+        md.append('')
+
     files = sorted(glob.glob(os.path.join(args.data, '*_*_Gear.lua')))
-    total = {'error': 0, 'rule': 0, 'info': 0}
-    md = ['# GearLint report', '']
     for f in files:
         m = re.search(r'_([A-Za-z]{3})_Gear\.lua$', f)
         if not m or m.group(1).upper() not in JOBS:
@@ -304,13 +322,16 @@ def main():
             print(line)
             md.append('- ' + line.strip())
         md.append('')
-    summary = f'Total: {total["error"]} error(s), {total["rule"]} house-rule finding(s), {total["info"]} info'
+    summary = (f'BROKEN CODE in {len(broken)} file(s). ' if broken else '') + f'Total: {total["error"]} error(s), {total["rule"]} house-rule finding(s), {total["info"]} info'
     print(summary)
     md.insert(2, summary)
     md.insert(3, '')
     if args.markdown:
         open(args.markdown, 'w', encoding='utf-8').write('\n'.join(md) + '\n')
-    return 0   # report-only: never fails the build
+    if args.summary_json:
+        json.dump({'errors': total['error'], 'rules': total['rule'], 'broken': len(broken)}, open(args.summary_json, 'w'))
+    # Gear findings never fail the run. Broken code does, but only when asked (CI).
+    return 1 if (broken and args.fail_on_broken) else 0
 
 
 if __name__ == '__main__':

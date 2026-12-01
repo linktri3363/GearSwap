@@ -296,3 +296,7 @@ include('Linktri-SmartTarget.lua')
 -- LINKTRI 2026-11-29: EB2 GearSwap adapter (pDIF auto-swap: PDL pieces on capped weapon skills).
 -- Does nothing until //eb gs install puts EB2-GearSwap.lua in GearSwap\libs. Comment out to roll back.
 if gearswap.pathsearch({'EB2-GearSwap.lua'}) then include('EB2-GearSwap.lua') end
+
+-- LINKTRI 2026-12-01: in-game GearLint. Warns in chat a few seconds after a job loads if a set has a piece
+-- GearSwap would skip (typo, wrong job, wrong slot). //gs c gearlint, //gs c gearlint owned. Comment out to roll back.
+include('Linktri-GearLint.lua')

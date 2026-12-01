@@ -1,10 +1,17 @@
 name: GearLint
-# Report-only: checks gear files against Windower's item data. Never fails the build.
+# Checks the Linktri gear files on every push that touches them.
+#   Broken code (GearSwap can't load the file)  -> this run fails (red X) and GitHub emails you.
+#   Gear problems (typo, wrong job, wrong slot)  -> an issue titled "GearLint: gear problems found" is opened
+#                                                   (or updated), and closed again once everything is clean.
+# Your changes always go through either way. Nothing here edits your files.
 # To turn it off: GitHub > Actions > GearLint > "..." > Disable workflow (or delete this file).
 on:
   push:
     paths: ['data/Linktri/**', 'tools/gearlint/**', '.github/workflows/gearlint.yml']
   workflow_dispatch:
+permissions:
+  contents: read
+  issues: write
 jobs:
   lint:
     runs-on: ubuntu-latest
@@ -15,7 +22,33 @@ jobs:
       - run: pip install lupa
       - run: git clone --depth 1 https://github.com/Windower/Resources.git ../Resources
       - name: Run GearLint
-        continue-on-error: true
         run: |
-          python tools/gearlint/gearlint.py --resources ../Resources/resources_data --markdown gearlint-report.md
+          set +e
+          python tools/gearlint/gearlint.py --resources ../Resources/resources_data \
+            --markdown gearlint-report.md --summary-json gearlint-summary.json --fail-on-broken
+          code=$?
           cat gearlint-report.md >> "$GITHUB_STEP_SUMMARY"
+          exit $code
+      - name: Open, update or close the GearLint issue
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          [ -f gearlint-summary.json ] || exit 0
+          errors=$(python -c "import json;print(json.load(open('gearlint-summary.json'))['errors'])")
+          title="GearLint: gear problems found"
+          gh label create gearlint --color B60205 --description "GearLint findings" --force >/dev/null 2>&1 || true
+          num=$(gh issue list --label gearlint --state open --json number --jq '.[0].number')
+          run_url="${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          if [ "$errors" -gt 0 ]; then
+            { echo "GearSwap silently skips these pieces. Your files were not changed."; echo;
+              echo "Checked commit ${GITHUB_SHA::7} ([run]($run_url))."; echo; cat gearlint-report.md; } > body.md
+            if [ -n "$num" ]; then
+              gh issue edit "$num" --body-file body.md
+              gh issue comment "$num" --body "Still $errors gear problem(s) after ${GITHUB_SHA::7}. ([run]($run_url))"
+            else
+              gh issue create --title "$title" --label gearlint --body-file body.md
+            fi
+          elif [ -n "$num" ]; then
+            gh issue close "$num" --comment "All clear as of ${GITHUB_SHA::7}. ([run]($run_url))"
+          fi
