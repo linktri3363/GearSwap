@@ -1,0 +1,3 @@
+# GearLint ignore list. One rule per line:  <check> <JOB or *> <item name or *>
+# Example:  wrong-slot * Nyame Helm
+#           dt-ring * *          (turns off the Defending Ring / Murky Ring reminder everywhere)

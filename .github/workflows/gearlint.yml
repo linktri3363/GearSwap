@@ -1,0 +1,21 @@
+name: GearLint
+# Report-only: checks gear files against Windower's item data. Never fails the build.
+# To turn it off: GitHub > Actions > GearLint > "..." > Disable workflow (or delete this file).
+on:
+  push:
+    paths: ['data/Linktri/**', 'tools/gearlint/**', '.github/workflows/gearlint.yml']
+  workflow_dispatch:
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: pip install lupa
+      - run: git clone --depth 1 https://github.com/Windower/Resources.git ../Resources
+      - name: Run GearLint
+        continue-on-error: true
+        run: |
+          python tools/gearlint/gearlint.py --resources ../Resources/resources_data --markdown gearlint-report.md
+          cat gearlint-report.md >> "$GITHUB_STEP_SUMMARY"
