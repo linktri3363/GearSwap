@@ -74,7 +74,7 @@ DefaultAmmo = {
 	-- original: gear.wsd_ranger_jse_back = {name="Belenus's Cape",augments={'AGI+20','Rng.Acc.+20 Rng.Atk.+20','Weapon skill damage +10%',}}
 	-- original: gear.snapshot_jse_back = {name="Belenus's Cape",augments={'"Snapshot"+10',}}
 	gear.tp_ranger_jse_back = "Null Shawl"
-	gear.wsd_ranger_jse_back = "Sacro Mantle"  -- LINKTRI 2026-11-02: WSD+6%, AGI+25, R.Acc/R.Atk+20; original: "Null Shawl"
+	gear.wsd_ranger_jse_back = "Null Shawl"  -- LINKTRI 2026-12-01 (GearLint): Sacro Mantle is not RNG-usable; back to Null Shawl (R.Acc/M.Acc+50)
 	gear.snapshot_jse_back = "Null Shawl"
 
 	    -- Additional local binds
@@ -159,7 +159,7 @@ function init_gear_sets()
 	-- original Wildfire/Trueflight/Aeolian: Orion Beret +3, Sanctity Necklace, Friomisi, Samnuha Coat, Carmine/Leyline,
 	--                                      Regal Ring, Gyve Trousers, Herculean nuke feet (most not owned)
     sets.precast.WS['Wildfire'] = {
-        head="Nyame Helm",neck="Baetyl Pendant",ear1="Crematio Earring",ear2="Malignance Earring", -- LINKTRI 2026-11-02: MAB+8 M.Acc+10; original: "Hecate's Earring"
+        head="Nyame Helm",neck="Baetyl Pendant",ear1="Crematio Earring",ear2="Ishvara Earring", -- LINKTRI 2026-12-01 (GearLint): WSD+2%; Malignance Earring is not RNG-usable
         body="Nyame Mail",hands="Nyame Gauntlets",ring1="Ephramad's Ring",ring2="Dingir Ring",
         back=gear.wsd_ranger_jse_back,waist="Orpheus's Sash",legs="Nyame Flanchard",feet="Nyame Sollerets"}
 
@@ -185,12 +185,12 @@ function init_gear_sets()
 	-- Specific weaponskill sets.  Uses the base set if an appropriate WSMod version isn't found.
 
 	-- LINKTRI 2026-11-02: Savage Blade (STR/MND 50%, melee): Nyame R25 B (WSD+10~12%, Atk+60 each), Sortie ear2
-	-- Amini Earring +2 (PDL+9%), Ephramad's (PDL+10%), Beithir (WSD+2%), Sacro Mantle (WSD+6%), Sailfi Belt +1.
+	-- Amini Earring +2 (PDL+9%), Ephramad's (PDL+10%), Beithir (WSD+2%), Null Shawl, Sailfi Belt +1.
 	-- Ammo stays your bolt/bullet. Moonshade -> Ishvara at 3000 TP via sets.MaxTP.
     sets.precast.WS['Savage Blade'] = {
         head="Nyame Helm",neck="Null Loop",ear1="Moonshade Earring",ear2="Amini Earring +2",
         body="Nyame Mail",hands="Nyame Gauntlets",ring1="Ephramad's Ring",ring2="Beithir Ring",
-        back="Sacro Mantle",waist="Sailfi Belt +1",legs="Nyame Flanchard",feet="Nyame Sollerets"}
+        back=gear.wsd_ranger_jse_back,waist="Sailfi Belt +1",legs="Nyame Flanchard",feet="Nyame Sollerets"}
 
     sets.precast.WS['Savage Blade'].Acc = set_combine(sets.precast.WS['Savage Blade'], {waist="Null Belt"})
 

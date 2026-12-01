@@ -58,7 +58,7 @@ function init_gear_sets()
 		ring1="Lebeche Ring",
 		ring2="Kishar Ring",
 		back="Moonlight Cape",
-		waist="Embla Sash",
+		-- waist: no owned Fast Cast waist DRK can wear (Embla Sash is mage-only)
 		legs={ name="Sakpata's Cuisses", augments={'Path: A',}},
 		feet={ name="Sakpata's Leggings", augments={'Path: A',}}
 	}
@@ -78,7 +78,7 @@ function init_gear_sets()
 		ring1="Lebeche Ring",
 		ring2="Kishar Ring",
 		back="Moonlight Cape",
-		waist="Embla Sash",
+		-- waist: no owned Fast Cast waist DRK can wear (Embla Sash is mage-only)
 		legs={ name="Sakpata's Cuisses", augments={'Path: A',}},
 		feet={ name="Sakpata's Leggings", augments={'Path: A',}}
 	}
@@ -140,8 +140,8 @@ function init_gear_sets()
 	-- LINKTRI 2026-11-06: Erra Pendant (Drain/Aspir+5, Dark skill+10); Evanescence/Archon aren't owned, rings come from Dark Magic (Stikini)
 	sets.midcast.Drain = set_combine(sets.midcast['Dark Magic'], {
 		neck="Erra Pendant",
-		back="Niht Mantle",
-		waist="Fucho-no-Obi"
+		back="Niht Mantle"
+		-- waist inherits Eschan Stone (M.Acc+7); Fucho-no-Obi is not DRK-usable
 	})
 	
 	-- LINKTRI 2026-11-06: Misanthropy isn't owned; swapping weapons for Drain would only swap the grip and reset TP.
@@ -166,14 +166,14 @@ function init_gear_sets()
     sets.precast.WS = {
 		ammo="Knobkierrie",
 		head={ name="Nyame Helm", augments={'Path: B',}},
-		neck="Anu Torque",
+		neck="Combatant's Torque", -- LINKTRI 2026-12-01 (GearLint): Combat skill+15, Store TP+4; Anu Torque not DRK-usable
 		ear1={ name="Moonshade Earring", augments={'Accuracy+4','Latent effect: "Regain"+1',}},
 		ear2="Heath. Earring +2",
 		body={ name="Nyame Mail", augments={'Path: B',}},
 		hands={ name="Nyame Gauntlets", augments={'Path: B',}},
 		ring1="Ephramad's Ring",
 		ring2="Beithir Ring",
-		back="Sacro Mantle",
+		back="Null Shawl", -- LINKTRI 2026-12-01 (GearLint): Acc+50, DA+7%; Sacro Mantle not DRK-usable
 		waist={ name="Sailfi Belt +1", augments={'Path: A',}},
 		legs={ name="Nyame Flanchard", augments={'Path: B',}},
 		feet="Heath. Sollerets +3"
@@ -187,13 +187,13 @@ function init_gear_sets()
 	sets.precast.WS.MultiHit = {
 		ammo={ name="Coiste Bodhar", augments={'Path: A',}},
 		head="Heath. Bur. +3",
-		neck="Anu Torque",
+		neck="Combatant's Torque", -- LINKTRI 2026-12-01 (GearLint): Combat skill+15, Store TP+4; Anu Torque not DRK-usable
 		ear1={ name="Moonshade Earring", augments={'Accuracy+4','Latent effect: "Regain"+1',}},
 		ear2="Heath. Earring +2",
 		body={ name="Sakpata's Plate", augments={'Path: A',}},
 		hands={ name="Sakpata's Gauntlets", augments={'Path: A',}},
 		ring1="Ephramad's Ring",
-		ring2="Gere Ring",
+		ring2="Hetairoi Ring", -- LINKTRI 2026-12-01 (GearLint): TA+2%, TA dmg+5; Gere Ring not DRK-usable
 		back="Null Shawl",
 		waist={ name="Sailfi Belt +1", augments={'Path: A',}},
 		legs={ name="Sakpata's Cuisses", augments={'Path: A',}},
@@ -351,13 +351,13 @@ function init_gear_sets()
 	sets.engaged = {
 		ammo={ name="Coiste Bodhar", augments={'Path: A',}},
 		head={ name="Sakpata's Helm", augments={'Path: A',}},
-		neck="Anu Torque",
+		neck="Combatant's Torque", -- LINKTRI 2026-12-01 (GearLint): Combat skill+15, Store TP+4; Anu Torque not DRK-usable
 		ear1="Schere Earring",
 		ear2="Heath. Earring +2",
 		body={ name="Sakpata's Plate", augments={'Path: A',}},
 		hands={ name="Sakpata's Gauntlets", augments={'Path: A',}},
-		ring1="Epona's Ring",
-		ring2="Gere Ring",
+		ring1="Chirich Ring +1", -- LINKTRI 2026-12-01 (GearLint): Acc+10, Store TP+6; Epona's Ring not DRK-usable
+		ring2="Hetairoi Ring", -- LINKTRI 2026-12-01 (GearLint): TA+2%, TA dmg+5; Gere Ring not DRK-usable
 		back="Null Shawl",
 		waist={ name="Sailfi Belt +1", augments={'Path: A',}},
 		legs={ name="Sakpata's Cuisses", augments={'Path: A',}},
@@ -372,8 +372,8 @@ function init_gear_sets()
 		ear2="Heath. Earring +2",
 		body={ name="Sakpata's Plate", augments={'Path: A',}},
 		hands={ name="Sakpata's Gauntlets", augments={'Path: A',}},
-		ring1="Epona's Ring",
-		ring2="Gere Ring",
+		ring1="Chirich Ring +1", -- LINKTRI 2026-12-01 (GearLint): Acc+10, Store TP+6; Epona's Ring not DRK-usable
+		ring2="Hetairoi Ring", -- LINKTRI 2026-12-01 (GearLint): TA+2%, TA dmg+5; Gere Ring not DRK-usable
 		back="Null Shawl",
 		waist={ name="Sailfi Belt +1", augments={'Path: A',}},
 		legs={ name="Sakpata's Cuisses", augments={'Path: A',}},
@@ -389,7 +389,7 @@ function init_gear_sets()
 		body={ name="Sakpata's Plate", augments={'Path: A',}},
 		hands={ name="Sakpata's Gauntlets", augments={'Path: A',}},
 		ring1="Chirich Ring +1",
-		ring2="Gere Ring",
+		ring2="Cacoethic Ring +1", -- LINKTRI 2026-12-01 (GearLint): Acc+11; Gere Ring not DRK-usable
 		back="Null Shawl",
 		waist="Null Belt",
 		legs={ name="Sakpata's Cuisses", augments={'Path: A',}},
