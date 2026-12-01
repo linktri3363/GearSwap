@@ -7,7 +7,7 @@ function user_job_setup()
     state.PhysicalDefenseMode:options("PDT")
     state.MagicalDefenseMode:options("MDT")
     state.ResistDefenseMode:options("MEVA")
-    state.Weapons:options("None", "DualWeapons", "MeleeWeapons", "Mjollnir", "Yagrush") -- LINKTRI 2026-12-01: + Mjollnir, Yagrush
+    state.Weapons:options("None", "DualWeapons", "MeleeWeapons", "Mjollnir", "Yagrush", "LorgMor") -- LINKTRI 2026-12-01: + Mjollnir, Yagrush, LorgMor
     state.WeaponskillMode:options("Normal", "Fodder")
 
     gear.obi_cure_waist = "Austerity Belt +1" -- Austerity Belt +1 needed Second walk surged 5m AH
@@ -98,6 +98,7 @@ function init_gear_sets()
     sets.weapons.MeleeWeapons = {main = "Maxentius", sub = "Sors Shield"} -- LINKTRI 2026-12-01: main was "Mjollnir"
     sets.weapons.Mjollnir = {main = "Mjollnir", sub = "Sors Shield"} -- LINKTRI 2026-12-01: relic set (Randgrith)
     sets.weapons.Yagrush = {main = {name="Yagrush", augments={'Path: A',}}, sub = "Sors Shield"} -- LINKTRI 2026-12-01: mythic set (Mystic Boon)
+    sets.weapons.LorgMor = {main = "Lorg Mor", sub = "Sors Shield"} -- LINKTRI 2026-12-01
     sets.weapons.DualWeapons = {main = "Maxentius", sub={ name="Yagrush", augments={'Path: A',}}}
 
     sets.buff.Sublimation = {waist = "Embla Sash"}
