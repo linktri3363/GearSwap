@@ -361,7 +361,11 @@ function init_gear_sets()
 
     --sets.precast.WS['Flash Nova'] = {}
 
-    --sets.precast.WS['Mystic Boon'] = {}
+    -- LINKTRI 2026-12-01: Mystic Boon (Yagrush): STR 30% / MND 70%, damage rises with TP and is converted to MP.
+    -- Same build as Black Halo, but Mystic Boon has no skillchain property for Thunder Belt's latent, so the waist
+    -- is Luminary Sash (MND+10, Acc+10). Mystic Boon works the same on Yagrush in either weapon set.
+    sets.precast.WS['Mystic Boon'] = set_combine(sets.precast.WS['Black Halo'], {waist = "Luminary Sash"})
+    sets.MaxTP['Mystic Boon'] = {ear2 = "Telos Earring"}
 
     -- Midcast Sets
 
