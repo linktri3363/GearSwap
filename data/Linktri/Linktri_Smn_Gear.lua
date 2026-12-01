@@ -389,7 +389,10 @@ function init_gear_sets()
     -- defense mode). Avatar Double Attack +10 (Convo. Bracers +3) +15% (Glyphic Doublet) +4% (Incarnation), crit +20%, Store TP +5.
     -- Perpetuation stays covered: Glyphic Doublet -6 + Beck. Pigaches +3 -9 = -15. Costs Refresh 1-2 (Assid. Pants)
     -- and DT 24% (Bunzi's Gloves 8, Beck. Doublet 13, Regal Belt 3): about -35% DT while it's on.
+    -- 2026-12-01: + Convoker's Horn +3 (avatar Haste+10%, Acc/M.Acc+41, Refresh+3) in place of Beckoner's Horn +3
+    -- (Refresh+4, DT-10%): costs 1 more Refresh and about 10% DT while it's on (roughly -25% DT).
     sets.AvatarEngaged = {
+        head="Convoker's Horn +3",
         body={name="Glyphic Doublet +3", augments={'Reduces Sp. "Blood Pact" MP cost',}},
         hands="Convo. Bracers +3",  -- 2026-12-01: avatar Double Attack +10 (was Convo. Bracers +2, +5)
         waist="Incarnation Sash",
