@@ -38,18 +38,31 @@ local function is_rare(item)
 	return false
 end
 
--- name (short or long, any case) -> item
+-- name (short or long, any case) -> list of items with that name.
+-- Some names have several item IDs (e.g. each Opashoro stage is its own item), so keep them all.
 function GL.index()
 	if GL.by_name then return GL.by_name end
 	local t = {}
+	local function add(name, item)
+		local key = name:lower()
+		t[key] = t[key] or {}
+		for _, x in ipairs(t[key]) do if x == item then return end end
+		table.insert(t[key], item)
+	end
 	for _, item in pairs(res.items) do
 		if item.category == 'Armor' or item.category == 'Weapon' then
-			if item.en then t[item.en:lower()] = t[item.en:lower()] or item end
-			if item.enl then t[item.enl:lower()] = t[item.enl:lower()] or item end
+			if item.en then add(item.en, item) end
+			if item.enl then add(item.enl, item) end
 		end
 	end
 	GL.by_name = t
 	return t
+end
+
+-- true if any item with this name passes test(item)
+local function any(list, test)
+	for _, item in ipairs(list) do if test(item) then return true end end
+	return false
 end
 
 local function piece_name(v)
@@ -92,15 +105,16 @@ function GL.check()
 		for slot, v in pairs(slots) do
 			local name = piece_name(v)
 			if name and name:lower() ~= 'empty' and name ~= '' then
-				local item = idx[name:lower()]
+				local list = idx[name:lower()]
+				local item = list and list[1]
 				local sid = GL.SLOTS[slot]
 				if not item then
 					out[#out + 1] = {'no item has this name (typo?)', name, path}
 				else
-					if job_id and item.jobs and not has_bit(item.jobs, job_id) then
+					if job_id and not any(list, function(i) return not i.jobs or has_bit(i.jobs, job_id) end) then
 						out[#out + 1] = {job..' can\'t wear', name, path}
 					end
-					if item.slots and not has_bit(item.slots, sid) then
+					if not any(list, function(i) return not i.slots or has_bit(i.slots, sid) end) then
 						out[#out + 1] = {'wrong slot ('..slot..')', name, path}
 					end
 					if is_rare(item) then
@@ -161,8 +175,9 @@ function GL.owned()
 	GL.walk(function(path, slots)
 		for _, v in pairs(slots) do
 			local name = piece_name(v)
-			local item = name and idx[name:lower()]
-			if item and not have[item.id] then
+			local list = name and idx[name:lower()]
+			local item = list and list[1]
+			if item and not any(list, function(i) return have[i.id] end) then
 				if not missing[item.en] then missing[item.en] = 0; order[#order + 1] = item.en end
 				missing[item.en] = missing[item.en] + 1
 			end
