@@ -333,6 +333,31 @@ function init_gear_sets()
     sets.MaxTP = {ear1 = "Mache Earring +1", ear2 = "Telos Earring"}  -- original: {ear1 = "Cessance Earring", ear2 = "Brutal Earring"} (not owned)
     sets.MaxTP.Dagan = {ear1 = "Etiolation Earring", ear2 = "Evans Earring"}
 
+    -- LINKTRI 2026-12-01: club WS sets (Mjollnir / Maxentius). Nyame R25 Path B gives WSD+53% across 5 pieces.
+    -- Randgrith: one hit, STR 40% / MND 40%, fTP 4.25 at any TP (Moonshade does nothing), so Ishvara (WSD+2)
+    -- and Telos fill the ears. Thunder Belt's latent works on Randgrith's Fragmentation.
+    sets.precast.WS['Randgrith'] = {
+        ammo = "Crepuscular Pebble",   -- STR+3, PDL+3%
+        head = "Nyame Helm",           -- WSD+10
+        neck = "Combatant's Torque",   -- club skill +15
+        ear1 = "Ishvara Earring",      -- WSD+2
+        ear2 = "Telos Earring",
+        body = "Nyame Mail",           -- WSD+12
+        hands = "Nyame Gauntlets",     -- WSD+10
+        ring1 = "Ephramad's Ring",     -- STR+10, Acc/Atk+20, PDL+10%
+        ring2 = "Ilabrat Ring",        -- Attack+25
+        back = { name="Alaunus's Cape", augments={'MND+20','Eva.+20 /Mag. Eva.+20','MND+10','"Fast Cast"+10','Damage taken-5%',}},  -- MND+30
+        waist = "Thunder Belt",        -- latent: WS accuracy and damage (Fragmentation)
+        legs = "Nyame Flanchard",      -- WSD+11
+        feet = "Nyame Sollerets"       -- WSD+10
+    }
+
+    -- Black Halo: two hits, STR 30% / MND 70%, fTP rises with TP, so Moonshade (TP Bonus+250) goes in ear2.
+    -- Thunder Belt's latent works on Black Halo's Fragmentation.
+    sets.precast.WS['Black Halo'] = set_combine(sets.precast.WS['Randgrith'], {ear2 = "Moonshade Earring"})
+    -- At TP high enough that Moonshade adds nothing, swap it for Telos but keep Ishvara.
+    sets.MaxTP['Black Halo'] = {ear2 = "Telos Earring"}
+
     --sets.precast.WS['Flash Nova'] = {}
 
     --sets.precast.WS['Mystic Boon'] = {}
