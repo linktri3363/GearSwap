@@ -481,7 +481,7 @@ function init_gear_sets()
         back={ name="Alaunus's Cape", augments={'MND+20','Eva.+20 /Mag. Eva.+20','MND+10','"Fast Cast"+10','Damage taken-5%',}}, --needs ambu curing back
         waist = "Luminary Sash",
         legs = "Ebers Pant. +3",
-        feet = { name="Kaykaus Boots +1", augments={'Mag. Acc.+20','"Cure" potency +6%','"Fast Cast"+4',}}
+        feet = "Piety Duckbills +4"  -- LINKTRI 2026-12-02: enhances Afflatus Solace (bigger Solace Stoneskin); potency stays over cap. original: Kaykaus Boots +1
     }
 
     sets.midcast.LightWeatherCure = {
@@ -517,7 +517,7 @@ function init_gear_sets()
         back = "Twilight Cape",         -- LINKTRI: original: Alaunus's Cape. Twilight Cape now owned: enhances the day/weather bonus
         waist = "Hachirin-no-Obi",
         legs = "Ebers Pant. +3",
-        feet = { name="Kaykaus Boots +1", augments={'Mag. Acc.+20','"Cure" potency +6%','"Fast Cast"+4',}}
+        feet = "Piety Duckbills +4"  -- LINKTRI 2026-12-02: enhances Afflatus Solace (bigger Solace Stoneskin); potency stays over cap. original: Kaykaus Boots +1
     }
 
     sets.midcast.LightDayCureSolace = {
@@ -535,7 +535,7 @@ function init_gear_sets()
         back = "Twilight Cape",         -- LINKTRI: original: Alaunus's Cape. Twilight Cape now owned: enhances the day/weather bonus
         waist = "Hachirin-no-Obi",
         legs = "Ebers Pant. +3",
-        feet = { name="Kaykaus Boots +1", augments={'Mag. Acc.+20','"Cure" potency +6%','"Fast Cast"+4',}}
+        feet = "Piety Duckbills +4"  -- LINKTRI 2026-12-02: enhances Afflatus Solace (bigger Solace Stoneskin); potency stays over cap. original: Kaykaus Boots +1
     }
 
     sets.midcast.LightDayCure = {

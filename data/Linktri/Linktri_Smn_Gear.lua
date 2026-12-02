@@ -396,7 +396,7 @@ function init_gear_sets()
         body={name="Glyphic Doublet +3", augments={'Reduces Sp. "Blood Pact" MP cost',}},
         hands="Convo. Bracers +3",  -- 2026-12-01: avatar Double Attack +10 (was Convo. Bracers +2, +5)
         waist="Incarnation Sash",
-        legs="Convo. Spats +2"}
+        legs="Convo. Spats +3"}  -- LINKTRI 2026-12-02: Convoker's set is +3
 
     sets.idle.Avatar.Engaged.Carbuncle = {}
     sets.idle.Avatar.Engaged['Cait Sith'] = {}

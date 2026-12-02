@@ -122,7 +122,7 @@ function init_gear_sets()
     -- Precast sets to enhance JAs
     sets.precast.JA["Mana Wall"] = {back = gear.nuke_jse_back, feet = "Wicce Sabots +3"}
 
-    sets.precast.JA.Manafont = {} --body="Sorcerer's Coat +2"
+    sets.precast.JA.Manafont = {body = "Arch. Coat +4"} -- LINKTRI 2026-12-02: Manafont duration +30s (no need to stay equipped). original: {} --body="Sorcerer's Coat +2"
 
     -- equip to maximize HP (for Tarus) and minimize MP loss before using convert
     sets.precast.JA.Convert = {}
