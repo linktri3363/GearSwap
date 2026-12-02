@@ -227,6 +227,7 @@ sets.weapons.RedProcStaff = {main = "Cobra Staff"}
         ring1 = "Murky Ring", -- DT-10%, Acc+15, Eva+7 (rank 22)
         ring2 = "Chirich Ring +1",
         back = "Toutatis's Cape",
+        hands = {name = "Herculean Gloves", augments = {'Attack+25', '"Waltz" potency +9%', 'Accuracy+7'}},  -- LINKTRI 2026-12-01: Waltz potency +9% (hands were empty)
         waist = "Chaac Belt",
         legs = "Malignance Tights"
     }
@@ -242,7 +243,7 @@ sets.weapons.RedProcStaff = {main = "Cobra Staff"}
         head = "Malignance Chapeau", -- 13% FC
         neck = "Voltsurge Torque", -- 4% FC
         ear1 = "Loquac. Earring",  -- LINKTRI 2026-10-19: restored (stored, not missing): Fast Cast +2 vs Etiolation +1
-        ear2 = "Enervating Earring", -- 1% FC
+        ear2 = "Etiolation Earring", -- Fast Cast +1; LINKTRI 2026-12-01: was "Enervating Earring" (no Fast Cast)
         body = "Malignance Tabard", -- 8% FC
         hands = "Malignance Gloves",  -- original: "Fanatic Gloves" (Fanatic Gloves are not THF-equippable)
         ring1 = "Murky Ring",  -- original: "Kishar Ring" (Kishar Ring is not THF-equippable); sides swapped 2026-10-23
@@ -289,15 +290,15 @@ sets.weapons.RedProcStaff = {main = "Cobra Staff"}
             ear1 = "Odr Earring",  -- DEX+10 (single hit: DA does little); original: "Sherida Earring" (owned, swapped 2026-10-19)
             ear2 = "Moonshade Earring",  -- sides swapped 2026-10-23
             body = "Skulker's Vest +3", -- WSD+12%, Dagger skill+38
-            hands = {name = "Nyame Gauntlets", augments = {"Path: B"}}, -- WSD+5%
+            hands = {name = "Nyame Gauntlets", augments = {"Path: B"}}, -- WSD+10% (R25 Path B)
             ring1 = "Ilabrat Ring", -- DEX+10
             ring2 = "Ephramad's Ring",  -- DEX+10, Acc/Atk+20, PDL+10%; original: "Gere Ring" (owned, swapped 2026-10-19)
-            back = gear.wsd_jse_back, -- DEX+20, WSD+10%
+            back = gear.wsd_jse_back, -- Sacro Mantle: DEX+25, WSD+6%
             waist = {name = "Sailfi Belt +1", augments = {"Path: A"}}, -- WSD+5%
             legs = "Plun. Culottes +4",  -- WSD+9%, STR+47, Atk+74; original: {name = "Nyame Flanchard", augments = {"Path: B"}} (owned, swapped 2026-10-19)
-            feet = {name = "Nyame Sollerets", augments = {"Path: B"}} -- WSD+5%
+            feet = {name = "Nyame Sollerets", augments = {"Path: B"}} -- WSD+10% (R25 Path B)
         }
-    ) -- Total WSD: 52% (9+12+5+10+5+6+5), excellent DEX stacking
+    ) -- Total WSD: 61% (Pill. head 9 + Skulker's body 12 + Nyame hands 10 + Sacro 6 + Sailfi 5 + Plun. legs 9 + Nyame feet 10)
     sets.precast.WS["Rudra's Storm"].SomeAcc = set_combine(sets.precast.WS["Rudra's Storm"], {ear1 = "Odr Earring"})
     sets.precast.WS["Rudra's Storm"].Acc = set_combine(sets.precast.WS["Rudra's Storm"], {ear1 = "Odr Earring", ear2 = "Skulk. Earring +2"})  -- original ear2: "Odr Earring" (only one owned), then "Telos Earring" (sides 2026-10-23)
     sets.precast.WS["Rudra's Storm"].FullAcc = set_combine(sets.precast.WS["Rudra's Storm"], {ear1 = "Odr Earring", ear2 = "Skulk. Earring +2"})  -- original ear2: "Odr Earring" (only one owned), then "Telos Earring" (sides 2026-10-23)
@@ -323,15 +324,15 @@ sets.weapons.RedProcStaff = {main = "Cobra Staff"}
             ear1 = "Sherida Earring", -- DEX+5
             ear2 = "Moonshade Earring",  -- sides swapped 2026-10-23
             body = "Skulker's Vest +3", -- WSD+12%, Dagger skill+38
-            hands = {name = "Nyame Gauntlets", augments = {"Path: B"}}, -- WSD+5%
+            hands = {name = "Nyame Gauntlets", augments = {"Path: B"}}, -- WSD+10% (R25 Path B)
             ring1 = "Ilabrat Ring", -- DEX+10
             ring2 = "Ephramad's Ring", -- DEX+10, STR+10, Acc/Atk+20, PDL+10% (Rare)
-            back = gear.wsd_jse_back, -- DEX+20, WSD+10%
+            back = gear.wsd_jse_back, -- Sacro Mantle: DEX+25, WSD+6%
             waist = {name = "Sailfi Belt +1", augments = {"Path: A"}}, -- WSD+5%
             legs = "Plun. Culottes +4", -- WSD+9%
-            feet = {name = "Nyame Sollerets", augments = {"Path: B"}} -- WSD+5%
+            feet = {name = "Nyame Sollerets", augments = {"Path: B"}} -- WSD+10% (R25 Path B)
         }
-    ) -- Total WSD: 55% (9+12+5+10+5+9+5), excellent for Prime WS
+    ) -- Total WSD: 61% (Pill. head 9 + Skulker's body 12 + Nyame hands 10 + Sacro 6 + Sailfi 5 + Plun. legs 9 + Nyame feet 10)
     sets.precast.WS["Ruthless Stroke"].SomeAcc = set_combine(sets.precast.WS["Ruthless Stroke"], {ear1 = "Odr Earring"})
     sets.precast.WS["Ruthless Stroke"].Acc = set_combine(sets.precast.WS["Ruthless Stroke"], {ear1 = "Odr Earring", ear2 = "Skulk. Earring +2"})  -- original ear2: "Odr Earring" (only one owned), then "Telos Earring" (sides 2026-10-23)
     sets.precast.WS["Ruthless Stroke"].FullAcc = set_combine(sets.precast.WS["Ruthless Stroke"], {ear1 = "Odr Earring", ear2 = "Skulk. Earring +2"})  -- original ear2: "Odr Earring" (only one owned), then "Telos Earring" (sides 2026-10-23)
@@ -391,7 +392,7 @@ sets.weapons.RedProcStaff = {main = "Cobra Staff"}
             hands = {name = "Gleti's Gauntlets", augments = {"Path: A"}}, -- Crit rate+6%, Phys dmg limit+7%
             ring1 = "Mummu Ring", -- Crit rate+3%
             ring2 = "Ephramad's Ring",  -- DEX+10, Acc/Atk+20, PDL+10% (Rare: one per character); original: "Gere Ring" (owned, swapped 2026-10-19); sides swapped 2026-10-23
-            back = gear.wsd_jse_back, -- DEX+20, WSD+10%
+            back = gear.wsd_jse_back, -- Sacro Mantle: DEX+25, WSD+6%
             waist = "Shadow Belt", -- Gravitation fTP latent; original: "Sailfi Belt +1"
             legs = {name = "Gleti's Breeches", augments = {"Path: A"}},  -- Gleti R30: Crit+7%, TA+5%, PDL+8%, Atk+70; original: "Pill. Culottes +4" (owned, swapped 2026-10-19)
             feet = {name = "Gleti's Boots", augments = {"Path: A"}} -- Crit rate+4%, Phys dmg limit+5%
@@ -495,7 +496,7 @@ sets.weapons.RedProcStaff = {main = "Cobra Staff"}
         head = "Malignance Chapeau",
         neck = "Voltsurge Torque",
         ear1 = "Loquac. Earring",  -- LINKTRI 2026-10-19: restored (stored, not missing): Fast Cast +2 vs Etiolation +1
-        ear2 = "Enervating Earring",
+        ear2 = "Etiolation Earring",  -- Fast Cast +1, DT-3%; LINKTRI 2026-12-01: was "Enervating Earring" (no Fast Cast)
         body = "Malignance Tabard",
         hands = "Malignance Gloves",  -- original: "Fanatic Gloves" (Fanatic Gloves are not THF-equippable)
         ring1 = "Murky Ring", -- DT-10%, Acc+15, Eva+7 (rank 22)
@@ -845,8 +846,9 @@ sets.weapons.RedProcStaff = {main = "Cobra Staff"}
         feet = "Skulk. Poulaines +3" -- DT-11%, TH+5
     } -- 57% DT (capped) + TA+14%, DA+15%, Acc+26, maximum offense with DT
 
-    -- Aftermath sets for Vajra - Mythic AM3 further reduces DW needs
+    -- Aftermath sets for Vajra (Sel uses them only with a mythic main and Aftermath: Lv.3)
     sets.engaged.AM = {
+        ammo = {name = "Coiste Bodhar", augments = {"Path: A"}}, -- LINKTRI 2026-12-01: added (set had no ammo)
         head = "Skulker's Bonnet +3",
         neck = "Asn. Gorget +2",
         ear1 = "Sherida Earring", -- No DW needed
@@ -862,6 +864,7 @@ sets.weapons.RedProcStaff = {main = "Cobra Staff"}
     }
 
     sets.engaged.AM.STP = {
+        ammo = {name = "Coiste Bodhar", augments = {"Path: A"}}, -- LINKTRI 2026-12-01: added (set had no ammo)
         head = "Skulker's Bonnet +3",
         neck = "Asn. Gorget +2",
         ear1 = "Sherida Earring",
@@ -877,6 +880,7 @@ sets.weapons.RedProcStaff = {main = "Cobra Staff"}
     }
 
     sets.engaged.AM.SomeAcc = {
+        ammo = {name = "Coiste Bodhar", augments = {"Path: A"}}, -- LINKTRI 2026-12-01: added (set had no ammo)
         head = "Pill. Bonnet +4",
         neck = "Asn. Gorget +2",
         ear1 = "Sherida Earring",
@@ -892,6 +896,7 @@ sets.weapons.RedProcStaff = {main = "Cobra Staff"}
     }
 
     sets.engaged.AM.Acc = {
+        ammo = {name = "Coiste Bodhar", augments = {"Path: A"}}, -- LINKTRI 2026-12-01: added (set had no ammo)
         head = "Pill. Bonnet +4",
         neck = "Asn. Gorget +2",
         ear1 = "Odr Earring", -- Accuracy
@@ -907,6 +912,7 @@ sets.weapons.RedProcStaff = {main = "Cobra Staff"}
     }
 
     sets.engaged.AM.FullAcc = {
+        ammo = {name = "Coiste Bodhar", augments = {"Path: A"}}, -- LINKTRI 2026-12-01: added (set had no ammo)
         head = "Pill. Bonnet +4",
         neck = "Asn. Gorget +2",
         ear1 = "Odr Earring",
