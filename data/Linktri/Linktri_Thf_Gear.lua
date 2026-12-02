@@ -858,7 +858,7 @@ sets.weapons.RedProcStaff = {main = "Cobra Staff"}
         ring1 = "Gere Ring",
         ring2 = "Epona's Ring",
         back = "Null Shawl", -- DA+7%, STP+7, Acc+50; original: gear.da_jse_back (Toutatis STP/PDT, kept in DT sets)
-        waist = "Sailfi Belt +1",
+        waist = "Reiki Yotai", -- DW+7; LINKTRI 2026-12-01: was "Sailfi Belt +1" (Vajra + Gleti's Knife still dual wields)
         legs = "Samnuha Tights",
         feet = "Plun. Poulaines +4"
     }
@@ -874,7 +874,7 @@ sets.weapons.RedProcStaff = {main = "Cobra Staff"}
         ring1 = "Chirich Ring +1", -- STP+6
         ring2 = "Chirich Ring +1", -- STP+6
         back = "Null Shawl", -- DA+7%, STP+7, Acc+50; original: gear.da_jse_back (Toutatis STP/PDT, kept in DT sets)
-        waist = "Sailfi Belt +1",
+        waist = "Reiki Yotai", -- DW+7; LINKTRI 2026-12-01: was "Sailfi Belt +1" (Vajra + Gleti's Knife still dual wields)
         legs = "Samnuha Tights",
         feet = "Plun. Poulaines +4"
     }
@@ -890,7 +890,7 @@ sets.weapons.RedProcStaff = {main = "Cobra Staff"}
         ring1 = "Gere Ring",
         ring2 = "Epona's Ring",
         back = "Null Shawl", -- DA+7%, STP+7, Acc+50; original: gear.da_jse_back (Toutatis STP/PDT, kept in DT sets)
-        waist = "Sailfi Belt +1",
+        waist = "Reiki Yotai", -- DW+7; LINKTRI 2026-12-01: was "Sailfi Belt +1" (Vajra + Gleti's Knife still dual wields)
         legs = "Samnuha Tights",
         feet = "Malignance Boots"
     }
@@ -906,7 +906,7 @@ sets.weapons.RedProcStaff = {main = "Cobra Staff"}
         ring1 = "Ilabrat Ring",
         ring2 = "Epona's Ring",
         back = "Null Shawl", -- DA+7%, STP+7, Acc+50; original: gear.da_jse_back (Toutatis STP/PDT, kept in DT sets)
-        waist = "Sailfi Belt +1",
+        waist = "Reiki Yotai", -- DW+7; LINKTRI 2026-12-01: was "Sailfi Belt +1" (Vajra + Gleti's Knife still dual wields)
         legs = "Pill. Culottes +4",
         feet = "Pill. Poulaines +4"
     }
@@ -922,7 +922,7 @@ sets.weapons.RedProcStaff = {main = "Cobra Staff"}
         ring1 = "Ilabrat Ring",
         ring2 = "Epona's Ring", -- Keep some DA
         back = "Null Shawl", -- DA+7%, STP+7, Acc+50; original: gear.da_jse_back (Toutatis STP/PDT, kept in DT sets)
-        waist = "Sailfi Belt +1",
+        waist = "Reiki Yotai", -- DW+7; LINKTRI 2026-12-01: was "Sailfi Belt +1" (Vajra + Gleti's Knife still dual wields)
         legs = "Pill. Culottes +4",
         feet = "Pill. Poulaines +4"
     }
