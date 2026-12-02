@@ -949,8 +949,8 @@ function init_gear_sets()
     sets.weapons.EnspellDW = {main = "Ternion Dagger +1", sub = "Ethereal Dagger", range = empty}  -- original: {main = "Blurred Knife +1", sub = "Atoyac", range = "Kaja Bow", ammo = "Beetle Arrow"} (not owned)
     sets.weapons.DualClubs = {main = "Maxentius", sub = "Thibron", range = empty}
     sets.weapons.DualAlmace = {main = "Almace", sub = "Sequence", range = empty}  -- not owned; not in the Weapons cycle, kept for later
-    sets.weapons.DualBow = {main = "Naegling", sub = "Tauret", range = "Kaja Bow"}  -- Kaja Bow not owned; not in the Weapons cycle, kept for later
-    sets.weapons.BowMacc = {main = "Naegling", sub = "Tauret", range = "Kaja Bow", ammo = empty}  -- Kaja Bow not owned; not in the Weapons cycle, kept for later
+    sets.weapons.DualBow = {main = "Naegling", sub = "Tauret", range = "Ullr"}  -- LINKTRI 2026-12-02: Kaja Bow upgraded to Ullr; not in the Weapons cycle, kept for later
+    sets.weapons.BowMacc = {main = "Naegling", sub = "Tauret", range = "Ullr", ammo = empty}  -- LINKTRI 2026-12-02: Kaja Bow upgraded to Ullr; not in the Weapons cycle, kept for later
 
     sets.buff.Sublimation = {waist = "Embla Sash"}
     sets.buff.DTSublimation = {waist = "Embla Sash"}

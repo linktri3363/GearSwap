@@ -12,6 +12,7 @@
 -- Commands:
 --   //gs c gearlint          run the check now and list everything (says "clean" if nothing is wrong)
 --   //gs c gearlint owned    list set pieces you don't have in any bag you can reach (slips and mules don't count)
+--   //gs c gearlint porter   compare this job's sets with its PorterPacker list (exceptions: Linktri-PorterKeep.lua)
 --
 -- Rollback: comment out the include line in Linktri-Globals.lua.
 
@@ -189,6 +190,107 @@ function GL.owned()
 	for _, n in ipairs(order) do windower.add_to_chat(207, '  '..n..' ('..missing[n]..' set(s))') end
 end
 
+-- //gs c gearlint porter: compare this job's sets with its PorterPacker list.
+local function load_lua_table(path)
+	if not windower.file_exists(path) then return nil end
+	local f = io.open(path, 'r'); if not f then return nil end
+	local src = f:read('*a'); f:close()
+	local chunk = loadstring(src)
+	if not chunk then return nil end
+	local ok, t = pcall(chunk)
+	return ok and type(t) == 'table' and t or nil
+end
+
+function GL.porter()
+	local idx = GL.index()
+	local job = player.main_job
+	local pp_dir = windower.windower_path..'addons/PorterPacker/data/'
+	local pp_path = pp_dir..player.name..'_'..job..'.lua'
+	if not windower.file_exists(pp_path) then pp_path = pp_dir..job..'.lua' end
+	local list = load_lua_table(pp_path)
+	if not list then windower.add_to_chat(123, 'GearLint: no PorterPacker list found for '..job..'.') return end
+	local keep_path = gearswap.pathsearch({player.name..'-PorterKeep.lua'})
+	local ex = keep_path and load_lua_table(keep_path) or {}
+
+	-- name -> set of item ids (all stages of a weapon count as one piece)
+	local function ids_of(name)
+		local out = {}
+		for _, item in ipairs(idx[name:lower()] or {}) do out[item.id] = true end
+		return out
+	end
+	local function name_set(group)
+		local out = {}
+		for _, key in ipairs({'ALL', job}) do
+			for _, n in ipairs((group or {})[key] or {}) do for id in pairs(ids_of(n)) do out[id] = true end end
+		end
+		return out
+	end
+	local keep, stored = name_set(ex.keep), name_set(ex.stored)
+
+	local slip_ok = {}
+	for _, slip in pairs(res.slips or {}) do for _, id in ipairs(slip.items or {}) do slip_ok[id] = true end end
+
+	local on_list, unknown = {}, {}
+	for _, n in ipairs(list) do
+		local ids = ids_of(n)
+		if next(ids) then for id in pairs(ids) do on_list[id] = true end else unknown[#unknown + 1] = n end
+	end
+
+	local used, missing, missing_order, packing_conflict = {}, {}, {}, {}
+	GL.walk(function(path, slots)
+		for _, v in pairs(slots) do
+			local name = piece_name(v)
+			local lst = name and idx[name:lower()]
+			if lst then
+				local any_on_list, any_slip, any_stored = false, false, false
+				for _, item in ipairs(lst) do
+					used[item.id] = true
+					any_on_list = any_on_list or on_list[item.id]
+					any_slip = any_slip or slip_ok[item.id]
+					any_stored = any_stored or stored[item.id]
+				end
+				if any_slip and not any_on_list and not any_stored then
+					local en = lst[1].en
+					if not missing[en] then missing[en] = {}; missing_order[#missing_order + 1] = en end
+					table.insert(missing[en], path)
+				end
+				if path == 'sets.packing' and any_on_list then packing_conflict[lst[1].en] = true end
+			end
+		end
+	end)
+
+	local unused = {}
+	for _, n in ipairs(list) do
+		local ids, hit = ids_of(n), false
+		for id in pairs(ids) do if used[id] or keep[id] then hit = true end end
+		if next(ids) and not hit then unused[#unused + 1] = n end
+	end
+
+	local clean = #missing_order == 0 and #unused == 0 and #unknown == 0 and not next(packing_conflict)
+	if clean then windower.add_to_chat(158, 'GearLint: '..job..' PorterPacker list matches your sets.') return end
+	windower.add_to_chat(207, 'GearLint: '..job..' sets vs PorterPacker list:')
+	if #missing_order > 0 then
+		table.sort(missing_order)
+		windower.add_to_chat(123, '  Used in a set but not on the list ('..#missing_order..'): stays on its slip, GearSwap skips it')
+		for _, n in ipairs(missing_order) do
+			windower.add_to_chat(123, '    '..n..'  ['..missing[n][1]..(#missing[n] > 1 and (' +'..(#missing[n] - 1)..' more') or '')..']')
+		end
+	end
+	for n in pairs(packing_conflict) do
+		windower.add_to_chat(123, '  On the list but also in sets.packing (worn while packing): '..n)
+	end
+	if #unknown > 0 then
+		windower.add_to_chat(123, '  On the list but no item has that name: '..table.concat(unknown, ', '))
+	end
+	if #unused > 0 then
+		windower.add_to_chat(207, '  On the list but no set uses it ('..#unused..'):')
+		for i = 1, #unused, 4 do
+			windower.add_to_chat(207, '    '..table.concat({unused[i], unused[i + 1], unused[i + 2], unused[i + 3]}, ', '))
+		end
+	end
+	windower.add_to_chat(8, '  Exceptions go in '..player.name..'-PorterKeep.lua')
+end
+
 function GL.run(verbose)
 	local ok, err = pcall(function() GL.report(GL.check(), verbose) end)
 	if not ok and verbose then windower.add_to_chat(123, 'GearLint failed: '..tostring(err)) end
@@ -203,8 +305,9 @@ coroutine.schedule(function() GL.run(false) end, 4)
 local previous_user_self_command = user_self_command
 function user_self_command(commandArgs, eventArgs)
 	if commandArgs[1] and commandArgs[1]:lower() == 'gearlint' then
-		if commandArgs[2] and commandArgs[2]:lower() == 'owned' then
-			local ok, err = pcall(GL.owned)
+		local sub = commandArgs[2] and commandArgs[2]:lower()
+		if sub == 'owned' or sub == 'porter' then
+			local ok, err = pcall(sub == 'owned' and GL.owned or GL.porter)
 			if not ok then windower.add_to_chat(123, 'GearLint failed: '..tostring(err)) end
 		else
 			GL.run(true)

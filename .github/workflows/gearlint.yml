@@ -3,11 +3,15 @@ name: GearLint
 #   Broken code (GearSwap can't load the file)  -> this run fails (red X) and GitHub emails you.
 #   Gear problems (typo, wrong job, wrong slot)  -> an issue titled "GearLint: gear problems found" is opened
 #                                                   (or updated), and closed again once everything is clean.
+#   PorterPacker lists vs sets                   -> a section of the report only (no red X, no issue).
+#                                                   Also runs once a day, since PorterPacker changes happen in its own repo.
 # Your changes always go through either way. Nothing here edits your files.
 # To turn it off: GitHub > Actions > GearLint > "..." > Disable workflow (or delete this file).
 on:
   push:
     paths: ['data/Linktri/**', 'tools/gearlint/**', '.github/workflows/gearlint.yml']
+  schedule:
+    - cron: '17 9 * * *'   # daily, about 4-5 AM Eastern
   workflow_dispatch:
 permissions:
   contents: read
@@ -21,11 +25,13 @@ jobs:
         with: {python-version: '3.12'}
       - run: pip install lupa
       - run: git clone --depth 1 https://github.com/Windower/Resources.git ../Resources
+      - run: git clone --depth 1 https://github.com/linktri3363/PorterPacker.git ../PorterPacker || echo "PorterPacker repo not reachable; skipping that section"
       - name: Run GearLint
         run: |
           set +e
           python tools/gearlint/gearlint.py --resources ../Resources/resources_data \
-            --markdown gearlint-report.md --summary-json gearlint-summary.json --fail-on-broken
+            --markdown gearlint-report.md --summary-json gearlint-summary.json --fail-on-broken \
+            $( [ -d ../PorterPacker/data ] && echo --porter ../PorterPacker/data )
           code=$?
           cat gearlint-report.md >> "$GITHUB_STEP_SUMMARY"
           exit $code

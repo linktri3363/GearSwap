@@ -24,6 +24,9 @@ if something is wrong. It prints nothing when everything is fine.
 
 - `//gs c gearlint` checks now and lists everything (says "clean" if nothing is wrong).
 - `//gs c gearlint owned` lists set pieces that aren't in any bag you can reach (on a slip or a mule).
+- `//gs c gearlint porter` compares this job's sets with its PorterPacker list: pieces a set uses that aren't
+  on the list (they stay on the slip), list items no set uses, and list items worn in sets.packing.
+  Pieces you leave off or keep on purpose go in `data/Linktri/Linktri-PorterKeep.lua`.
 
 To turn it off, put `--` in front of the `include('Linktri-GearLint.lua')` line in Linktri-Globals.lua.
 
@@ -35,6 +38,8 @@ Every time you push a change to `data/Linktri`, GitHub runs GearLint on its own.
 - **Gear problems:** GearLint opens an issue called "GearLint: gear problems found" on the repo's
   Issues tab, so you get notified. It adds a comment each time you push while problems remain, and
   closes the issue once everything is clean. Issues are visible to anyone, because the repo is public.
+- The report also has a PorterPacker section (all 22 jobs). It's info only. GitHub runs this once a day
+  too, so a change made only in the PorterPacker repo still gets checked.
 - The full report is under **Actions** > **GearLint** > the newest run.
 
 ## Run it on your own PC (optional)

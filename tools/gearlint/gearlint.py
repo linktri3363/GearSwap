@@ -119,7 +119,7 @@ def load_items(res_dir):
         items = items[0]   # items.lua returns (items, field list)
     by_name = {}
     for _, it in items.items():
-        info = {'en': it['en'], 'enl': it['enl'] or it['en'], 'jobs': it['jobs'] or 0, 'slots': it['slots'] or 0,
+        info = {'id': it['id'], 'en': it['en'], 'enl': it['enl'] or it['en'], 'jobs': it['jobs'] or 0, 'slots': it['slots'] or 0,
                 'flags': it['flags'] or 0, 'category': it['category']}
         for key in ('en', 'enl'):
             n = it[key]
@@ -219,6 +219,7 @@ def lint_job(job, gear_file, items_file, items_db):
             notes.append(f'{fn}() stopped early (sets after that point are not checked): {err}')
 
     findings = []
+    pieces = []
     jobbit = 1 << JOBS[job]
     for path, slots in collect_sets(L, env):
         seen_rare = {}
@@ -230,6 +231,7 @@ def lint_job(job, gear_file, items_file, items_db):
                 continue
             if name.lower() in ('empty', ''):
                 continue
+            pieces.append((path, name))
             lst = items_db.get(name.lower())
             it = lst[0] if lst else None
             if not it:
@@ -255,7 +257,64 @@ def lint_job(job, gear_file, items_file, items_db):
                 has_defending = True
         if has_defending and not has_murky:
             findings.append(('dt-ring', path, '-', 'Defending Ring', 'one DT ring should be Murky Ring'))
-    return findings, notes
+    return findings, notes, pieces
+
+
+def load_slipable(res_dir):
+    L = LJ.LuaRuntime()
+    sl = L.execute(open(os.path.join(res_dir, 'slips.lua'), encoding='utf-8').read())
+    sl = sl[0] if isinstance(sl, tuple) else sl
+    return {i for s in sl.values() for i in s['items'].values()}
+
+
+def lua_table_file(path):
+    if not path or not os.path.exists(path):
+        return None
+    L = LJ.LuaRuntime()
+    t = L.execute(open(path, encoding='utf-8', errors='replace').read())
+    t = t[0] if isinstance(t, tuple) else t
+    def conv(x):
+        if L.eval('type')(x) == 'table':
+            keys = list(x.keys())
+            if keys and all(isinstance(k, int) for k in keys):
+                return [conv(x[k]) for k in sorted(keys)]
+            return {k: conv(x[k]) for k in keys}
+        return x
+    return conv(t)
+
+
+def porter_check(job, set_pieces, pp_file, keep_file, items_db, slipable):
+    """set_pieces: list of (path, name). Returns (missing {name: [paths]}, unused [names], unknown [names], packing [names])."""
+    plist = lua_table_file(pp_file) or []
+    ex = lua_table_file(keep_file) or {}
+    def ids(n):
+        return {x['id'] for x in items_db.get(n.lower(), [])}
+    def group(g):
+        out = set()
+        for k in ('ALL', job):
+            for n in (ex.get(g) or {}).get(k) or []:
+                out |= ids(n)
+        return out
+    keep, stored = group('keep'), group('stored')
+    on_list, unknown = set(), []
+    for n in plist:
+        if ids(n):
+            on_list |= ids(n)
+        else:
+            unknown.append(n)
+    used, missing, packing = set(), {}, set()
+    for path, name in set_pieces:
+        i = ids(name)
+        if not i:
+            continue
+        used |= i
+        if (i & slipable) and not (i & on_list) and not (i & stored):
+            en = items_db[name.lower()][0]['en']
+            missing.setdefault(en, []).append(path)
+        if path == 'sets.packing' and (i & on_list):
+            packing.add(items_db[name.lower()][0]['en'])
+    unused = [n for n in plist if ids(n) and not (ids(n) & (used | keep))]
+    return missing, unused, unknown, sorted(packing)
 
 
 SEVERITY = {'unknown-item': 'error', 'wrong-job': 'error', 'wrong-slot': 'error', 'rare-twice': 'error',
@@ -268,6 +327,7 @@ def main():
     ap.add_argument('--data', default='data/Linktri', help='folder with <Name>_<Job>_Gear.lua files')
     ap.add_argument('--job', help='only this job (e.g. DNC)')
     ap.add_argument('--markdown', help='also write a markdown report here')
+    ap.add_argument('--porter', help='PorterPacker data folder: also compare each job with its PorterPacker list')
     ap.add_argument('--summary-json', help='write counts (errors, broken files) here for CI')
     ap.add_argument('--fail-on-broken', action='store_true', help='exit 1 if any .lua file has broken code')
     ap.add_argument('--show-info', action='store_true', help='also list "unresolved" (info) findings')
@@ -296,6 +356,10 @@ def main():
         md.append('')
 
     files = sorted(glob.glob(os.path.join(args.data, '*_*_Gear.lua')))
+    porter = {}
+    name_prefix = os.path.basename(os.path.normpath(args.data))
+    keep_file = os.path.join(args.data, f'{name_prefix}-PorterKeep.lua')
+    slipable = load_slipable(args.resources) if args.porter else set()
     for f in files:
         m = re.search(r'_([A-Za-z]{3})_Gear\.lua$', f)
         if not m or m.group(1).upper() not in JOBS:
@@ -303,7 +367,11 @@ def main():
         job = m.group(1).upper()
         if args.job and job != args.job.upper():
             continue
-        findings, notes = lint_job(job, f, items_file, items_db)
+        findings, notes, pieces = lint_job(job, f, items_file, items_db)
+        if args.porter:
+            pp_file = os.path.join(args.porter, f'{name_prefix}_{job}.lua')
+            if os.path.exists(pp_file):
+                porter[job] = porter_check(job, pieces, pp_file, keep_file, items_db, slipable)
         findings = [x for x in findings if not ignored(rules, x[0], job, x[3])]
         shown = [x for x in findings if args.show_info or SEVERITY[x[0]] != 'info']
         for x in findings:
@@ -325,6 +393,30 @@ def main():
             print(line)
             md.append('- ' + line.strip())
         md.append('')
+    if porter:
+        md.append('# PorterPacker lists vs GearSwap sets')
+        md.append('')
+        md.append(f'Exceptions go in data/{name_prefix}/{name_prefix}-PorterKeep.lua. Info only: nothing here fails a run or opens an issue.')
+        md.append('')
+        print('PorterPacker lists vs GearSwap sets:')
+        for job, (missing, unused, unknown, packing) in sorted(porter.items()):
+            if not (missing or unused or unknown or packing):
+                continue
+            md.append(f'## {job}')
+            print(f' {job}:')
+            if missing:
+                line = 'Used in a set but not on the list: ' + ', '.join(f'{n} ({v[0]}' + (f' +{len(v) - 1}' if len(v) > 1 else '') + ')' for n, v in sorted(missing.items()))
+                md.append('- ' + line); print('   ' + line)
+            if packing:
+                line = 'On the list but also in sets.packing: ' + ', '.join(packing)
+                md.append('- ' + line); print('   ' + line)
+            if unknown:
+                line = 'On the list but no item has that name: ' + ', '.join(unknown)
+                md.append('- ' + line); print('   ' + line)
+            if unused:
+                line = f'On the list but no set uses it ({len(unused)}): ' + ', '.join(unused)
+                md.append('- ' + line); print('   ' + line)
+            md.append('')
     summary = (f'BROKEN CODE in {len(broken)} file(s). ' if broken else '') + f'Total: {total["error"]} error(s), {total["rule"]} house-rule finding(s), {total["info"]} info'
     print(summary)
     md.insert(2, summary)
