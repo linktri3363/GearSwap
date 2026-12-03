@@ -132,7 +132,7 @@ function init_gear_sets()
     -- Precast sets to enhance JAs
     sets.precast.JA["Tactical Switch"] = {feet = "Karagoz Scarpe +3"} -- original: Pitre Babouches +3
     sets.precast.JA["Repair"] = {ammo = "Automat. Oil +3", feet = "Foire Babouches +4"} -- original: feet Foire Bab. +2, hands Foire Dastanas +2
-    sets.precast.JA["Maintenance"] = {ammo = "Automat. Oil +3", head = "Foire Taj +3"} -- original: Foire Taj +2
+    sets.precast.JA["Maintenance"] = {ammo = "Automat. Oil +3", head = "Foire Taj +4"} -- original: Foire Taj +2 (then +3)
 
     -- original: main Ohtas (not owned), body Foire Tobe +2
     sets.precast.JA.Maneuver = {
@@ -266,7 +266,7 @@ function init_gear_sets()
     -- original: Anwig Salade (not owned), Isa Belt, Odnowa ear2
     sets.idle.Pet.Engaged.Tank = {
         -- ammo = "Voluspa Tathlum", -- removed: non-oil ammo unequips the animator
-        head = "Foire Taj +3",
+        head = "Foire Taj +4", -- 2026-12-03: was +3
         neck = "Shulmanu Collar",
         ear1 = "Burana Earring",
         ear2 = "Kara. Earring +1",
