@@ -787,7 +787,7 @@ sets.exported = {
     left_ear="Crep. Earring",
     left_ear="Signal Pearl",
     left_ear="Phawaylla Earring",
-    left_ear={ name="Arbatel Earring +1", augments={'System: 1 ID: 1676 Val: 0','Mag. Acc.+14','Enmity-4',}},
+    left_ear={ name="Arbatel Earring +1", augments={'System: 1 ID: 1676 Val: 0','Mag. Acc.+15','Enmity-5',}},
     left_ear={ name="Bhikku Earring +1", augments={'System: 1 ID: 1676 Val: 0','Accuracy+13','Mag. Acc.+13','"Store TP"+4',}},
     left_ear="Magnetic Earring",
     left_ear="Hermetic Earring",
