@@ -1019,6 +1019,14 @@ function user_job_precast(spell, spellMap, eventArgs)
     end
 end
 
+-- LINKTRI 2026-12-05: announce Bolster in party chat with auto-translate phrases: {Bolster} {Just used it.}
+-- auto_translate() is Sel's helper (libs/Sel-Utility.lua); it falls back to plain text if a phrase isn't found.
+function user_job_aftercast(spell, spellMap, eventArgs)
+    if spell.english == 'Bolster' and not spell.interrupted and party and party.count > 1 then
+        windower.chat.input('/p '..auto_translate('Bolster')..' '..auto_translate('Just used it.'))
+    end
+end
+
 function select_default_macro_book()
     set_macro_page(1, 21)
 end
