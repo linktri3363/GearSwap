@@ -1058,6 +1058,45 @@ function user_job_buff_change(buff, gain)
     if buff == 'sleep' and gain then
         lorg_mor_wake("Sleep detected")
     end
+    if buff:lower() == 'bolster' then
+        bolster_countdown(gain)
+    end
+end
+
+-- LINKTRI 2026-12-05: Bolster countdown in party chat (auto-translate phrases):
+--   {Bolster} {Time remaining} 2 {Minute}  -> 1 minute after Bolster starts
+--   {Bolster} {Time remaining} 1 {Minute}  -> 2 minutes after Bolster starts
+--   {Bolster} {Down}                       -> the moment the Bolster buff wears off
+-- Bolster lasts 3 minutes; change bolster_duration if yours runs longer.
+bolster_duration = 180
+local bolster_timers = {}
+
+local function party_say(text)
+    if party and party.count > 1 then
+        windower.chat.input('/p '..text)
+    end
+end
+
+function bolster_countdown(gain)
+    for _, co in ipairs(bolster_timers) do
+        pcall(coroutine.close, co)
+    end
+    bolster_timers = {}
+    local tag = auto_translate('Bolster')
+    if gain then
+        for _, mins in ipairs({2, 1}) do
+            local delay = bolster_duration - mins * 60
+            if delay > 0 then
+                bolster_timers[#bolster_timers + 1] = coroutine.schedule(function()
+                    if buffactive['Bolster'] then
+                        party_say(tag..' '..auto_translate('Time remaining')..' '..mins..' '..auto_translate('Minute'))
+                    end
+                end, delay)
+            end
+        end
+    else
+        party_say(tag..' '..auto_translate('Down'))
+    end
 end
 
 -- Optional: Add a manual test command
