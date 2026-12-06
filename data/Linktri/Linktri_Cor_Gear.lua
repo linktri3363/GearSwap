@@ -735,3 +735,70 @@ autows_list = {
     ["Leaden"] = "Leaden Salute",
     ["DualLeaden"] = "Leaden Salute"
 }
+
+-- LINKTRI 2026-12-05: Phantom Roll wear reminders.
+--   Echo (only you see it) 60, 30 and 10 seconds before your first active roll wears off.
+--   When a roll wears off: /p {Gather together.} {Phantom Roll}  (party only; skipped if you rolled again within 2 seconds,
+--   e.g. a new roll pushing out an old one).
+-- Rolls last 5 minutes by default. If yours last longer (job points / gear), the file learns the real length the first
+-- time a roll wears off on its own and uses that for later reminders. You can also set roll_duration here in seconds.
+roll_duration = 300
+local roll_start = {}
+local roll_timers = {}
+local last_roll_gain = 0
+local last_roll_call = 0
+
+local function is_roll(buff)
+    return buff:lower():endswith(' roll')
+end
+
+local function schedule_roll_warnings()
+    for _, co in ipairs(roll_timers) do
+        pcall(coroutine.close, co)
+    end
+    roll_timers = {}
+    local first_name, first_end
+    for name, started in pairs(roll_start) do
+        local ends = started + roll_duration
+        if not first_end or ends < first_end then
+            first_name, first_end = name, ends
+        end
+    end
+    if not first_end then return end
+    for _, secs in ipairs({60, 30, 10}) do
+        local delay = first_end - secs - os.time()
+        if delay > 0 then
+            roll_timers[#roll_timers + 1] = coroutine.schedule(function()
+                if roll_start[first_name] then
+                    add_to_chat(secs == 10 and 123 or 207, '[Rolls] '..first_name..' wears off in '..secs..' seconds!')
+                end
+            end, delay)
+        end
+    end
+end
+
+function user_job_buff_change(buff, gain, eventArgs)
+    if not is_roll(buff) then return end
+    local name = buff:ucfirst()
+    local now = os.time()
+    if gain then
+        roll_start[name] = now
+        last_roll_gain = now
+    else
+        local started = roll_start[name]
+        roll_start[name] = nil
+        if started then
+            local lasted = now - started
+            if lasted > roll_duration and lasted <= 600 then
+                roll_duration = lasted
+            end
+        end
+        coroutine.schedule(function()
+            if os.time() - last_roll_gain > 2 and os.time() - last_roll_call > 30 and party and party.count > 1 then
+                last_roll_call = os.time()
+                windower.chat.input('/p '..auto_translate('Gather together.')..' '..auto_translate('Phantom Roll'))
+            end
+        end, 2)
+    end
+    schedule_roll_warnings()
+end
