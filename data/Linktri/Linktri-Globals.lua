@@ -1,6 +1,26 @@
 --Place for settings and custom functions to work across one characters, all jobs.
 latency = .75
 
+-- LINKTRI 2026-12-06: chat lines in some colors (e.g. 207 blue) lose their color where the chat log wraps them.
+-- linktri_chat splits a long message into short lines itself, so every line keeps its color.
+-- Lines after the first are indented two more spaces than the message.
+function linktri_chat(mode, text, width)
+	width = width or 52
+	text = tostring(text)
+	local indent = text:match('^( *)')
+	local line, first = '', true
+	local function flush()
+		if line ~= '' then add_to_chat(mode, indent .. (first and '' or '  ') .. line); first = false end
+		line = ''
+	end
+	for word in text:gmatch('%S+') do
+		local room = width - #indent - (first and 0 or 2)
+		if line ~= '' and #line + 1 + #word > room then flush() end
+		line = line == '' and word or (line .. ' ' .. word)
+	end
+	flush()
+end
+
 --If this is set to true it will prevent you from casting shadows when you have more up than that spell would generate.
 conserveshadows = false
 
@@ -183,7 +203,7 @@ local function inv_resync_check()
 
 	if fixed > 0 then
 		if os.clock() - inv_resync_last_msg >= 60 then
-			add_to_chat(122, '[GearSwap] Inventory resynced from the game client: '..fixed..' bag slot(s) corrected.')
+			linktri_chat(122, '[GearSwap] Inventory resynced from the game client: '..fixed..' bag slot(s) corrected.')
 			inv_resync_last_msg = os.clock()
 		end
 		send_command('gs c update')
@@ -198,7 +218,7 @@ windower.register_event('prerender', function()
 	if not ok then
 		inv_resync_pending = {}
 		if os.clock() - inv_resync_last_msg >= 60 then
-			add_to_chat(123, '[GearSwap] Inventory resync check skipped: '..tostring(err))
+			linktri_chat(123, '[GearSwap] Inventory resync check skipped: '..tostring(err))
 			inv_resync_last_msg = os.clock()
 		end
 	end
@@ -267,14 +287,14 @@ end
 local function inv_full_rebuild_report(manual)
 	local ok, fixed, reason = pcall(inv_full_rebuild)
 	if not ok then
-		add_to_chat(123, '[GearSwap] Inventory rebuild skipped: '..tostring(fixed))
+		linktri_chat(123, '[GearSwap] Inventory rebuild skipped: '..tostring(fixed))
 	elseif fixed == nil then
-		if manual then add_to_chat(123, '[GearSwap] Inventory rebuild skipped: '..tostring(reason)..'. Try again in a moment.') end
+		if manual then linktri_chat(123, '[GearSwap] Inventory rebuild skipped: '..tostring(reason)..'. Try again in a moment.') end
 	elseif fixed > 0 then
-		add_to_chat(122, '[GearSwap] Inventory rebuilt from the game client: '..fixed..' bag slot(s) were out of date.')
+		linktri_chat(122, '[GearSwap] Inventory rebuilt from the game client: '..fixed..' bag slot(s) were out of date.')
 		send_command('gs c update')
 	elseif manual then
-		add_to_chat(122, '[GearSwap] Inventory rebuilt from the game client: already up to date.')
+		linktri_chat(122, '[GearSwap] Inventory rebuilt from the game client: already up to date.')
 	end
 end
 
@@ -292,25 +312,6 @@ end
 
 -- LINKTRI 2026-11-28: engaged <t> -> <stpc> (support) / <stnpc> (SwarmTarget, Ctrl+Alt+S). Comment out to roll back.
 
--- LINKTRI 2026-12-06: chat lines in some colors (e.g. 207 blue) lose their color where the chat log wraps them.
--- linktri_chat splits a long message into short lines itself, so every line keeps its color.
--- Lines after the first are indented two more spaces than the message.
-function linktri_chat(mode, text, width)
-	width = width or 52
-	text = tostring(text)
-	local indent = text:match('^( *)')
-	local line, first = '', true
-	local function flush()
-		if line ~= '' then add_to_chat(mode, indent .. (first and '' or '  ') .. line); first = false end
-		line = ''
-	end
-	for word in text:gmatch('%S+') do
-		local room = width - #indent - (first and 0 or 2)
-		if line ~= '' and #line + 1 + #word > room then flush() end
-		line = line == '' and word or (line .. ' ' .. word)
-	end
-	flush()
-end
 
 include('Linktri-SmartTarget.lua')
 

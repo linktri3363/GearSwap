@@ -38,7 +38,7 @@ end
 local function cg_save()
 	local f = io.open(cg_file, 'w')
 	if not f then
-		add_to_chat(123, '[Capacity] Could not save settings to '..cg_file)
+		linktri_chat(123, '[Capacity] Could not save settings to '..cg_file)
 		return
 	end
 	for token in pairs(cg_off) do f:write(token..'\n') end
@@ -74,7 +74,7 @@ local function cg_force_off(reason)
 			internal_enable_set('UseItem')
 		end
 		send_command('gs c update')
-		if reason then add_to_chat(122, reason) end
+		if reason then linktri_chat(122, reason) end
 	end
 end
 
