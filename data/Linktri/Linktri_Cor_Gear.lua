@@ -318,7 +318,7 @@ function init_gear_sets()
         neck = "Light Gorget",           -- original: "Fotia Gorget" (not owned); Fusion latent
         ear1 = "Moonshade Earring",
         ear2 = "Chas. Earring +2",       -- original: "Telos Earring"; AGI+13
-        body = "Nyame Mail",             -- original: "Laksa. Frac +3" (not owned)
+        body = "Laksa. Frac +3",         -- LINKTRI 2026-12-06: AGI+45, R.Acc+57, R.Atk+35, WSD+10% (was Nyame Mail: AGI+33, R.Acc+40, R.Atk+30, WSD+12%)
         hands = "Chasseur's Gants +3",   -- original: "Meg. Gloves +2" (not owned); WSD+12%
         ring1 = "Ephramad's Ring",       -- original: "Regal Ring" (not owned); AGI+10, R.Acc/R.Atk+20, PDL+10%
         ring2 = "Dingir Ring",
