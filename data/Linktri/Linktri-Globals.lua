@@ -291,6 +291,27 @@ function user_self_command(commandArgs, eventArgs)
 end
 
 -- LINKTRI 2026-11-28: engaged <t> -> <stpc> (support) / <stnpc> (SwarmTarget, Ctrl+Alt+S). Comment out to roll back.
+
+-- LINKTRI 2026-12-06: chat lines in some colors (e.g. 207 blue) lose their color where the chat log wraps them.
+-- linktri_chat splits a long message into short lines itself, so every line keeps its color.
+-- Lines after the first are indented two more spaces than the message.
+function linktri_chat(mode, text, width)
+	width = width or 52
+	text = tostring(text)
+	local indent = text:match('^( *)')
+	local line, first = '', true
+	local function flush()
+		if line ~= '' then add_to_chat(mode, indent .. (first and '' or '  ') .. line); first = false end
+		line = ''
+	end
+	for word in text:gmatch('%S+') do
+		local room = width - #indent - (first and 0 or 2)
+		if line ~= '' and #line + 1 + #word > room then flush() end
+		line = line == '' and word or (line .. ' ' .. word)
+	end
+	flush()
+end
+
 include('Linktri-SmartTarget.lua')
 
 -- LINKTRI 2026-11-29: EB2 GearSwap adapter (pDIF auto-swap: PDL pieces on capped weapon skills).

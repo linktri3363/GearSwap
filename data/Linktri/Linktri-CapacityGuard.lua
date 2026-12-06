@@ -88,11 +88,11 @@ local function cg_check(announce)
 	end
 	if not announce then return end
 	if all_done and not cg_off.ALL then
-		add_to_chat(207, '[Capacity] All 22 jobs have spent 2,100 job points, so no job needs capacity points anymore.')
-		add_to_chat(207, '[Capacity] To turn Capacity mode off for every job: //gs c capacity alloff')
+		linktri_chat(207, '[Capacity] All 22 jobs have spent 2,100 job points, so no job needs capacity points anymore.')
+		linktri_chat(207, '[Capacity] To turn Capacity mode off for every job: //gs c capacity alloff')
 	elseif this_done and not cg_blocked() then
-		add_to_chat(207, '[Capacity] '..player.main_job..' has spent all 2,100 job points, so it no longer needs capacity points.')
-		add_to_chat(207, '[Capacity] To turn Capacity mode off for '..player.main_job..': //gs c capacity off')
+		linktri_chat(207, '[Capacity] '..player.main_job..' has spent all 2,100 job points, so it no longer needs capacity points.')
+		linktri_chat(207, '[Capacity] To turn Capacity mode off for '..player.main_job..': //gs c capacity off')
 	end
 end
 
@@ -101,12 +101,12 @@ local function cg_status()
 	for _, j in ipairs(cg_jobs()) do
 		if cg_done(j.spent) then done[#done + 1] = j.job else notdone[#notdone + 1] = j.job..' ('..j.spent..')' end
 	end
-	add_to_chat(122, '[Capacity] Done (2,100 JP spent): '..(#done > 0 and table.concat(done, ' ') or 'none'))
-	add_to_chat(122, '[Capacity] Still earning (JP spent): '..(#notdone > 0 and table.concat(notdone, ' ') or 'none'))
+	linktri_chat(122, '[Capacity] Done (2,100 JP spent): '..(#done > 0 and table.concat(done, ' ') or 'none'))
+	linktri_chat(122, '[Capacity] Still earning (JP spent): '..(#notdone > 0 and table.concat(notdone, ' ') or 'none'))
 	local off = {}
 	for token in pairs(cg_off) do off[#off + 1] = token end
 	table.sort(off)
-	add_to_chat(122, '[Capacity] Turned off for: '..(#off > 0 and table.concat(off, ' ') or 'none')
+	linktri_chat(122, '[Capacity] Turned off for: '..(#off > 0 and table.concat(off, ' ') or 'none')
 		..' | Capacity mode is '..(state.Capacity.value and 'ON' or 'off')..' on '..player.main_job)
 end
 
@@ -130,17 +130,17 @@ function user_self_command(commandArgs, eventArgs)
 		if sub == 'off' then
 			cg_off[job] = true; cg_save()
 			cg_force_off()
-			add_to_chat(122, '[Capacity] Capacity mode turned off for '..job..'. (//gs c capacity on to undo)')
+			linktri_chat(122, '[Capacity] Capacity mode turned off for '..job..'. (//gs c capacity on to undo)')
 		elseif sub == 'on' then
 			cg_off[job] = nil; cg_save()
-			add_to_chat(122, '[Capacity] Capacity mode allowed again for '..job..(cg_off.ALL and ' (but alloff is still set: //gs c capacity allon)' or '')..'.')
+			linktri_chat(122, '[Capacity] Capacity mode allowed again for '..job..(cg_off.ALL and ' (but alloff is still set: //gs c capacity allon)' or '')..'.')
 		elseif sub == 'alloff' then
 			cg_off.ALL = true; cg_save()
 			cg_force_off()
-			add_to_chat(122, '[Capacity] Capacity mode turned off for all jobs. (//gs c capacity allon to undo)')
+			linktri_chat(122, '[Capacity] Capacity mode turned off for all jobs. (//gs c capacity allon to undo)')
 		elseif sub == 'allon' then
 			cg_off.ALL = nil; cg_save()
-			add_to_chat(122, '[Capacity] All-jobs switch cleared. Per-job settings still apply.')
+			linktri_chat(122, '[Capacity] All-jobs switch cleared. Per-job settings still apply.')
 		else
 			cg_status()
 		end

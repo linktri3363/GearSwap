@@ -145,20 +145,20 @@ function GL.report(findings, verbose)
 		table.insert(groups[key].paths, f[3])
 	end
 	if #order == 0 then
-		if verbose then windower.add_to_chat(158, 'GearLint: '..player.main_job..' sets are clean.') end
+		if verbose then linktri_chat(158, 'GearLint: '..player.main_job..' sets are clean.') end
 		return
 	end
-	windower.add_to_chat(123, 'GearLint: '..#order..' gear problem(s) in your '..player.main_job..' sets (GearSwap skips these pieces):')
+	linktri_chat(123, 'GearLint: '..#order..' gear problem(s) in your '..player.main_job..' sets (GearSwap skips these pieces):')
 	local limit = verbose and #order or math.min(#order, 6)
 	for i = 1, limit do
 		local g = groups[order[i]]
 		local where = g.paths[1]..(#g.paths > 1 and (' +'..(#g.paths - 1)..' more set(s)') or '')
-		windower.add_to_chat(123, '  '..g.problem..': '..g.name..'  ['..where..']')
+		linktri_chat(123, '  '..g.problem..': '..g.name..'  ['..where..']')
 		if verbose and #g.paths > 1 then
-			for j = 2, #g.paths do windower.add_to_chat(8, '      also '..g.paths[j]) end
+			for j = 2, #g.paths do linktri_chat(8, '      also '..g.paths[j]) end
 		end
 	end
-	if limit < #order then windower.add_to_chat(123, '  ...and '..(#order - limit)..' more. Type //gs c gearlint for the full list.') end
+	if limit < #order then linktri_chat(123, '  ...and '..(#order - limit)..' more. Type //gs c gearlint for the full list.') end
 end
 
 function GL.owned()
@@ -184,10 +184,10 @@ function GL.owned()
 			end
 		end
 	end)
-	if #order == 0 then windower.add_to_chat(158, 'GearLint: you have every piece your '..player.main_job..' sets use.') return end
+	if #order == 0 then linktri_chat(158, 'GearLint: you have every piece your '..player.main_job..' sets use.') return end
 	table.sort(order)
-	windower.add_to_chat(207, 'GearLint: '..#order..' piece(s) in your '..player.main_job..' sets aren\'t in any bag you can reach (maybe on a slip or a mule):')
-	for _, n in ipairs(order) do windower.add_to_chat(207, '  '..n..' ('..missing[n]..' set(s))') end
+	linktri_chat(207, 'GearLint: '..#order..' piece(s) in your '..player.main_job..' sets aren\'t in any bag you can reach (maybe on a slip or a mule):')
+	for _, n in ipairs(order) do linktri_chat(207, '  '..n..' ('..missing[n]..' set(s))') end
 end
 
 -- //gs c gearlint porter: compare this job's sets with its PorterPacker list.
@@ -208,7 +208,7 @@ function GL.porter()
 	local pp_path = pp_dir..player.name..'_'..job..'.lua'
 	if not windower.file_exists(pp_path) then pp_path = pp_dir..job..'.lua' end
 	local list = load_lua_table(pp_path)
-	if not list then windower.add_to_chat(123, 'GearLint: no PorterPacker list found for '..job..'.') return end
+	if not list then linktri_chat(123, 'GearLint: no PorterPacker list found for '..job..'.') return end
 	local keep_path = gearswap.pathsearch({player.name..'-PorterKeep.lua'})
 	local ex = keep_path and load_lua_table(keep_path) or {}
 
@@ -267,33 +267,33 @@ function GL.porter()
 	end
 
 	local clean = #missing_order == 0 and #unused == 0 and #unknown == 0 and not next(packing_conflict)
-	if clean then windower.add_to_chat(158, 'GearLint: '..job..' PorterPacker list matches your sets.') return end
-	windower.add_to_chat(207, 'GearLint: '..job..' sets vs PorterPacker list:')
+	if clean then linktri_chat(158, 'GearLint: '..job..' PorterPacker list matches your sets.') return end
+	linktri_chat(207, 'GearLint: '..job..' sets vs PorterPacker list:')
 	if #missing_order > 0 then
 		table.sort(missing_order)
-		windower.add_to_chat(123, '  Used in a set but not on the list ('..#missing_order..'): stays on its slip, GearSwap skips it')
+		linktri_chat(123, '  Used in a set but not on the list ('..#missing_order..'): stays on its slip, GearSwap skips it')
 		for _, n in ipairs(missing_order) do
-			windower.add_to_chat(123, '    '..n..'  ['..missing[n][1]..(#missing[n] > 1 and (' +'..(#missing[n] - 1)..' more') or '')..']')
+			linktri_chat(123, '    '..n..'  ['..missing[n][1]..(#missing[n] > 1 and (' +'..(#missing[n] - 1)..' more') or '')..']')
 		end
 	end
 	for n in pairs(packing_conflict) do
-		windower.add_to_chat(123, '  On the list but also in sets.packing (worn while packing): '..n)
+		linktri_chat(123, '  On the list but also in sets.packing (worn while packing): '..n)
 	end
 	if #unknown > 0 then
-		windower.add_to_chat(123, '  On the list but no item has that name: '..table.concat(unknown, ', '))
+		linktri_chat(123, '  On the list but no item has that name: '..table.concat(unknown, ', '))
 	end
 	if #unused > 0 then
-		windower.add_to_chat(207, '  On the list but no set uses it ('..#unused..'):')
+		linktri_chat(207, '  On the list but no set uses it ('..#unused..'):')
 		for i = 1, #unused, 4 do
-			windower.add_to_chat(207, '    '..table.concat({unused[i], unused[i + 1], unused[i + 2], unused[i + 3]}, ', '))
+			linktri_chat(207, '    '..table.concat({unused[i], unused[i + 1], unused[i + 2], unused[i + 3]}, ', '))
 		end
 	end
-	windower.add_to_chat(8, '  Exceptions go in '..player.name..'-PorterKeep.lua')
+	linktri_chat(8, '  Exceptions go in '..player.name..'-PorterKeep.lua')
 end
 
 function GL.run(verbose)
 	local ok, err = pcall(function() GL.report(GL.check(), verbose) end)
-	if not ok and verbose then windower.add_to_chat(123, 'GearLint failed: '..tostring(err)) end
+	if not ok and verbose then linktri_chat(123, 'GearLint failed: '..tostring(err)) end
 end
 
 LinktriGearLint = GL
@@ -308,7 +308,7 @@ function user_self_command(commandArgs, eventArgs)
 		local sub = commandArgs[2] and commandArgs[2]:lower()
 		if sub == 'owned' or sub == 'porter' then
 			local ok, err = pcall(sub == 'owned' and GL.owned or GL.porter)
-			if not ok then windower.add_to_chat(123, 'GearLint failed: '..tostring(err)) end
+			if not ok then linktri_chat(123, 'GearLint failed: '..tostring(err)) end
 		else
 			GL.run(true)
 		end
