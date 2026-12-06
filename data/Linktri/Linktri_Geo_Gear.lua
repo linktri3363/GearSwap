@@ -1295,22 +1295,9 @@ end
 -- -------------------------------------------------------------------------
 function cardinal_init()
 	cardinal_load_config()
+	cardinal_ui_build()
 
-	local settings = {
-		pos   = {x=cardinal_cfg.x, y=cardinal_cfg.y},
-		text  = {font='Arial', size=11},
-		flags = {draggable=true},
-	}
-	cardinal_display = texts.new('${value}', settings)
-	cardinal_display:bold(true)
-	cardinal_display:bg_alpha(160)
-	cardinal_display:bg_color(0, 0, 0)
-	cardinal_display:stroke_width(2)
-	cardinal_display:stroke_transparency(192)
-	cardinal_display:draggable(true)
-	cardinal_display:visible(false)  -- prerender controls actual visibility
-
-	-- Save position when drag is released
+	-- Save position when the title is dragged and released
 	windower.register_event('mouse', function(type, x, y)
 		-- type 2 = mouse left release
 		if type == 2 and cardinal_display then
@@ -1322,6 +1309,102 @@ function cardinal_init()
 			end
 		end
 	end)
+end
+
+-- -------------------------------------------------------------------------
+-- EB2 look (LINKTRI 2026-12-06): bold stroked Grammara text with no background box, and EnemyBar2-style
+-- bars (cap + dark body + coloured fill) instead of the old block-character bars.
+-- Bar textures come from your EnemyBar2 folder if it's installed, otherwise from GearSwap\data\Linktri\EB2Look.
+-- Drag the "Cardinal Chant" title to move the whole display; the position is saved when you let go.
+-- -------------------------------------------------------------------------
+local cardinal_images = require('images')
+local CARD_FONT, CARD_SIZE = 'Grammara', 9
+local CARD_STROKE = {width = 2, alpha = 180, red = 50, green = 50, blue = 50}
+local CARD_BAR_W, CARD_BAR_H = 150, 12
+local CARD_HEADER_COL = {200, 220, 255}
+local CARD_GRAY = {180, 180, 180}
+local cardinal_ui = nil
+
+local function cardinal_tex(name)
+	local eb2 = windower.windower_path .. 'addons/enemybar2/' .. name
+	if windower.file_exists(eb2) then return eb2 end
+	return windower.addon_path .. 'data/Linktri/EB2Look/' .. name
+end
+
+local function cardinal_new_text(size, draggable)
+	return texts.new('', {
+		pos   = {x = 0, y = 0},
+		text  = {font = CARD_FONT, size = size, stroke = CARD_STROKE},
+		flags = {bold = true, draggable = draggable or false, italic = false},
+		bg    = {visible = false},
+	})
+end
+
+local function cardinal_new_image(file, w)
+	return cardinal_images.new({
+		pos = {x = 0, y = 0},
+		visible = false,
+		color = {alpha = 255, red = 255, green = 255, blue = 255},
+		size = {width = w, height = CARD_BAR_H},
+		texture = {path = cardinal_tex(file), fit = true},
+		repeatable = {x = 1, y = 1},
+		draggable = false,
+	})
+end
+
+function cardinal_ui_build()
+	cardinal_display = cardinal_new_text(CARD_SIZE + 1, true)   -- title; also the drag handle
+	cardinal_display:pos(cardinal_cfg.x, cardinal_cfg.y)
+	cardinal_display:text('Cardinal Chant')
+	cardinal_display:color(unpack(CARD_HEADER_COL))
+	cardinal_display:hide()
+	cardinal_ui = {note = cardinal_new_text(CARD_SIZE), rows = {}}
+	for i = 1, 2 do
+		cardinal_ui.rows[i] = {
+			label = cardinal_new_text(CARD_SIZE),
+			pct   = cardinal_new_text(CARD_SIZE),
+			lcap  = cardinal_new_image('bg_cap.png', 1),
+			bg    = cardinal_new_image('bg_body.png', CARD_BAR_W),
+			fg    = cardinal_new_image('fg_body.png', CARD_BAR_W),
+			rcap  = cardinal_new_image('bg_cap.png', 1),
+		}
+	end
+end
+
+local function cardinal_hide_rows(from)
+	if not cardinal_ui then return end
+	for i = from, 2 do
+		for _, e in pairs(cardinal_ui.rows[i]) do e:hide() end
+	end
+end
+
+local function cardinal_hide_all()
+	if cardinal_display then cardinal_display:hide() end
+	if cardinal_ui then cardinal_ui.note:hide() end
+	cardinal_hide_rows(1)
+end
+
+-- One row: coloured label, then an EB2 bar filled to pct with the percentage to its right.
+local function cardinal_draw_row(i, x, y, data, pct, col)
+	local r = cardinal_ui.rows[i]
+	r.label:text(data.arrow .. ' ' .. data.dir .. '   ' .. data.bonus)
+	r.label:color(unpack(col))
+	r.label:pos(x, y)
+	r.label:show()
+
+	local by = y + CARD_SIZE + 7
+	local half = {math.floor(col[1] / 2), math.floor(col[2] / 2), math.floor(col[3] / 2)}
+	r.lcap:color(unpack(col));  r.lcap:pos(x, by);                  r.lcap:show()
+	r.bg:color(unpack(col));    r.bg:pos(x + 1, by);                r.bg:show()
+	r.fg:color(unpack(col));    r.fg:pos(x + 1, by)
+	r.fg:width(math.max(0, math.floor(CARD_BAR_W * pct / 100)))
+	if pct > 0 then r.fg:show() else r.fg:hide() end
+	r.rcap:color(unpack(half)); r.rcap:pos(x + 1 + CARD_BAR_W, by); r.rcap:show()
+
+	r.pct:text(pct .. '%')
+	r.pct:color(255, 255, 255)
+	r.pct:pos(x + CARD_BAR_W + 8, by - 2)
+	r.pct:show()
 end
 
 -- -------------------------------------------------------------------------
@@ -1343,10 +1426,10 @@ local cardinal_bonuses = {
 }
 
 local cardinal_colors = {
-	['Mag. Atk. Bonus']   = '\\cs(255,120,80)',
-	['Magic Crit Chance'] = '\\cs(255,220,50)',
-	['Magic Burst Bonus'] = '\\cs(120,180,255)',
-	['Mag. Acc. Bonus']   = '\\cs(100,255,160)',
+	['Mag. Atk. Bonus']   = {255, 120, 80},
+	['Magic Crit Chance'] = {255, 220, 50},
+	['Magic Burst Bonus'] = {120, 180, 255},
+	['Mag. Acc. Bonus']   = {100, 255, 160},
 }
 
 local function cardinal_get_direction(me, target)
@@ -1389,39 +1472,30 @@ local function cardinal_get_direction(me, target)
 	}
 end
 
--- Fill bar: 10 chars wide using Unicode block characters
-local function cardinal_bar(pct)
-	local filled = math.floor(pct / 10 + 0.5)
-	return string.rep('█', filled) .. string.rep('░', 10 - filled)
-end
-
-local function cardinal_build_display(result, no_target)
-	local white = '\\cs(255,255,255)'
-	local gray  = '\\cs(180,180,180)'
-	local title = '\\cs(200,200,255)  -- Cardinal Chant --\\cs(255,255,255)\n'
+-- Paint the display. result = cardinal_get_direction() output, or nil with no_target = true.
+local function cardinal_render(result, no_target)
+	local x, y = cardinal_display:pos()
+	cardinal_display:show()
+	local row_y = y + CARD_SIZE + 9
 
 	if no_target then
-		return title .. gray .. '     (no target)' .. white
+		cardinal_ui.note:text('(no target)')
+		cardinal_ui.note:color(unpack(CARD_GRAY))
+		cardinal_ui.note:pos(x, row_y)
+		cardinal_ui.note:show()
+		cardinal_hide_rows(1)
+		return
 	end
+	cardinal_ui.note:hide()
 
+	local row_h = CARD_SIZE + 7 + CARD_BAR_H + 6
 	if result.pure then
-		local data  = (result.lower_pct >= 95) and result.lower or result.upper
-		local color = cardinal_colors[data.bonus] or white
-		return title
-			.. color .. data.arrow .. ' ' .. data.dir .. white
-			.. gray  .. '  [' .. data.bonus .. ']\n'
-			.. gray  .. '  ' .. cardinal_bar(100) .. '  100%' .. white
+		local data = (result.lower_pct >= 95) and result.lower or result.upper
+		cardinal_draw_row(1, x, row_y, data, 100, cardinal_colors[data.bonus] or {255, 255, 255})
+		cardinal_hide_rows(2)
 	else
-		local c1 = cardinal_colors[result.lower.bonus] or white
-		local c2 = cardinal_colors[result.upper.bonus] or white
-		return title
-			.. c1   .. result.lower.arrow .. ' ' .. result.lower.dir .. white
-			.. gray .. '  [' .. result.lower.bonus .. ']\n'
-			.. gray .. '  ' .. cardinal_bar(result.lower_pct) .. '  ' .. result.lower_pct .. '%\n'
-			.. c2   .. result.upper.arrow .. ' ' .. result.upper.dir .. white
-			.. gray .. '  [' .. result.upper.bonus .. ']\n'
-			.. gray .. '  ' .. cardinal_bar(result.upper_pct) .. '  ' .. result.upper_pct .. '%'
-			.. white
+		cardinal_draw_row(1, x, row_y, result.lower, result.lower_pct, cardinal_colors[result.lower.bonus] or {255, 255, 255})
+		cardinal_draw_row(2, x, row_y + row_h, result.upper, result.upper_pct, cardinal_colors[result.upper.bonus] or {255, 255, 255})
 	end
 end
 
@@ -1429,41 +1503,37 @@ end
 -- prerender update
 -- -------------------------------------------------------------------------
 windower.register_event('prerender', function()
-	if not cardinal_display then return end
+	if not cardinal_display or not cardinal_ui then return end
 	if not cardinal_cfg.visible then
-		cardinal_display:visible(false)
+		cardinal_hide_all()
 		return
 	end
 
 	local me = windower.ffxi.get_mob_by_target('me')
 	local target = windower.ffxi.get_mob_by_target('t')
 
-	-- Use current selected target (t) as primary source.
-	-- This ensures the display updates immediately when you select a different target
-	-- rather than persisting on the last mob you had hate on (bt).
+	-- Use current selected target (t) as primary source, so the display follows the target you select.
 	if not me then
-		cardinal_display:visible(false)
+		cardinal_hide_all()
 		return
 	end
 
 	if not target then
 		if cardinal_cfg.always_on then
-			cardinal_display.value = cardinal_build_display(nil, true)
-			cardinal_display:visible(true)
+			cardinal_render(nil, true)
 		else
-			cardinal_display:visible(false)
+			cardinal_hide_all()
 		end
 		return
 	end
 
 	local result = cardinal_get_direction(me, target)
 	if not result then
-		cardinal_display:visible(false)
+		cardinal_hide_all()
 		return
 	end
 
-	cardinal_display.value = cardinal_build_display(result, false)
-	cardinal_display:visible(true)
+	cardinal_render(result, false)
 end)
 
 -- -------------------------------------------------------------------------
