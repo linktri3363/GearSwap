@@ -1426,7 +1426,7 @@ local cardinal_bonuses = {
 }
 
 local cardinal_colors = {
-	['Mag. Atk. Bonus']   = {255, 120, 80},
+	['Mag. Atk. Bonus']   = {200, 160, 255},  -- soft lavender (was 255,120,80 red-orange)
 	['Magic Crit Chance'] = {255, 220, 50},
 	['Magic Burst Bonus'] = {120, 180, 255},
 	['Mag. Acc. Bonus']   = {100, 255, 160},
