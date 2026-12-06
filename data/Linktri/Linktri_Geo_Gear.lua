@@ -1511,6 +1511,9 @@ windower.register_event('prerender', function()
 
 	local me = windower.ffxi.get_mob_by_target('me')
 	local target = windower.ffxi.get_mob_by_target('t')
+	-- LINKTRI 2026-12-06: Cardinal Chant only boosts elemental magic on enemies, so players and NPCs count as
+	-- no target (spawn_type 16 = monster).
+	if target and target.spawn_type ~= 16 then target = nil end
 
 	-- Use current selected target (t) as primary source, so the display follows the target you select.
 	if not me then
