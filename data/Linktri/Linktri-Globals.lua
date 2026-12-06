@@ -300,3 +300,8 @@ if gearswap.pathsearch({'EB2-GearSwap.lua'}) then include('EB2-GearSwap.lua') en
 -- LINKTRI 2026-12-01: in-game GearLint. Warns in chat a few seconds after a job loads if a set has a piece
 -- GearSwap would skip (typo, wrong job, wrong slot). //gs c gearlint, //gs c gearlint owned. Comment out to roll back.
 include('Linktri-GearLint.lua')
+
+-- LINKTRI 2026-12-06: Capacity mode guard. Tells you when a job (or every job) has spent all 2,100 job points and
+-- no longer needs Capacity mode, and lets you turn it off per job or for all jobs. //gs c capacity status
+-- Comment out to roll back.
+include('Linktri-CapacityGuard.lua')
