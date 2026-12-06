@@ -597,10 +597,33 @@ end
 
 -- Same as PUP.lua's check_auto_pet, except Deploy only happens when AutoDeployMode is on.
 -- Auto Puppet still handles Activate / Deus Ex Automata / MP-refill Deactivate.
+-- LINKTRI 2026-12-06: if the automaton is over its elemental capacity, the game refuses Activate without
+-- starting the recast, so Auto Puppet used to retry every second. After that message, Auto Puppet waits
+-- until the automaton's head/frame/attachments change.
+local over_capacity_sig
+local function automaton_sig()
+    local m = windower.ffxi.get_mjob_data()
+    if not m then return nil end
+    local t = {tostring(m.head), tostring(m.frame)}
+    for i = 1, 12 do t[#t + 1] = tostring(m.attachments and m.attachments[i]) end
+    return table.concat(t, ',')
+end
+windower.raw_register_event('incoming text', function(original)
+    if original:find('exceeds one or more elemental capacity') and not over_capacity_sig then
+        over_capacity_sig = automaton_sig()
+        add_to_chat(123, 'Auto Puppet: automaton is over its elemental capacity. Not trying Activate again until its attachments change.')
+    end
+end)
+
 function check_auto_pet()
     if not state.AutoPuppetMode.value or in_town then return false end
 
     local abil_recasts = windower.ffxi.get_ability_recasts()
+
+    if not pet.isvalid and over_capacity_sig then
+        if automaton_sig() == over_capacity_sig then return false end
+        over_capacity_sig = nil
+    end
 
     if not pet.isvalid then
         if abil_recasts[205] < latency then
