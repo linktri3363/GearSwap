@@ -10,7 +10,7 @@ function user_job_setup()
     state.ResistDefenseMode:options("MEVA")
     -- original: "Tizbron","Tizalmace","None","Almace","MeleeClubs","HybridWeapons","Naegbron","Naegmace"
     -- (Tizona/Almace/Sequence not owned; Tizbron was a duplicate of Naegbron)
-    state.Weapons:options("Naegbron", "Sakbron", "MeleeClubs", "None")
+    state.Weapons:options("Tizbron", "Naegbron", "Sakbron", "MeleeClubs", "None") -- LINKTRI 2026-12-07: + Tizbron (Tizona) as the default
 
     state.ExtraMeleeMode = M {["description"] = "Extra Melee Mode", "None", "MP", "SuppaBrutal", "DWEarrings", "DWMax"}
 
@@ -28,7 +28,9 @@ function user_job_setup()
         augments = {'INT+20','Mag. Acc+20 /Mag. Dmg.+20','"Mag.Atk.Bns."+10','Spell interruption rate down-10%',}
     }
 
-    autows = "Savage Blade"  -- original: "Expiacion" (needs Tizona)
+    autows = "Expiacion"  -- LINKTRI 2026-12-07: back to the original now that Tizona is owned (was "Savage Blade")
+    -- AutoWS picks the weaponskill that fits each weapon set
+    autows_list = {Tizbron = "Expiacion", Naegbron = "Savage Blade", Sakbron = "Savage Blade", MeleeClubs = "Black Halo"}
 
     -- Additional local binds
     send_command('bind ^` input /ja "Chain Affinity" <me>')
@@ -49,6 +51,7 @@ function user_job_setup()
     send_command("bind !r gs c weapons None;gs c update")
     -- send_command("bind @q gs c weapons MaccWeapons;gs c update")  -- removed: no MaccWeapons set
     send_command("bind ^q gs c weapons Naegbron;gs c update")  -- original: Almace (not owned)
+    send_command("bind @q gs c weapons Tizbron;gs c update")  -- LINKTRI 2026-12-07: Tizona
     send_command("bind !q gs c weapons MeleeClubs;gs c update")  -- original: HybridWeapons (Sequence/Almace not owned)
 
     select_default_macro_book()
@@ -72,6 +75,12 @@ sets.weapons.MeleeClubs = {
 
 sets.weapons.Naegbron = {
     main="Naegling",
+    sub="Thibron"
+}
+
+-- LINKTRI 2026-12-07: Tizona (mythic, Expiacion + aftermath) with Thibron (TP Bonus +1000)
+sets.weapons.Tizbron = {
+    main="Tizona",
     sub="Thibron"
 }
 
