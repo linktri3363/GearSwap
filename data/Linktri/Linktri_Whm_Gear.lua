@@ -797,7 +797,7 @@ function init_gear_sets()
         main = "Bunzi's Rod",  -- original: "Daybreak" (owned, swapped: Bunzi's Rod MAB+65 w/ augment vs Daybreak +40; Daybreak kept for Holy/Banish)
         sub = "Ammurapi Shield",
         ammo = "Pemphredo Tathlum", -- Ghastly Tathlum +1 Specter Worm Unity Wanted  -- original: "" (blank: Ghastly Tathlum +1 not owned)
-        head={ name="Bunzi's Hat", augments={'Path: A',}},
+        head="C. Palug Crown", -- 2026-12-08: M.Acc+50, MAB+45 (was Bunzi's Hat)
         neck = "Baetyl Pendant",
         ear1 = "Crematio Earring", --Regal Earring Ou Omen Boss  -- original: "" (blank: Regal Earring not owned) -- LINKTRI: sides swapped so Malignance keeps ear2
         ear2 = "Malignance Earring", --Friomisi Earring Kumhau Wildskeeper Reive or 1m on AH  -- original: "" (blank: Friomisi Earring not owned)
@@ -838,7 +838,7 @@ function init_gear_sets()
         main = "Daybreak",
         sub = "Ammurapi Shield",
         ammo = "Pemphredo Tathlum",
-        head={ name="Bunzi's Hat", augments={'Path: A',}}, -- LINKTRI MOD 2026-07-02: C. Palug Crown not in inventory; Bunzi M.Acc+40
+        head="C. Palug Crown", -- LINKTRI MOD 2026-07-02: C. Palug Crown not in inventory; Bunzi M.Acc+40 [2026-12-08: M.Acc+50, MAB+45 (was Bunzi's Hat)]
         neck = "Null Loop", -- LINKTRI: blank neck was skipped by GearSwap; MAcc+50 for Repose/Flash/Banish landing (Holy keeps Baetyl Pendant)
         ear1 = "Psystorm Earring", --Regal Earring Ou Omen Boss  -- original: "" (blank: Regal Earring not owned) -- LINKTRI: sides swapped so Malignance keeps ear2
         ear2 = "Malignance Earring", --Digni. Earring Strophadia Reisenjima  -- original: "" (blank)
@@ -860,7 +860,7 @@ function init_gear_sets()
         main = "Daybreak",
         sub = "Ammurapi Shield",
         ammo = "Pemphredo Tathlum",
-        head={ name="Bunzi's Hat", augments={'Path: A',}},
+        head="C. Palug Crown", -- 2026-12-08: M.Acc+50, MAB+45 (was Bunzi's Hat)
         neck = "Baetyl Pendant",
         ear1 = "Crematio Earring", --Regal Earring Ou Omen Boss  -- original: "" (blank: Regal Earring not owned) -- LINKTRI: sides swapped so Malignance keeps ear2
         ear2 = "Malignance Earring", --Friomisi Earring Kumhau Wildskeeper Reive or 1m on AH  -- original: "" (blank: Friomisi Earring not owned)
@@ -1233,8 +1233,8 @@ function init_gear_sets()
     sets.midcast.Dispelga.DT = sets.midcast.Dispel.DT  -- Dispel's main is already Daybreak
     sets.midcast.Stun.DT = sets.midcast["Dark Magic"].DT
     sets.midcast.Drain.DT = set_combine(sets.midcast.Drain, macc_dt, {ring1 = { name="Murky Ring", augments={'Path: A',}}})  -- PDT 58; keeps Pixie Hairpin +1 (Aspir shares this table)
-    sets.midcast["Elemental Magic"].DT = set_combine(sets.midcast["Elemental Magic"], {ear1 = "Alabaster Earring", ring2 = "Defending Ring"})  -- full Bunzi; PDT 55
-    sets.midcast.Holy.DT = set_combine(sets.midcast.Holy, {ear1 = "Alabaster Earring", ring2 = "Defending Ring"})  -- full Bunzi; PDT 55
+    sets.midcast["Elemental Magic"].DT = set_combine(sets.midcast["Elemental Magic"], {head = { name="Bunzi's Hat", augments={'Path: A',}}, ear1 = "Alabaster Earring", ring2 = "Defending Ring"})  -- full Bunzi (hat kept for DT; base set uses C. Palug Crown); PDT 55
+    sets.midcast.Holy.DT = set_combine(sets.midcast.Holy, {head = { name="Bunzi's Hat", augments={'Path: A',}}, ear1 = "Alabaster Earring", ring2 = "Defending Ring"})  -- full Bunzi (hat kept for DT; base set uses C. Palug Crown); PDT 55
     sets.midcast.Impact.DT = set_combine(sets.midcast.Impact, {
         ammo = "Staunch Tathlum +1", neck = "Loricate Torque +1", ear1 = "Alabaster Earring", hands = { name="Bunzi's Gloves", augments={'Path: A',}},
         ring1 = { name="Murky Ring", augments={'Path: A',}}, ring2 = "Defending Ring", feet = { name="Bunzi's Sabots", augments={'Path: A',}},

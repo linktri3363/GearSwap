@@ -404,7 +404,7 @@ function init_gear_sets()
         main = "Opashoro",
         sub = "Enki Strap",
         ammo = "Pemphredo Tathlum",
-        head = "Mall. Chapeau +2",
+        head = "Wicce Petasos +3", -- 2026-12-08: M.Acc+61, INT+39 (was Mall. Chapeau +2)
         neck = "Null Loop", -- LINKTRI: MAcc+50 vs Erra's 17 (Erra's dark skill does nothing for enfeebles)
         ear2 = "Wicce Earring +2",
         ear1 = "Malignance Earring",
@@ -422,7 +422,7 @@ function init_gear_sets()
         main = "Opashoro",
         sub = "Enki Strap",
         ammo = "Pemphredo Tathlum",
-        head = "Mall. Chapeau +2",
+        head = "Wicce Petasos +3", -- 2026-12-08: M.Acc+61, INT+39 (was Mall. Chapeau +2)
         neck = "Null Loop", -- LINKTRI: MAcc+50
         ear2 = "Wicce Earring +2",
         ear1 = "Malignance Earring",
