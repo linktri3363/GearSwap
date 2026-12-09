@@ -213,7 +213,7 @@ function init_gear_sets()
 
     -- original: sub Umbra Strap, neck Adad Amulet (pet-only MAcc), ear2 C. Palug, back Conveyance, waist Regal Belt, legs Lengo, feet Merlinic
     sets.midcast['Enfeebling Magic'] = {main="Daybreak",sub="Ammurapi Shield",ammo="Pemphredo Tathlum",
-        head="Befouled Crown",neck="Null Loop",ear1="Malignance Earring",ear2="Psystorm Earring",
+        head="C. Palug Crown",neck="Null Loop",ear1="Malignance Earring",ear2="Psystorm Earring", -- 2026-12-08: head was Befouled Crown (M.Acc+20, Enfeebling skill+16)
         body={name="Merlinic Jubbah", augments={'Mag. Acc.+25 "Mag.Atk.Bns."+25','CHR+2','Mag. Acc.+11','"Mag.Atk.Bns."+9'}},hands={name="Bunzi's Gloves", augments={'Path: A'}},ring1="Kishar Ring",ring2="Stikini Ring",
         back="Aurist's Cape +1",waist="Rumination Sash",legs={name="Bunzi's Pants", augments={'Path: A'}},feet={name="Bunzi's Sabots", augments={'Path: A'}}}
 

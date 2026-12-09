@@ -992,7 +992,7 @@ function init_gear_sets()
         main = "Daybreak",
         sub = "Ammurapi Shield",
         ammo = "Pemphredo Tathlum",
-        head = "Befouled Crown",
+        head = "C. Palug Crown", -- 2026-12-08: M.Acc+50, MND+34 (was Befouled Crown: M.Acc+20, Enfeebling skill+16)
         neck = "Erra Pendant",
         ear1 = "Psystorm Earring", --Regal Earring Ou Omen Boss  -- original: "" (blank) -- LINKTRI: sides swapped so Malignance keeps ear2
         ear2 = "Malignance Earring", --Digni. Earring Strophadia Reisenjima  -- original: "" (blank)
@@ -1010,7 +1010,7 @@ function init_gear_sets()
         main = "Daybreak",
         sub = "Ammurapi Shield",
         ammo = "Pemphredo Tathlum",
-        head = "Befouled Crown",
+        head = "C. Palug Crown", -- 2026-12-08: M.Acc+50, MND+34 (was Befouled Crown)
         neck = "Erra Pendant",
         ear1 = "Psystorm Earring", --Regal Earring Ou Omen Boss  -- original: "" (blank) -- LINKTRI: sides swapped so Malignance keeps ear2
         ear2 = "Malignance Earring", --Digni. Earring Strophadia Reisenjima  -- original: "" (blank)
