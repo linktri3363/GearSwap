@@ -347,7 +347,7 @@ function init_gear_sets()
         body = "Nyame Mail",           -- WSD+12
         hands = "Nyame Gauntlets",     -- WSD+10
         ring1 = "Ephramad's Ring",     -- STR+10, Acc/Atk+20, PDL+10%
-        ring2 = "Ilabrat Ring",        -- Attack+25
+        ring2 = "Epaminondas's Ring",        -- WSD+5% (2026-12-08: was Ilabrat Ring)
         back = { name="Alaunus's Cape", augments={'MND+20','Eva.+20 /Mag. Eva.+20','MND+10','"Fast Cast"+10','Damage taken-5%',}},  -- MND+30
         waist = "Thunder Belt",        -- latent: WS accuracy and damage (Fragmentation)
         legs = "Nyame Flanchard",      -- WSD+11

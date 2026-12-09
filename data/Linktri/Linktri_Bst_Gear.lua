@@ -168,7 +168,7 @@ function init_gear_sets()
 	-- Magical axe WS
 	sets.precast.WS['Primal Rend'] = {ammo="Pemphredo Tathlum",
 		head="Nyame Helm",neck="Baetyl Pendant",ear1="Crematio Earring",ear2="Moonshade Earring", -- original: ear1 Moonshade, ear2 Crematio
-		body="Nyame Mail",hands="Nyame Gauntlets",ring1="Metamor. Ring +1",ring2="Beithir Ring",
+		body="Nyame Mail",hands="Nyame Gauntlets",ring1="Metamor. Ring +1",ring2="Epaminondas's Ring", -- 2026-12-08: WSD+5% (was Beithir Ring)
 		back="Sacro Mantle",waist="Orpheus's Sash",legs="Nyame Flanchard",feet="Nyame Sollerets"}
 
 	sets.precast.WS['Cloudsplitter'] = set_combine(sets.precast.WS['Primal Rend'], {})

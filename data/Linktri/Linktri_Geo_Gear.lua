@@ -5,7 +5,7 @@
 --   ear1: Malignance, Alabaster, Ishvara, Tuisto, Dudgeon
 --   ear2: Azimuth Earring +2 (Sortie, ear2 only), Etiolation, Meili, Andoaa, Relaxing, Odnowa +1, Telos, Sanare,
 --         Moonshade, Heartseeker, Hirudinea
---   ring1: Kishar, Murky, Metamor. +1, Menelaus's, Mephitas's, Hetairoi
+--   ring1: Kishar, Murky, Metamor. +1, Menelaus's, Mephitas's, Hetairoi, Epaminondas's
 --   ring2: Lebeche, Mallquis, Defending/Ragelise's, Chirich +1, Ephramad's, Vengeful, Petrov
 --   Stikini Ring (2 owned, not Rare): one Stikini = ring2; sets that want two use both slots.
 -- Loquac. Earring, Brutal Earring and Maxentius are stored and not on the PorterPacker GEO list, so sets use owned
@@ -196,7 +196,7 @@ function init_gear_sets()
         ear2 = { name="Moonshade Earring", augments={'Attack+4','TP Bonus +250',}},  -- original: { name="Moonshade Earring", augments={'Accuracy+4','Latent effect: "Regain"+1',}} (augments did not match your Moonshade, so it never equipped)
         body={ name="Nyame Mail", augments={'Path: B',}},
         hands={ name="Nyame Gauntlets", augments={'Path: B',}},
-        ring1="Hetairoi Ring",
+        ring1="Epaminondas's Ring", -- 2026-12-08: WSD+5% (was Hetairoi Ring)
         ring2="Ephramad's Ring",
         back=gear.nuke_jse_back,
         waist="Light Belt",
@@ -212,7 +212,7 @@ function init_gear_sets()
         ear2 = { name="Moonshade Earring", augments={'Attack+4','TP Bonus +250',}},  -- original: { name="Moonshade Earring", augments={'Accuracy+4','Latent effect: "Regain"+1',}} (augments did not match your Moonshade, so it never equipped)
         body={ name="Nyame Mail", augments={'Path: B',}},
         hands={ name="Nyame Gauntlets", augments={'Path: B',}},
-        ring1="Hetairoi Ring",
+        ring1="Epaminondas's Ring", -- 2026-12-08: WSD+5% (was Hetairoi Ring)
         ring2="Ephramad's Ring",
         back=gear.nuke_jse_back,
         waist="Light Belt",

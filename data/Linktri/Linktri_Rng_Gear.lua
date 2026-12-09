@@ -189,7 +189,7 @@ function init_gear_sets()
 	-- Ammo stays your bolt/bullet. Moonshade -> Ishvara at 3000 TP via sets.MaxTP.
     sets.precast.WS['Savage Blade'] = {
         head="Nyame Helm",neck="Null Loop",ear1="Moonshade Earring",ear2="Amini Earring +2",
-        body="Nyame Mail",hands="Nyame Gauntlets",ring1="Ephramad's Ring",ring2="Beithir Ring",
+        body="Nyame Mail",hands="Nyame Gauntlets",ring1="Ephramad's Ring",ring2="Epaminondas's Ring", -- 2026-12-08: WSD+5% (was Beithir Ring)
         back=gear.wsd_ranger_jse_back,waist="Sailfi Belt +1",legs="Nyame Flanchard",feet="Nyame Sollerets"}
 
     sets.precast.WS['Savage Blade'].Acc = set_combine(sets.precast.WS['Savage Blade'], {waist="Null Belt"})

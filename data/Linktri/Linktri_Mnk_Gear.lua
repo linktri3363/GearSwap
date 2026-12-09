@@ -570,7 +570,7 @@ function init_gear_sets()
         body = "Nyame Mail",
         hands = "Nyame Gauntlets",
         ring1 = "Gere Ring",            -- LINKTRI: original: Archon Ring (not owned); STR+10 for Cataclysm's STR mod
-        ring2 = { name="Metamor. Ring +1", augments={'Path: A',}},
+        ring2 = "Epaminondas's Ring", -- 2026-12-08: WSD+5% (was Metamor. Ring +1)
         back = { name="Segomo's Mantle", augments={'STR+20','Accuracy+20 Attack+20','STR+10','"Dbl.Atk."+10','System: 1 ID: 640 Val: 4',}},
         waist = "Eschan Stone",
         legs = "Nyame Flanchard",

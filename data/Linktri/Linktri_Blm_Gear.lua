@@ -212,7 +212,7 @@ function init_gear_sets()
         body = "Wicce Coat +3",
         hands = "Wicce Gloves +3", -- LINKTRI: Agwu R15 loses to Wicce here too (magical WS)
         ring1 = "Murky Ring",
-        ring2 = { name = "Metamor. Ring +1", augments = {'Path: A'}},
+        ring2 = "Epaminondas's Ring", -- 2026-12-08: WSD+5% (was Metamor. Ring +1)
         back = gear.nuke_jse_back,
         waist = "Sacro Cord",
         legs = "Wicce Chausses +3",
@@ -229,7 +229,7 @@ function init_gear_sets()
         body = "Wicce Coat +3",
         hands = "Nyame Gauntlets",
         ring1 = "Murky Ring",
-        ring2 = "Metamor. Ring +1",
+        ring2 = "Epaminondas's Ring", -- 2026-12-08: WSD+5% (was Metamor. Ring +1)
         back = gear.nuke_jse_back,
         waist = "Sacro Cord",
         legs = "Nyame Flanchard",
@@ -250,7 +250,7 @@ function init_gear_sets()
         body = "Nyame Mail",
         hands = "Nyame Gauntlets",
         ring1 = "Ephramad's Ring",    -- LINKTRI: original: Chirich Ring +1. PDL+10%, Acc/Atk+20
-        ring2 = { name = "Metamor. Ring +1", augments = {'Path: A'}},
+        ring2 = "Epaminondas's Ring", -- 2026-12-08: WSD+5% (was Metamor. Ring +1)
         back = gear.nuke_jse_back,
         waist = "Eschan Stone",       -- LINKTRI: original: Plat. Mog. Belt (no WS value). Acc+15/Atk+15
         legs = "Nyame Flanchard",

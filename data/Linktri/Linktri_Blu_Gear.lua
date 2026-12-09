@@ -252,7 +252,7 @@ sets.weapons.Tizbron = {
         body={ name="Nyame Mail", augments={'Path: B'} },
         hands={ name="Nyame Gauntlets", augments={'Path: B'} },
         ring1="Ephramad's Ring", -- original: "Epaminondas's Ring" (not owned)
-        ring2="Beithir Ring",
+        ring2="Epaminondas's Ring", -- 2026-12-08: WSD+5% (was Beithir Ring)
         back=gear.wsd_jse_back,
         waist={ name="Sailfi Belt +1", augments={'Path: A',}},
         legs={ name="Nyame Flanchard", augments={'Path: B'} },
@@ -267,7 +267,7 @@ sets.weapons.Tizbron = {
         body={ name="Nyame Mail", augments={'Path: B'} },
         hands={ name="Nyame Gauntlets", augments={'Path: B'} },
         ring1="Ephramad's Ring", -- original: "Epaminondas's Ring" (not owned)
-        ring2="Beithir Ring",
+        ring2="Epaminondas's Ring", -- 2026-12-08: WSD+5% (was Beithir Ring)
         back=gear.wsd_jse_back,
         waist={ name="Sailfi Belt +1", augments={'Path: A',}},
         legs={ name="Nyame Flanchard", augments={'Path: B'} },
@@ -299,7 +299,7 @@ sets.weapons.Tizbron = {
     }
 
     sets.precast.WS["Red Lotus Blade"] = set_combine(sets.precast.WS["Sanguine Blade"], {
-        ring2="Beithir Ring"
+        ring2="Epaminondas's Ring" -- 2026-12-08: WSD+5% (was Beithir Ring)
     })
 
     sets.precast.WS["Seraph Blade"] = set_combine(sets.precast.WS["Red Lotus Blade"], {})

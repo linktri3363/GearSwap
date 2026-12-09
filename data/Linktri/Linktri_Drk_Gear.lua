@@ -172,7 +172,7 @@ function init_gear_sets()
 		body={ name="Nyame Mail", augments={'Path: B',}},
 		hands={ name="Nyame Gauntlets", augments={'Path: B',}},
 		ring1="Ephramad's Ring",
-		ring2="Beithir Ring",
+		ring2="Epaminondas's Ring", -- 2026-12-08: WSD+5% (was Beithir Ring)
 		back="Null Shawl", -- LINKTRI 2026-12-01 (GearLint): Acc+50, DA+7%; Sacro Mantle not DRK-usable
 		waist={ name="Sailfi Belt +1", augments={'Path: A',}},
 		legs={ name="Nyame Flanchard", augments={'Path: B',}},

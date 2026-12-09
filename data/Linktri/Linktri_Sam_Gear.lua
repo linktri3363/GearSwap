@@ -119,7 +119,7 @@ function init_gear_sets()
         body = "Sakonji Domaru +3",
         hands = "Kasuga Kote +3",
         ring1 = "Ephramad's Ring",
-        ring2 = "Ilabrat Ring",
+        ring2 = "Epaminondas's Ring", -- 2026-12-08: WSD+5% (was Ilabrat Ring)
         back = "Null Shawl",
         waist = "Light Belt",
         legs = {name = "Nyame Flanchard", augments = {"Path: B"}},
@@ -194,7 +194,7 @@ function init_gear_sets()
         body = {name = "Nyame Mail", augments = {"Path: B"}},
         hands = "Kasuga Kote +3",
         ring1 = "Ephramad's Ring",
-        ring2 = "Ilabrat Ring",
+        ring2 = "Epaminondas's Ring", -- 2026-12-08: WSD+5% (was Ilabrat Ring)
         back = "Null Shawl",
         waist = "Orpheus's Sash",
         legs = {name = "Nyame Flanchard", augments = {"Path: B"}},

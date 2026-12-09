@@ -106,7 +106,7 @@ function init_gear_sets()
 	-- Using Nyame for WSD bonus (Path B augments)
 	sets.precast.WS = {ammo="Knobkierrie",
 		head="Peltast's Mezail +3",neck="Shulmanu Collar",ear1={ name="Moonshade Earring", augments={'Attack+4','TP Bonus +250',}},ear2={ name="Pel. Earring +1", augments={'System: 1 ID: 1676 Val: 0','Accuracy+14','Mag. Acc.+14','Crit.hit rate+5',}},
-		body={ name="Nyame Mail", augments={'Path: B',}},hands={ name="Nyame Gauntlets", augments={'Path: B',}},ring1="Ephramad's Ring",ring2={ name="Beithir Ring", augments={'Path: A',}},
+		body={ name="Nyame Mail", augments={'Path: B',}},hands={ name="Nyame Gauntlets", augments={'Path: B',}},ring1="Ephramad's Ring",ring2="Epaminondas's Ring", -- 2026-12-08: WSD+5% (was Beithir Ring)
 		back="Null Shawl",waist={ name="Sailfi Belt +1", augments={'Path: A',}},legs={ name="Nyame Flanchard", augments={'Path: B',}},feet={ name="Nyame Sollerets", augments={'Path: B',}}}
 		-- original: head=Nyame Helm (owned; Mezail +3 is WSD+12/Atk+71), neck="Fotia Gorget", ring2="Niqmaddu Ring", back="Brigantia's Mantle", waist="Fotia Belt" (all not owned)
 		

@@ -320,7 +320,7 @@ function init_gear_sets()
     }
     sets.precast.WS.Acc = set_combine(sets.precast.WS, {neck = "Null Loop", ear2 = "Telos Earring", ring1 = "Chirich Ring +1"})  -- original ear2: Mache (now base)
 
-    sets.precast.WS["Savage Blade"] = set_combine(sets.precast.WS, {ring1 = "Metamor. Ring +1"})
+    sets.precast.WS["Savage Blade"] = set_combine(sets.precast.WS, {ring1 = "Epaminondas's Ring"}) -- 2026-12-08: WSD+5% (was Metamor. Ring +1)
     sets.precast.WS["Rudra's Storm"] = sets.precast.WS
     sets.precast.WS["Ruthless Stroke"] = sets.precast.WS
     sets.precast.WS["Evisceration"] = set_combine(sets.precast.WS, {})  -- Mache ear2 is in the base set now

@@ -301,7 +301,7 @@ function init_gear_sets()
         body = "Nyame Mail",             -- original: "Laksa. Frac +3" (not owned)
         hands = "Chasseur's Gants +3",   -- original: "Meg. Gloves +2" (not owned); WSD+12%
         ring1 = "Ephramad's Ring",       -- original: "Regal Ring" (not owned); STR+10, PDL+10%
-        ring2 = "Ilabrat Ring",          -- original: "Rufescent Ring" (not owned)
+        ring2 = "Epaminondas's Ring",          -- original: "Rufescent Ring" (not owned) [2026-12-08: was Ilabrat Ring]
         back = gear.str_wsd_jse_back,
         waist = "Sailfi Belt +1",
         legs = "Nyame Flanchard",        -- original: gear.herculean_wsd_legs (not owned)

@@ -204,7 +204,7 @@ function init_gear_sets()
     ear1	= "Ishvara Earring",
     ear2	= { name="Moonshade Earring", augments={'Attack+4','TP Bonus +250',}},
     ring1	= "Ephramad's Ring",
-    ring2	= { name="Metamor. Ring +1", augments={'Path: A'}},
+    ring2	= "Epaminondas's Ring", -- 2026-12-08: WSD+5% (was Metamor. Ring +1)
     back	= "Null Shawl",
 }
 
@@ -220,7 +220,7 @@ function init_gear_sets()
     ear1	= "Ishvara Earring",
     ear2	= { name="Moonshade Earring", augments={'Attack+4','TP Bonus +250',}},
     ring1	= "Ephramad's Ring",
-    ring2	= { name="Metamor. Ring +1", augments={'Path: A'}},
+    ring2	= "Epaminondas's Ring", -- 2026-12-08: WSD+5% (was Metamor. Ring +1)
     back	= "Null Shawl",
 }
 
@@ -236,7 +236,7 @@ function init_gear_sets()
     ear1	= "Ishvara Earring",
     ear2	= { name="Moonshade Earring", augments={'Attack+4','TP Bonus +250',}},
     ring1	= "Ephramad's Ring",
-    ring2	= { name="Metamor. Ring +1", augments={'Path: A'}},
+    ring2	= "Epaminondas's Ring", -- 2026-12-08: WSD+5% (was Metamor. Ring +1)
     back	= "Null Shawl",
 }
 
@@ -260,7 +260,7 @@ function init_gear_sets()
     ear1 ="Ishvara Earring",
     ear2 ={ name="Moonshade Earring", augments={'Attack+4','TP Bonus +250',}},
     ring1 ="Ephramad's Ring",
-    ring2 ={ name="Metamor. Ring +1", augments={'Path: A'}}, -- original: "" (needs update)
+    ring2 ="Epaminondas's Ring", -- original: "" (needs update) [2026-12-08: was Metamor. Ring +1]
     back="Null Shawl",
 }
 
@@ -276,7 +276,7 @@ function init_gear_sets()
     ear1="Ishvara Earring",
     ear2={ name="Moonshade Earring", augments={'Attack+4','TP Bonus +250',}},
     ring1 ="Ephramad's Ring",
-    ring2 ={ name="Metamor. Ring +1", augments={'Path: A'}}, -- original: "" (needs update)
+    ring2 ="Epaminondas's Ring", -- original: "" (needs update) [2026-12-08: was Metamor. Ring +1]
     back="Null Shawl",
 }
 
@@ -341,7 +341,7 @@ function init_gear_sets()
     ear2	= "Lugra Earring",          -- STR+7 dusk to dawn; by day PLD.lua swaps in sets.DayWSEars (Mache Earring +1)
                                         -- original: Ishvara Earring (Rare, only one owned; Moonshade does nothing here, KoR fTP doesn't scale with TP)
     ring1	= "Ephramad's Ring",
-    ring2	= { name="Metamor. Ring +1", augments={'Path: A'}},
+    ring2	= "Epaminondas's Ring", -- 2026-12-08: WSD+5% (was Metamor. Ring +1)
     back	= "Null Shawl",
 	}
 
@@ -359,7 +359,7 @@ function init_gear_sets()
     ear1	= "Ishvara Earring",
     ear2	= { name="Moonshade Earring", augments={'Attack+4','TP Bonus +250',}},
     ring1	= "Ephramad's Ring",        -- DEX
-    ring2	= { name="Metamor. Ring +1", augments={'Path: A'}}, -- MND
+    ring2	= "Epaminondas's Ring", -- WSD+5% (2026-12-08: was Metamor. Ring +1)
     back	= "Null Shawl",
 	}
 	sets.precast.WS['Imperator'].Acc = set_combine(sets.precast.WS['Imperator'], {neck="Null Loop",ear1="Telos Earring"})

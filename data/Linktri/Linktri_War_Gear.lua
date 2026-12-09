@@ -188,7 +188,7 @@ function init_gear_sets()
         body = {name = "Nyame Mail", augments = {"Path: B"}},
         hands = "Boii Mufflers +3",
         ring1 = "Ephramad's Ring",
-        ring2 = "Beithir Ring",
+        ring2 = "Epaminondas's Ring", -- 2026-12-08: WSD+5% (was Beithir Ring)
         back = gear.wsd_jse_back,
         waist = {name = "Sailfi Belt +1", augments = {"Path: A"}},
         legs = {name = "Nyame Flanchard", augments = {"Path: B"}},
@@ -213,7 +213,7 @@ function init_gear_sets()
         body = {name = "Nyame Mail", augments = {"Path: B"}}, -- LINKTRI: WSD+12% and more MND than Sakpata's Plate (no WSD)
         hands = "Boii Mufflers +3",
         ring1 = "Ephramad's Ring",
-        ring2 = "Beithir Ring",
+        ring2 = "Epaminondas's Ring", -- 2026-12-08: WSD+5% (was Beithir Ring)
         back = gear.wsd_jse_back,
         waist = {name = "Sailfi Belt +1", augments = {"Path: A"}},
         legs = {name = "Nyame Flanchard", augments = {"Path: B"}},
@@ -230,7 +230,7 @@ function init_gear_sets()
         body = {name = "Nyame Mail", augments = {"Path: B"}},
         hands = "Boii Mufflers +3",
         ring1 = "Ephramad's Ring",
-        ring2 = "Beithir Ring",
+        ring2 = "Epaminondas's Ring", -- 2026-12-08: WSD+5% (was Beithir Ring)
         back = gear.vit_jse_back,
         waist = {name = "Sailfi Belt +1", augments = {"Path: A"}},
         legs = {name = "Nyame Flanchard", augments = {"Path: B"}},
@@ -247,7 +247,7 @@ function init_gear_sets()
         body = "Agoge Lorica +4",
         hands = "Agoge Mufflers +4",
         ring1 = "Ephramad's Ring",
-        ring2 = "Beithir Ring",
+        ring2 = "Epaminondas's Ring", -- 2026-12-08: WSD+5% (was Beithir Ring)
         back = gear.da_jse_back,
         waist = {name = "Sailfi Belt +1", augments = {"Path: A"}}, -- LINKTRI: Fotia Belt not owned
         legs = {name = "Nyame Flanchard", augments = {"Path: B"}},
@@ -264,7 +264,7 @@ function init_gear_sets()
         body = "Agoge Lorica +4",
         hands = "Agoge Mufflers +4",
         ring1 = "Ephramad's Ring",
-        ring2 = "Beithir Ring",
+        ring2 = "Epaminondas's Ring", -- 2026-12-08: WSD+5% (was Beithir Ring)
         back = gear.da_jse_back,
         waist = {name = "Sailfi Belt +1", augments = {"Path: A"}},
         legs = {name = "Nyame Flanchard", augments = {"Path: B"}},
@@ -282,7 +282,7 @@ function init_gear_sets()
         body = {name = "Sakpata's Plate", augments = {"Path: A"}},
         hands = "Boii Mufflers +3",
         ring1 = "Ephramad's Ring",
-        ring2 = "Beithir Ring",
+        ring2 = "Epaminondas's Ring", -- 2026-12-08: WSD+5% (was Beithir Ring)
         back = gear.crit_jse_back,
         waist = {name = "Sailfi Belt +1", augments = {"Path: A"}},
         legs = {name = "Nyame Flanchard", augments = {"Path: B"}},
@@ -303,7 +303,7 @@ function init_gear_sets()
         body = {name = "Nyame Mail", augments = {"Path: B"}},
         hands = "Boii Mufflers +3",
         ring1 = "Ephramad's Ring",
-        ring2 = "Beithir Ring",
+        ring2 = "Epaminondas's Ring", -- 2026-12-08: WSD+5% (was Beithir Ring)
         back = gear.wsd_jse_back,
         waist = {name = "Sailfi Belt +1", augments = {"Path: A"}},
         legs = {name = "Nyame Flanchard", augments = {"Path: B"}},
@@ -321,7 +321,7 @@ function init_gear_sets()
         body = {name = "Nyame Mail", augments = {"Path: B"}},
         hands = "Boii Mufflers +3",
         ring1 = "Ephramad's Ring",
-        ring2 = "Beithir Ring",
+        ring2 = "Epaminondas's Ring", -- 2026-12-08: WSD+5% (was Beithir Ring)
         back = gear.wsd_jse_back,
         waist = {name = "Sailfi Belt +1", augments = {"Path: A"}},
         legs = {name = "Nyame Flanchard", augments = {"Path: B"}},

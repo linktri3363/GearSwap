@@ -205,7 +205,7 @@ function init_gear_sets()
         body = { name="Nyame Mail", augments={'Path: B',}},
         hands = "Atrophy Gloves +3",
         ring1 = "Metamor. Ring +1",
-        ring2 = "Ilabrat Ring",
+        ring2 = "Epaminondas's Ring", -- 2026-12-08: WSD+5% (was Ilabrat Ring)
         back = gear.wsd_jse_back,
         waist = "Sailfi Belt +1",
         legs = { name="Nyame Flanchard", augments={'Path: B',}},
