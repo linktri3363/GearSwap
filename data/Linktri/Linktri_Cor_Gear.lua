@@ -78,6 +78,8 @@ function user_job_setup()
     send_command("bind ^q gs c weapons DualLeaden;gs c update")  -- original: DualAeolian (same weapons as DualLeaden now)
     send_command("bind !q gs c weapons Leaden;gs c update")      -- original: DualLeadenRanged
     send_command("bind @pause roller roll")
+    -- LINKTRI 2026-12-08: Ctrl+Alt+B uses the Chr. Bul. Pouch (equips it to waist, uses it, swaps back; /heal cancels).
+    send_command('bind ^!b gs c useitem waist Chr. Bul. Pouch')
 
     select_default_macro_book()
 end
@@ -801,4 +803,11 @@ function user_job_buff_change(buff, gain, eventArgs)
         end, 2)
     end
     schedule_roll_warnings()
+end
+
+-- LINKTRI 2026-12-08: drop the Ctrl+Alt+B pouch bind on job change (chains any earlier user_job_unload).
+local linktri_prev_job_unload = user_job_unload
+function user_job_unload()
+    send_command('unbind ^!b')
+    if linktri_prev_job_unload then linktri_prev_job_unload() end
 end

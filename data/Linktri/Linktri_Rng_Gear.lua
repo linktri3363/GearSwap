@@ -82,6 +82,8 @@ DefaultAmmo = {
 	send_command('bind !backspace input /ja "Bounty Shot" <t>')
 	send_command('bind @f7 gs c toggle RngHelper')
 	send_command('bind @` gs c cycle SkillchainMode')
+    -- LINKTRI 2026-12-08: Ctrl+Alt+B uses the Chr. Bul. Pouch (equips it to waist, uses it, swaps back; /heal cancels).
+    send_command('bind ^!b gs c useitem waist Chr. Bul. Pouch')
 	send_command('bind !r gs c weapons MagicGun;gs c update')  -- original: MagicWeapons (no such weapon set)
 	send_command('bind ^q gs c weapons Gun;gs c update')       -- original: SingleWeapon (no such weapon set)
 
@@ -412,3 +414,10 @@ autows_list = {
 	['DualMagicGun'] = 'Trueflight',
 	['DualSavage'] = 'Savage Blade'
 }
+
+-- LINKTRI 2026-12-08: drop the Ctrl+Alt+B pouch bind on job change (chains any earlier user_job_unload).
+local linktri_prev_job_unload = user_job_unload
+function user_job_unload()
+    send_command('unbind ^!b')
+    if linktri_prev_job_unload then linktri_prev_job_unload() end
+end
