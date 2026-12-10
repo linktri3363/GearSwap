@@ -779,7 +779,18 @@ local function schedule_roll_warnings()
     end
 end
 
+-- LINKTRI 2026-12-10: on a bust, /p Bustin' makes me feel good!  (party only, once per 10 seconds).
+-- FFXI's auto-translate list has no "Bust" entry, so it's sent as plain text.
+local last_bust_call = 0
+
 function user_job_buff_change(buff, gain, eventArgs)
+    if gain and buff:lower() == 'bust' then
+        if os.time() - last_bust_call > 10 and party and party.count > 1 then
+            last_bust_call = os.time()
+            windower.chat.input("/p Bustin' makes me feel good!")
+        end
+        return
+    end
     if not is_roll(buff) then return end
     local name = buff:ucfirst()
     local now = os.time()
