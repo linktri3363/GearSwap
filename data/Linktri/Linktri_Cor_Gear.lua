@@ -8,8 +8,8 @@ near_porter = false
 -- line keeps its original in a comment.
 -- Roles: Phantom Roll support (Compensator + Lanun/Chasseur's), ranged damage (Fomalhaut, 2026-11-29; was Vanir Gun) and Savage Blade
 -- melee (Naegling). Death Penalty is in progress - add it to the weapon sets once it's finished.
--- Snapshot available from gear: Ikenga's Hat 6 + Vest 9 + Clogs 5, Lanun Gants +3 13, Lanun Trews +3 10,
--- Crepuscular Ring 3 = 46% (cap 70% including Flurry). (2026-11-10: was 41% with Lanun Gants +1 / Chas. Culottes +3.)
+-- Snapshot available from gear: Ikenga's Hat 6 + Vest 9 + Clogs 5, Lanun Gants +3 13, Laksa. Trews +3 15,
+-- Crepuscular Ring 3 = 51% (cap 70% including Flurry). (2026-12-10: was 46% with Lanun Trews +3; 2026-11-10: 41%.)
 -- ======================================================================================================
 
 -- Setup vars that are user-dependent.  Can override this function in a sidecar file.
@@ -227,8 +227,8 @@ function init_gear_sets()
 
     sets.precast.FC.Cure = set_combine(sets.precast.FC, {}) -- original: ear2 = "Mendi. Earring" (not owned)
 
-    -- LINKTRI: Snapshot when you fire. 46% from gear (see the header); Flurry II adds 30%, so it trades
-    -- Ikenga's Hat (Snapshot+6) for Chass. Tricorne +3 (Rapid Shot+18) and still sits at 70%.
+    -- LINKTRI: Snapshot when you fire. 51% from gear (see the header); Flurry II adds 30%, so it trades
+    -- Ikenga's Hat (Snapshot+6) for Chass. Tricorne +3 (Rapid Shot+18) and still sits over the 70% cap (75%).
     sets.precast.RA = {
         ammo = gear.RAbullet,
         head = "Ikenga's Hat",           -- original: "Chass. Tricorne +3"; Snapshot+6
@@ -238,7 +238,7 @@ function init_gear_sets()
         ring1 = "Crepuscular Ring",      -- Snapshot+3
         back = gear.snapshot_jse_back,
         waist = "Null Belt",             -- original: "Impulse Belt" (not owned)
-        legs = "Lanun Trews +3",         -- original: "Laksa. Trews +3" (not owned); Snapshot+10 (LINKTRI 2026-11-10: was Chas. Culottes +3, Snapshot+9)
+        legs = "Laksa. Trews +3",        -- LINKTRI 2026-12-10: Snapshot+15 (was Lanun Trews +3, Snapshot+10; before that Chas. Culottes +3)
         feet = "Ikenga's Clogs"          -- original: "Meg. Jam. +2" (not owned); Snapshot+5
     }
 
