@@ -741,7 +741,7 @@ autows_list = {
 -- LINKTRI 2026-12-05: Phantom Roll wear reminders.
 --   Echo (only you see it) 60, 30 and 10 seconds before your first active roll wears off.
 --   When a roll wears off: /p {Gather together.} {Phantom Roll}  (party only; skipped if you rolled again within 2 seconds,
---   e.g. a new roll pushing out an old one).
+--   e.g. a new roll pushing out an old one, or if the roll was lost to a bust).
 -- Rolls last 5 minutes by default. If yours last longer (job points / gear), the file learns the real length the first
 -- time a roll wears off on its own and uses that for later reminders. You can also set roll_duration here in seconds.
 roll_duration = 300
@@ -782,9 +782,11 @@ end
 -- LINKTRI 2026-12-10: on a bust, /p Bustin' makes me feel good!  (party only, once per 10 seconds).
 -- FFXI's auto-translate list has no "Bust" entry, so it's sent as plain text.
 local last_bust_call = 0
+local last_bust_gain = 0
 
 function user_job_buff_change(buff, gain, eventArgs)
     if gain and buff:lower() == 'bust' then
+        last_bust_gain = os.time()
         if os.time() - last_bust_call > 10 and party and party.count > 1 then
             last_bust_call = os.time()
             windower.chat.input("/p Bustin' makes me feel good!")
@@ -807,7 +809,7 @@ function user_job_buff_change(buff, gain, eventArgs)
             end
         end
         coroutine.schedule(function()
-            if os.time() - last_roll_gain > 2 and os.time() - last_roll_call > 30 and party and party.count > 1 then
+            if os.time() - last_roll_gain > 2 and os.time() - last_bust_gain > 5 and os.time() - last_roll_call > 30 and party and party.count > 1 then
                 last_roll_call = os.time()
                 windower.chat.input('/p '..auto_translate('Gather together.')..' '..auto_translate('Phantom Roll'))
             end
