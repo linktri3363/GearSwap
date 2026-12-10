@@ -779,17 +779,28 @@ local function schedule_roll_warnings()
     end
 end
 
--- LINKTRI 2026-12-10: on a bust, /p Bustin' makes me feel good!  (party only, once per 10 seconds).
--- FFXI's auto-translate list has no "Bust" entry, so it's sent as plain text.
-local last_bust_call = 0
-local last_bust_gain = 0
+-- LINKTRI 2026-12-10: bust callouts (party only, one message per bust, plain text since "Bust" isn't auto-translate).
+--   First bust:                         /p Bustin' makes me feel good!
+--   Second bust while the first is on:  /p That's showbiz, baby!
+local busts_active = 0
+local last_bust_gain = -100
 
 function user_job_buff_change(buff, gain, eventArgs)
-    if gain and buff:lower() == 'bust' then
-        last_bust_gain = os.time()
-        if os.time() - last_bust_call > 10 and party and party.count > 1 then
-            last_bust_call = os.time()
-            windower.chat.input("/p Bustin' makes me feel good!")
+    if buff:lower() == 'bust' then
+        local now = os.time()
+        if gain then
+            if now - last_bust_gain < 2 then return end  -- same bust reported twice; Double-Up can't bust again this fast
+            last_bust_gain = now
+            busts_active = busts_active + 1
+            if party and party.count > 1 then
+                if busts_active >= 2 then
+                    windower.chat.input("/p That's showbiz, baby!")
+                else
+                    windower.chat.input("/p Bustin' makes me feel good!")
+                end
+            end
+        else
+            busts_active = math.max(busts_active - 1, 0)
         end
         return
     end
