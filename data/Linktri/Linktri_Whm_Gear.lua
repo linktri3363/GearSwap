@@ -527,7 +527,7 @@ function init_gear_sets()
         head={ name="Kaykaus Mitra +1", augments={'MP+80','Spell interruption rate down +12%','"Cure" spellcasting time -7%',}},
         neck = { name="Loricate Torque +1", augments={'Path: A',}}, -- LINKTRI MOD 2026-07-02: "Cure" potency +10% (was empty awaiting Incanter's Torque; revert: neck = "")  -- original: { name="Clr. Torque +2", augments={'Path: A',}} (owned, swapped: Cure potency I was ~64% vs the 50% cap; still ~51% without it) -- Loricate DT-6%
         ear1 = "Glorious Earring", -- LINKTRI MOD 2026-07-02: Cure pot. II +2%, MP+30, Enmity-5 (now owned; revert: ear1 = "")
-        ear2 = { name="Nourish. Earring +1", augments={'Path: A',}}, -- LINKTRI MOD 2026-07-02: was empty (Regal Earring Ou Omen Boss still wanted)
+        ear2 = { name="Nourish. Earring +1", augments={'Path: A',}}, -- LINKTRI MOD 2026-07-02: was empty (Regal Earring now owned but Nourish. +1 is the better Cure earring)
         body = "Ebers Bliaut +3",
         hands = "Theo. Mitts +4",
         ring1 = { name="Murky Ring", augments={'Path: A',}},
@@ -776,7 +776,7 @@ function init_gear_sets()
         ammo = "Pemphredo Tathlum",
         head = empty,
         neck = "Erra Pendant",
-        ear1 = "Psystorm Earring",
+        ear1 = "Regal Earring", -- LINKTRI 2026-12-10: INT/MND+10, MAB+7, M.Acc+15 set bonus with 1-4 Theo. +4 pieces (was "Psystorm Earring")
         ear2 = "Malignance Earring",
         body = "Twilight Cloak",
         hands = gear.chironic_enfeeble_hands,
@@ -799,7 +799,7 @@ function init_gear_sets()
         ammo = "Pemphredo Tathlum", -- Ghastly Tathlum +1 Specter Worm Unity Wanted  -- original: "" (blank: Ghastly Tathlum +1 not owned)
         head="C. Palug Crown", -- 2026-12-08: M.Acc+50, MAB+45 (was Bunzi's Hat)
         neck = "Baetyl Pendant",
-        ear1 = "Crematio Earring", --Regal Earring Ou Omen Boss  -- original: "" (blank: Regal Earring not owned) -- LINKTRI: sides swapped so Malignance keeps ear2
+        ear1 = "Regal Earring", -- LINKTRI 2026-12-10: INT/MND+10, MAB+7, M.Acc+15 set bonus with 1-4 Theo. +4 pieces (was "Crematio Earring")  -- original: "" (blank: Regal Earring not owned) -- LINKTRI: sides swapped so Malignance keeps ear2
         ear2 = "Malignance Earring", --Friomisi Earring Kumhau Wildskeeper Reive or 1m on AH  -- original: "" (blank: Friomisi Earring not owned)
         body={ name="Bunzi's Robe", augments={'Path: A',}},
         hands={ name="Bunzi's Gloves", augments={'Path: A',}},
@@ -821,7 +821,7 @@ function init_gear_sets()
         ammo = "Pemphredo Tathlum",
         head={ name="Bunzi's Hat", augments={'Path: A',}},
         neck = "Erra Pendant",
-        ear1 = "Crematio Earring", --Regal Earring Ou Omen Boss  -- original: "" (blank: Regal Earring not owned) -- LINKTRI: sides swapped so Malignance keeps ear2
+        ear1 = "Regal Earring", -- LINKTRI 2026-12-10: INT/MND+10, MAB+7, M.Acc+15 set bonus with 1-4 Theo. +4 pieces (was "Crematio Earring")  -- original: "" (blank: Regal Earring not owned) -- LINKTRI: sides swapped so Malignance keeps ear2
         ear2 = "Malignance Earring",
         body={ name="Bunzi's Robe", augments={'Path: A',}},
         hands={ name="Bunzi's Gloves", augments={'Path: A',}},
@@ -840,7 +840,7 @@ function init_gear_sets()
         ammo = "Pemphredo Tathlum",
         head="C. Palug Crown", -- LINKTRI MOD 2026-07-02: C. Palug Crown not in inventory; Bunzi M.Acc+40 [2026-12-08: M.Acc+50, MAB+45 (was Bunzi's Hat)]
         neck = "Null Loop", -- LINKTRI: blank neck was skipped by GearSwap; MAcc+50 for Repose/Flash/Banish landing (Holy keeps Baetyl Pendant)
-        ear1 = "Psystorm Earring", --Regal Earring Ou Omen Boss  -- original: "" (blank: Regal Earring not owned) -- LINKTRI: sides swapped so Malignance keeps ear2
+        ear1 = "Regal Earring", -- LINKTRI 2026-12-10: INT/MND+10, MAB+7, M.Acc+15 set bonus with 1-4 Theo. +4 pieces (was "Psystorm Earring")  -- original: "" (blank: Regal Earring not owned) -- LINKTRI: sides swapped so Malignance keeps ear2
         ear2 = "Malignance Earring", --Digni. Earring Strophadia Reisenjima  -- original: "" (blank)
         body = "Theo. Bliaut +4",  -- original: "Inyanga Jubbah +2" (owned, swapped: MAcc+60 vs +46)
         hands="Theo. Mitts +4",  -- original: { name="Fanatic Gloves", augments={'MP+45','Healing magic skill +9','"Conserve MP"+6','"Fast Cast"+5',}} (owned, swapped: MAcc+58)
@@ -862,7 +862,7 @@ function init_gear_sets()
         ammo = "Pemphredo Tathlum",
         head="C. Palug Crown", -- 2026-12-08: M.Acc+50, MAB+45 (was Bunzi's Hat)
         neck = "Baetyl Pendant",
-        ear1 = "Crematio Earring", --Regal Earring Ou Omen Boss  -- original: "" (blank: Regal Earring not owned) -- LINKTRI: sides swapped so Malignance keeps ear2
+        ear1 = "Regal Earring", -- LINKTRI 2026-12-10: INT/MND+10, MAB+7, M.Acc+15 set bonus with 1-4 Theo. +4 pieces (was "Crematio Earring")  -- original: "" (blank: Regal Earring not owned) -- LINKTRI: sides swapped so Malignance keeps ear2
         ear2 = "Malignance Earring", --Friomisi Earring Kumhau Wildskeeper Reive or 1m on AH  -- original: "" (blank: Friomisi Earring not owned)
         body={ name="Bunzi's Robe", augments={'Path: A',}},
         hands={ name="Bunzi's Gloves", augments={'Path: A',}},
@@ -881,7 +881,7 @@ function init_gear_sets()
         ammo = "Pemphredo Tathlum",
         head={ name="Bunzi's Hat", augments={'Path: A',}},
         neck = "Erra Pendant",
-        ear1 = "Psystorm Earring", --Regal Earring Ou Omen Boss  -- original: "" (blank: Regal Earring not owned) -- LINKTRI: sides swapped so Malignance keeps ear2
+        ear1 = "Regal Earring", -- LINKTRI 2026-12-10: INT/MND+10, MAB+7, M.Acc+15 set bonus with 1-4 Theo. +4 pieces (was "Psystorm Earring")  -- original: "" (blank: Regal Earring not owned) -- LINKTRI: sides swapped so Malignance keeps ear2
         ear2 = "Malignance Earring", --Digni. Earring Strophadia Reisenjima  -- original: "" (blank)
         body = "Theo. Bliaut +4",  -- original: "Inyanga Jubbah +2" (owned, swapped: MAcc+60 vs +46)
         hands = "Theo. Mitts +4",  -- original: gear.chironic_enfeeble_hands (owned, swapped: MAcc+58)
@@ -899,7 +899,7 @@ function init_gear_sets()
         ammo = "Pemphredo Tathlum",
         head = "Pixie Hairpin +1",
         neck = "Erra Pendant",
-        ear1 = "Psystorm Earring", --Regal Earring Ou Omen Boss  -- original: "" (blank) -- LINKTRI: sides swapped so Malignance keeps ear2
+        ear1 = "Regal Earring", -- LINKTRI 2026-12-10: INT/MND+10, MAB+7, M.Acc+15 set bonus with 1-4 Theo. +4 pieces (was "Psystorm Earring")  -- original: "" (blank) -- LINKTRI: sides swapped so Malignance keeps ear2
         ear2 = "Malignance Earring", --Digni. Earring Strophadia Reisenjima  -- original: "" (blank)
         body = "Inyanga Jubbah +2",
         hands = gear.chironic_enfeeble_hands,
@@ -917,7 +917,7 @@ function init_gear_sets()
         ammo = "Pemphredo Tathlum",
         head={ name="Bunzi's Hat", augments={'Path: A',}},
         neck = "Erra Pendant",
-        ear1 = "Psystorm Earring", --Regal Earring Ou Omen Boss  -- original: "" (blank) -- LINKTRI: sides swapped so Malignance keeps ear2
+        ear1 = "Regal Earring", -- LINKTRI 2026-12-10: INT/MND+10, MAB+7, M.Acc+15 set bonus with 1-4 Theo. +4 pieces (was "Psystorm Earring")  -- original: "" (blank) -- LINKTRI: sides swapped so Malignance keeps ear2
         ear2 = "Malignance Earring", --Digni. Earring Strophadia Reisenjima  -- original: "" (blank)
         body = { name="Bunzi's Robe", augments={'Path: A',}},  -- original: "Chironic Doublet" (not owned)
         hands = gear.chironic_enfeeble_hands,
@@ -956,7 +956,7 @@ function init_gear_sets()
         ammo = "Pemphredo Tathlum",
         head={ name="Bunzi's Hat", augments={'Path: A',}},
         neck = "Erra Pendant",
-        ear1 = "Psystorm Earring", --Regal Earring Ou Omen Boss  -- original: "" (blank: Regal Earring not owned) -- LINKTRI: sides swapped so Malignance keeps ear2
+        ear1 = "Regal Earring", -- LINKTRI 2026-12-10: INT/MND+10, MAB+7, M.Acc+15 set bonus with 1-4 Theo. +4 pieces (was "Psystorm Earring")  -- original: "" (blank: Regal Earring not owned) -- LINKTRI: sides swapped so Malignance keeps ear2
         ear2 = "Malignance Earring", --Digni. Earring Strophadia Reisenjima  -- original: "" (blank)
         body = "Theo. Bliaut +4",  -- original: "Inyanga Jubbah +2" (owned, swapped: MAcc+60 vs +46)
         hands="Theo. Mitts +4",  -- original: { name="Fanatic Gloves", augments={'MP+45','Healing magic skill +9','"Conserve MP"+6','"Fast Cast"+5',}} (owned, swapped: MAcc+58)
@@ -974,7 +974,7 @@ function init_gear_sets()
         ammo = "Pemphredo Tathlum",
         head={ name="Bunzi's Hat", augments={'Path: A',}},
         neck = "Erra Pendant",
-        ear1 = "Psystorm Earring", --Regal Earring Ou Omen Boss  -- original: "" (blank: Regal Earring not owned) -- LINKTRI: sides swapped so Malignance keeps ear2
+        ear1 = "Regal Earring", -- LINKTRI 2026-12-10: INT/MND+10, MAB+7, M.Acc+15 set bonus with 1-4 Theo. +4 pieces (was "Psystorm Earring")  -- original: "" (blank: Regal Earring not owned) -- LINKTRI: sides swapped so Malignance keeps ear2
         ear2 = "Malignance Earring", --Digni. Earring Strophadia Reisenjima  -- original: "" (blank)
         body = "Theo. Bliaut +4",  -- original: "Inyanga Jubbah +2" (owned, swapped: MAcc+60 vs +46)
         hands="Theo. Mitts +4",  -- original: { name="Fanatic Gloves", augments={'MP+45','Healing magic skill +9','"Conserve MP"+6','"Fast Cast"+5',}} (owned, swapped: MAcc+58)
@@ -994,7 +994,7 @@ function init_gear_sets()
         ammo = "Pemphredo Tathlum",
         head = "C. Palug Crown", -- 2026-12-08: M.Acc+50, MND+34 (was Befouled Crown: M.Acc+20, Enfeebling skill+16)
         neck = "Erra Pendant",
-        ear1 = "Psystorm Earring", --Regal Earring Ou Omen Boss  -- original: "" (blank) -- LINKTRI: sides swapped so Malignance keeps ear2
+        ear1 = "Regal Earring", -- LINKTRI 2026-12-10: INT/MND+10, MAB+7, M.Acc+15 set bonus with 1-4 Theo. +4 pieces (was "Psystorm Earring")  -- original: "" (blank) -- LINKTRI: sides swapped so Malignance keeps ear2
         ear2 = "Malignance Earring", --Digni. Earring Strophadia Reisenjima  -- original: "" (blank)
         body = "Theo. Bliaut +4",
         hands = "Piety Mitts +4",  -- original: { name="Telchine Gloves", augments={'Mag. Acc.+23','"Conserve MP"+5','Enh. Mag. eff. dur. +10',}} (owned, swapped: Enfeebling skill +27, MAcc+43; Telchine had none)
@@ -1012,7 +1012,7 @@ function init_gear_sets()
         ammo = "Pemphredo Tathlum",
         head = "C. Palug Crown", -- 2026-12-08: M.Acc+50, MND+34 (was Befouled Crown)
         neck = "Erra Pendant",
-        ear1 = "Psystorm Earring", --Regal Earring Ou Omen Boss  -- original: "" (blank) -- LINKTRI: sides swapped so Malignance keeps ear2
+        ear1 = "Regal Earring", -- LINKTRI 2026-12-10: INT/MND+10, MAB+7, M.Acc+15 set bonus with 1-4 Theo. +4 pieces (was "Psystorm Earring")  -- original: "" (blank) -- LINKTRI: sides swapped so Malignance keeps ear2
         ear2 = "Malignance Earring", --Digni. Earring Strophadia Reisenjima  -- original: "" (blank)
         body = "Theo. Bliaut +4",
         hands = "Theo. Mitts +4",
@@ -1242,7 +1242,7 @@ function init_gear_sets()
     sets.midcast["Enfeebling Magic"].DT = set_combine(sets.midcast["Enfeebling Magic"], {
         head = { name="Bunzi's Hat", augments={'Path: A',}}, neck = "Null Loop", body = { name="Bunzi's Robe", augments={'Path: A',}}, ring1 = { name="Murky Ring", augments={'Path: A',}}, ring2 = "Defending Ring",
         legs = { name="Bunzi's Pants", augments={'Path: A',}}, feet = { name="Bunzi's Sabots", augments={'Path: A',}},
-    })  -- keeps Daybreak, Psystorm, Piety Mitts +4, Aurist's Cape +1; PDT 57 ("Dia II"/"Bio II" share this table)
+    })  -- keeps Daybreak, Regal Earring, Piety Mitts +4, Aurist's Cape +1; PDT 57 ("Dia II"/"Bio II" share this table)
 
     -- SIRD for accuracy spells: the generic SIRD set holding Daybreak (M.Acc+40, Light affinity). SIRD 110 / PDT 64.
     local macc_sird = set_combine(sets.midcast.FastRecast.SIRD, {main = "Daybreak", sub = "Ammurapi Shield"})

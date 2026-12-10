@@ -407,7 +407,7 @@ function init_gear_sets()
         head = "Wicce Petasos +3", -- 2026-12-08: M.Acc+61, INT+39 (was Mall. Chapeau +2)
         neck = "Null Loop", -- LINKTRI: MAcc+50 vs Erra's 17 (Erra's dark skill does nothing for enfeebles)
         ear2 = "Wicce Earring +2",
-        ear1 = "Malignance Earring",
+        ear1 = "Regal Earring", -- LINKTRI 2026-12-10: INT/MND+10, M.Acc+15 set bonus with the Spae. +4 pieces here (was "Malignance Earring")
         body = "Spae. Coat +4",
         hands = "Wicce Gloves +3",
         ring1 = "Kishar Ring",
@@ -425,7 +425,7 @@ function init_gear_sets()
         head = "Wicce Petasos +3", -- 2026-12-08: M.Acc+61, INT+39 (was Mall. Chapeau +2)
         neck = "Null Loop", -- LINKTRI: MAcc+50
         ear2 = "Wicce Earring +2",
-        ear1 = "Malignance Earring",
+        ear1 = "Regal Earring", -- LINKTRI 2026-12-10: INT/MND+10, M.Acc+15 set bonus with the Spae. +4 pieces here (was "Malignance Earring")
         body = "Spae. Coat +4",
         hands = "Wicce Gloves +3",
         ring1 = "Stikini Ring",
@@ -443,7 +443,7 @@ function init_gear_sets()
         ammo = "Pemphredo Tathlum",
         head = "Spae. Petasos +4", -- LINKTRI: MAcc+57 and 3pc Spae set bonus (+30 MAcc with body+hands)
         neck = "Null Loop", -- LINKTRI: MAcc+50
-        ear1 = "Malignance Earring",
+        ear1 = "Regal Earring", -- LINKTRI 2026-12-10: INT/MND+10, M.Acc+15 set bonus with the Spae. +4 pieces here (was "Malignance Earring")
         ear2 = "Wicce Earring +2", -- LINKTRI FIX: Regal Earring not owned (silent equip failure)
         body = "Spae. Coat +4",
         hands = "Spae. Gloves +4",
@@ -480,7 +480,7 @@ function init_gear_sets()
         head = "Pixie Hairpin +1", -- LINKTRI (Sep 2026): dark affinity +28% (x1.28 on all dark damage incl. Bio)
         neck = "Src. Stole +2", -- LINKTRI (Aug 2026): MAcc+30 MAB+7; rank to 25 in Dyna-D
         ear2 = "Wicce Earring +2",
-        ear1 = "Malignance Earring",
+        ear1 = "Regal Earring", -- LINKTRI 2026-12-10: INT/MND+10, M.Acc+15 set bonus with the Spae. +4 pieces here (was "Malignance Earring")
         body = "Spae. Coat +4",
         hands = "Spae. Gloves +4",
         ring1 = "Stikini Ring",

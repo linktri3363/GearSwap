@@ -346,7 +346,7 @@ function init_gear_sets()
     -- ELEMENTAL MAGIC SETS
     -- BG-wiki BIS free nuke set reference (All Jobs Gear Sets/Geomancer):
     --   ammo: Ghastly Tathlum +1 > Coiste Bodhar         -- ACQUIRE: Ghastly Tathlum +1
-    --   ear1: Regal Earring > Crematio Earring            -- ACQUIRE: Regal Earring
+    --   ear1: Regal Earring > Crematio Earring            -- Regal owned 2026-12-10; Malignance kept for nukes (see HighTierNuke)
     --   ring2: Freke Ring > Lebeche Ring                  -- ACQUIRE: Freke Ring
     --   waist: Acuity Belt +1 > Eschan Stone              -- ACQUIRE: Acuity Belt +1
     --   back: Nantosuelta's Cape INT+20/MAB+10 augment    -- ACQUIRE: Nantosuelta's Cape with INT nuke augment
@@ -429,7 +429,7 @@ function init_gear_sets()
         ammo = "Pemphredo Tathlum",  -- original: { name="Coiste Bodhar", augments={'Path: A',}} (Coiste Bodhar is not GEO-equippable)
         head={ name="Agwu's Cap", augments={'Path: A',}},
         neck="Baetyl Pendant",
-        ear1="Malignance Earring",  -- upgrade to Regal Earring when acquired
+        ear1="Malignance Earring",  -- LINKTRI 2026-12-10: kept over Regal Earring (no Geo. +4 piece in nuke sets, so no set bonus; Malignance has M.Acc+10)
         ear2="Azimuth Earring +2",
         body="Azimuth Coat +3",  -- upgraded from Agwu's Robe per BG-wiki BIS
         hands={ name="Agwu's Gages", augments={'Path: A',}},
@@ -487,7 +487,7 @@ function init_gear_sets()
         ammo="Pemphredo Tathlum",
         head="Azimuth Hood +3",
         neck="Null Loop",
-        ear1="Malignance Earring",
+        ear1="Regal Earring",  -- LINKTRI 2026-12-10: INT/MND+10, M.Acc+15 set bonus with Geo. Tunic +4 (was "Malignance Earring"); Drain/Aspir/Stun.Resistant inherit
         ear2={ name="Azimuth Earring +2", augments={'System: 1 ID: 1676 Val: 0','Mag. Acc.+18','Damage taken-7%','INT+11 MND+11',}},
         body="Geo. Tunic +4",
         hands="Azimuth Gloves +3",
@@ -538,6 +538,7 @@ function init_gear_sets()
         main="Daybreak",
         head=empty,
         body = "Twilight Cloak",  -- original: "Twilight Cape" (a cape in the body slot; Impact needs Twilight Cloak)
+        ear1="Malignance Earring",  -- LINKTRI 2026-12-10: no Geo. +4 piece left once the cloak is on, so Regal's set bonus is off; Malignance (M.Acc+10) is better here
     })
 
     -- ENFEEBLING MAGIC SETS

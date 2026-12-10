@@ -422,7 +422,7 @@ function init_gear_sets()
         range = "Gjallarhorn",
         head  = "Brioso Roundlet +4",
         neck  = "Null Loop",
-        ear1  = "Crep. Earring",
+        ear1  = "Regal Earring",  -- LINKTRI 2026-12-10: CHR+10, plus M.Acc+15 set bonus with the 3 Brioso +4 pieces (was "Crep. Earring", M.Acc+10)
         ear2  = "Fili Earring +1",
         body  = "Fili Hongreline +3",
         hands = "Brioso Cuffs +4",
@@ -438,7 +438,8 @@ function init_gear_sets()
     -- Resistant: five Brioso pieces for the full set bonus.
     sets.midcast.SongDebuff.Resistant = set_combine(sets.midcast.SongDebuff, {
         body  = "Brioso Just. +4",  -- was Brioso Justau. +2: +4 MAcc+74 (was 54), singing +18 (was 15)
-        legs  = "Brios. Cann. +4"
+        legs  = "Brios. Cann. +4",
+        ear1  = "Crep. Earring"  -- LINKTRI 2026-12-10: five Brioso pieces already max the set bonus, so Regal would only add CHR; Crep's M.Acc+10 is better here
     })
 
     -- Foe Lullaby: duration-only, so Marsyas on Normal. Brioso Cuffs +4 = Lullaby+.

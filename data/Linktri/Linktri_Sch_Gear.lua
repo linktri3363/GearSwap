@@ -370,7 +370,7 @@ function init_gear_sets()
         ammo = "Pemphredo Tathlum",
         head = "Arbatel Bonnet +3",
         neck = "Null Loop",                 -- Magic Accuracy+50  -- original: Erra Pendant (+17)
-        ear1 = "Malignance Earring",
+        ear1 = "Regal Earring",  -- LINKTRI 2026-12-10: INT/MND+10, M.Acc+15 set bonus with Acad. +4 (was "Malignance Earring")
 		ear2 = "Arbatel Earring +1",
         body = "Arbatel Gown +3",           -- Magic Accuracy+64  -- original: Chironic Doublet (not owned)
         hands = "Arbatel Bracers +3",       -- Magic Accuracy+62  -- original: Regal Cuffs (not owned)
@@ -388,7 +388,7 @@ function init_gear_sets()
         ammo = "Pemphredo Tathlum",
         head = "Arbatel Bonnet +3",
         neck = "Null Loop",                 -- original: Erra Pendant
-        ear1 = "Malignance Earring",        -- original: Digni. Earring (not owned)
+        ear1 = "Regal Earring",  -- LINKTRI 2026-12-10: INT/MND+10, M.Acc+15 set bonus with Acad. +4 (was "Malignance Earring")        -- original: Digni. Earring (not owned)
 		ear2 = "Arbatel Earring +1",
         body = "Arbatel Gown +3",           -- original: Chironic Doublet (not owned)
         hands = "Arbatel Bracers +3",
@@ -403,7 +403,7 @@ function init_gear_sets()
     sets.midcast.ElementalEnfeeble =
         set_combine(
         sets.midcast["Enfeebling Magic"],
-        {head = "Agwu's Cap", ear1 = "Malignance Earring", back = gear.nuke_jse_back, waist = "Sacro Cord"} -- original: waist = "Acuity Belt +1" (not owned)
+        {head = "Agwu's Cap", ear1 = "Regal Earring", back = gear.nuke_jse_back, waist = "Sacro Cord"} -- original: waist = "Acuity Belt +1" (not owned)  -- LINKTRI 2026-12-10: ear1 was "Malignance Earring"
     )
     sets.midcast.ElementalEnfeeble.Resistant =
         set_combine(
@@ -414,7 +414,7 @@ function init_gear_sets()
     sets.midcast.IntEnfeebles =
         set_combine(
         sets.midcast["Enfeebling Magic"],
-        {head = "Agwu's Cap", ear1 = "Malignance Earring", back = gear.nuke_jse_back, waist = "Sacro Cord"} -- original: waist = "Acuity Belt +1" (not owned)
+        {head = "Agwu's Cap", ear1 = "Regal Earring", back = gear.nuke_jse_back, waist = "Sacro Cord"} -- original: waist = "Acuity Belt +1" (not owned)  -- LINKTRI 2026-12-10: ear1 was "Malignance Earring"
     )
     sets.midcast.IntEnfeebles.Resistant =
         set_combine(
@@ -432,7 +432,7 @@ function init_gear_sets()
     sets.midcast["Bio II"] = sets.midcast["Enfeebling Magic"]
 
     sets.midcast["Divine Magic"] =
-        set_combine(sets.midcast["Enfeebling Magic"], {ring2 = "Stikini Ring", feet = gear.chironic_nuke_feet})
+        set_combine(sets.midcast["Enfeebling Magic"], {ring2 = "Stikini Ring", feet = gear.chironic_nuke_feet, ear1 = "Malignance Earring"})  -- LINKTRI 2026-12-10: Malignance kept (no Acad. +4 piece here, so no Regal set bonus)
 
     sets.midcast["Dark Magic"] = {
         main = "Rubicundity",
@@ -519,7 +519,7 @@ function init_gear_sets()
         ammo = "Pemphredo Tathlum",         -- original: Hasty Pinion +1 (not owned)
         head = "Agwu's Cap",
         neck = "Voltsurge Torque",
-        ear1 = "Malignance Earring",
+        ear1 = "Regal Earring",  -- LINKTRI 2026-12-10: INT/MND+10, M.Acc+15 set bonus with Acad. +4 (was "Malignance Earring")
 		ear2 = "Arbatel Earring +1",        -- original: Enchntr. Earring +1 (not owned)
         body = "Agwu's Robe",               -- FC+8  -- original: Zendik Robe (not owned)
         hands = "Acad. Bracers +4",         -- FC+9, Magic Accuracy+58  -- original: Arbatel Bracers +3
@@ -537,7 +537,7 @@ function init_gear_sets()
         ammo = "Pemphredo Tathlum",
         head = "Arbatel Bonnet +3",
         neck = "Null Loop",                 -- original: Erra Pendant
-        ear1 = "Malignance Earring",
+        ear1 = "Regal Earring",  -- LINKTRI 2026-12-10: INT/MND+10, M.Acc+15 set bonus with Acad. +4 (was "Malignance Earring")
 		ear2 = "Arbatel Earring +1",
         body = "Arbatel Gown +3",           -- original: Zendik Robe (not owned)
         hands = "Arbatel Bracers +3",

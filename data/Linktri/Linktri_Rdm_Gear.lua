@@ -218,7 +218,7 @@ function init_gear_sets()
         head = "Pixie Hairpin +1",
         neck = "Baetyl Pendant",
         ear1 = "Malignance Earring",
-        ear2 = "Crematio Earring",
+        ear2 = "Regal Earring",  -- LINKTRI 2026-12-10: INT/MND+10, MAB+7 (was "Crematio Earring")
         body = { name="Nyame Mail", augments={'Path: B',}},
         hands = { name="Nyame Gauntlets", augments={'Path: B',}},
         ring1 = "Metamor. Ring +1",
@@ -235,7 +235,7 @@ function init_gear_sets()
         head = { name="Nyame Helm", augments={'Path: B',}},
         neck = "Baetyl Pendant",
         ear1 = "Malignance Earring",
-        ear2 = "Crematio Earring",
+        ear2 = "Regal Earring",  -- LINKTRI 2026-12-10: INT/MND+10, MAB+7 (was "Crematio Earring")
         body = { name="Nyame Mail", augments={'Path: B',}},
         hands = { name="Nyame Gauntlets", augments={'Path: B',}},
         ring1 = "Metamor. Ring +1",
@@ -252,7 +252,7 @@ function init_gear_sets()
         head = { name="Nyame Helm", augments={'Path: B',}},
         neck = "Baetyl Pendant",
         ear1 = "Malignance Earring",
-        ear2 = "Crematio Earring",
+        ear2 = "Regal Earring",  -- LINKTRI 2026-12-10: INT/MND+10, MAB+7 (was "Crematio Earring")
         body = { name="Nyame Mail", augments={'Path: B',}},
         hands = { name="Nyame Gauntlets", augments={'Path: B',}},
         ring1 = "Metamor. Ring +1",
@@ -453,7 +453,7 @@ function init_gear_sets()
         head = "Viti. Chapeau +3",
         neck = "Null Loop",  -- original: "Dls. Torque +2" (not owned)
         ear1 = "Malignance Earring",
-        ear2 = "Psystorm Earring",  -- original: "Snotra Earring" (not owned)
+        ear2 = "Regal Earring",  -- LINKTRI 2026-12-10: INT/MND+10, plus M.Acc+15 set bonus whenever 1-4 Atrophy +3 pieces are on (was "Psystorm Earring"; original: "Snotra Earring")
         body = "Lethargy Sayon +3",
         hands = "Leth. Ganth. +3",  -- original: "Regal Gloves" (Regal Gloves are not RDM-equippable)
         ring1 = "Kishar Ring",
@@ -472,7 +472,7 @@ function init_gear_sets()
         head = "Viti. Chapeau +3",
         neck = "Null Loop",  -- original: "Dls. Torque +2" (not owned)
         ear1 = "Malignance Earring",
-        ear2 = "Psystorm Earring",  -- original: "Snotra Earring" (not owned)
+        ear2 = "Regal Earring",  -- LINKTRI 2026-12-10: INT/MND+10, plus M.Acc+15 set bonus whenever 1-4 Atrophy +3 pieces are on (was "Psystorm Earring"; original: "Snotra Earring")
         body = "Atrophy Tabard +3",
         hands = gear.chironic_enfeeble_hands,
         ring1 = "Metamor. Ring +1",
@@ -528,7 +528,7 @@ function init_gear_sets()
         head = { name="Bunzi's Hat", augments={'Path: A',}},
         neck = "Baetyl Pendant",
         ear1 = "Malignance Earring",
-        ear2 = "Crematio Earring",
+        ear2 = "Regal Earring",  -- LINKTRI 2026-12-10: INT/MND+10, MAB+7 (was "Crematio Earring")
         body = { name="Bunzi's Robe", augments={'Path: A',}},
         hands = { name="Bunzi's Gloves", augments={'Path: A',}},
         ring1 = "Metamor. Ring +1",
@@ -546,7 +546,7 @@ function init_gear_sets()
         head = { name="Bunzi's Hat", augments={'Path: A',}},
         neck = "Null Loop",  -- original: "Dls. Torque +2" (not owned)
         ear1 = "Malignance Earring",
-        ear2 = "Crematio Earring",
+        ear2 = "Regal Earring",  -- LINKTRI 2026-12-10: INT/MND+10, MAB+7 (was "Crematio Earring")
         body = { name="Bunzi's Robe", augments={'Path: A',}},
         hands = { name="Bunzi's Gloves", augments={'Path: A',}},
         ring1 = "Metamor. Ring +1",
@@ -565,7 +565,7 @@ function init_gear_sets()
         head = { name="Bunzi's Hat", augments={'Path: A',}},
         neck = "Baetyl Pendant",
         ear1 = "Malignance Earring",
-        ear2 = "Crematio Earring",
+        ear2 = "Regal Earring",  -- LINKTRI 2026-12-10: INT/MND+10, MAB+7 (was "Crematio Earring")
         body = { name="Bunzi's Robe", augments={'Path: A',}},
         hands = { name="Bunzi's Gloves", augments={'Path: A',}},
         ring1 = "Metamor. Ring +1",
@@ -598,17 +598,17 @@ function init_gear_sets()
     sets.midcast["Elemental Magic"].HighTierNuke =
         set_combine(
         sets.midcast["Elemental Magic"],
-        {head = gear.merlinic_nuke_head, ammo = "Pemphredo Tathlum", ring1 = "Metamor. Ring +1"}  -- original also had ear1 = "Regal Earring" (not owned)
+        {head = gear.merlinic_nuke_head, ammo = "Pemphredo Tathlum", ring1 = "Metamor. Ring +1"}  -- original also had ear1 = "Regal Earring" (now on ear2 via the base set)
     )
     sets.midcast["Elemental Magic"].HighTierNuke.Resistant =
         set_combine(
         sets.midcast["Elemental Magic"].Resistant,
-        {head = gear.merlinic_nuke_head, ring1 = "Metamor. Ring +1"}  -- original also had ear1 = "Regal Earring" (not owned)
+        {head = gear.merlinic_nuke_head, ring1 = "Metamor. Ring +1"}  -- original also had ear1 = "Regal Earring" (now on ear2 via the base set)
     )
     sets.midcast["Elemental Magic"].HighTierNuke.Fodder =
         set_combine(
         sets.midcast["Elemental Magic"].Fodder,
-        {head = gear.merlinic_nuke_head, ammo = "Pemphredo Tathlum", ring1 = "Metamor. Ring +1"}  -- original also had ear1 = "Regal Earring" (not owned)
+        {head = gear.merlinic_nuke_head, ammo = "Pemphredo Tathlum", ring1 = "Metamor. Ring +1"}  -- original also had ear1 = "Regal Earring" (now on ear2 via the base set)
     )
 
     sets.midcast.Impact = {
@@ -619,7 +619,7 @@ function init_gear_sets()
         head = empty,
         neck = "Erra Pendant",
         ear1 = "Malignance Earring",
-        ear2 = "Psystorm Earring",  -- original: "Snotra Earring" (not owned)
+        ear2 = "Regal Earring",  -- LINKTRI 2026-12-10: INT/MND+10, plus M.Acc+15 set bonus whenever 1-4 Atrophy +3 pieces are on (was "Psystorm Earring"; original: "Snotra Earring")
         body = "Twilight Cloak",
         hands = "Leth. Ganth. +3",
         ring1 = "Metamor. Ring +1",
@@ -638,7 +638,7 @@ function init_gear_sets()
         head = "Leth. Chappel +3",  -- original: "Amalric Coif +1" (not owned)
         neck = "Erra Pendant",
         ear1 = "Malignance Earring",
-        ear2 = "Psystorm Earring",  -- original: "Snotra Earring" (not owned)
+        ear2 = "Regal Earring",  -- LINKTRI 2026-12-10: INT/MND+10, plus M.Acc+15 set bonus whenever 1-4 Atrophy +3 pieces are on (was "Psystorm Earring"; original: "Snotra Earring")
         body = "Atrophy Tabard +3",
         hands = "Leth. Ganth. +3",
         ring1 = "Metamor. Ring +1",
@@ -657,7 +657,7 @@ function init_gear_sets()
         head = "Pixie Hairpin +1",
         neck = "Erra Pendant",
         ear1 = "Malignance Earring",
-        ear2 = "Psystorm Earring",  -- original: "Snotra Earring" (not owned)
+        ear2 = "Regal Earring",  -- LINKTRI 2026-12-10: INT/MND+10, plus M.Acc+15 set bonus whenever 1-4 Atrophy +3 pieces are on (was "Psystorm Earring"; original: "Snotra Earring")
         body = { name="Merlinic Jubbah", augments={'Mag. Acc.+25 "Mag.Atk.Bns."+25','CHR+2','Mag. Acc.+11','"Mag.Atk.Bns."+9',}},
         hands = "Leth. Ganth. +3",  -- original: gear.chironic_enfeeble_hands (owned Chironic Gloves kept for Enfeebling Resistant; Leth. +3 MAcc+62)
         ring1 = "Stikini Ring",  -- original: "Evanescence Ring" (not owned)
@@ -678,7 +678,7 @@ function init_gear_sets()
         head = "Atrophy Chapeau +3",
         neck = "Null Loop",  -- original: "Dls. Torque +2" (not owned)
         ear1 = "Malignance Earring",
-        ear2 = "Psystorm Earring",  -- original: "Snotra Earring" (not owned)
+        ear2 = "Regal Earring",  -- LINKTRI 2026-12-10: INT/MND+10, plus M.Acc+15 set bonus whenever 1-4 Atrophy +3 pieces are on (was "Psystorm Earring"; original: "Snotra Earring")
         body = "Viti. Tabard +3",  -- original: "Zendik Robe" (not owned)
         hands = "Leth. Ganth. +3",  -- original: "Volte Gloves" (not owned)
         ring1 = "Metamor. Ring +1",
@@ -697,7 +697,7 @@ function init_gear_sets()
         head = "Atrophy Chapeau +3",
         neck = "Null Loop",  -- original: "Dls. Torque +2" (not owned)
         ear1 = "Malignance Earring",
-        ear2 = "Psystorm Earring",  -- original: "Snotra Earring" (not owned)
+        ear2 = "Regal Earring",  -- LINKTRI 2026-12-10: INT/MND+10, plus M.Acc+15 set bonus whenever 1-4 Atrophy +3 pieces are on (was "Psystorm Earring"; original: "Snotra Earring")
         body = "Atrophy Tabard +3",
         hands = "Leth. Ganth. +3",  -- original: "Volte Gloves" (not owned)
         ring1 = "Metamor. Ring +1",
