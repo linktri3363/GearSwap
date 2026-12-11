@@ -327,3 +327,7 @@ include('Linktri-GearLint.lua')
 -- no longer needs Capacity mode, and lets you turn it off per job or for all jobs. //gs c capacity status
 -- Comment out to roll back.
 include('Linktri-CapacityGuard.lua')
+
+-- LINKTRI 2026-12-11: Soultrapper 2000 mode (soul plate pictures). //gs c soultrap, Ctrl+Alt+T to snap.
+-- Comment out to roll back.
+include('Linktri-Soultrapper.lua')
