@@ -4,6 +4,9 @@
 -- High-speed plates (H.S. Soul Plate) are used first; plain Blank Soulplates if you're out of those.
 --
 -- How it works:
+-- "H.S. Soul Plate" is the game's short name for the Blank High-Speed Soul Plate (an empty ammo-slot plate),
+-- not the finished "Soul Plate" picture item, which the Soultrapper can't use.
+--
 --   * Soultrap mode locks the Soultrapper 2000 and a plate into range/ammo until you turn it off, so
 --     GearSwap doesn't swap them out between shots. The Soultrapper has a 10-second wait after you put it on
 --     and a 30-second wait between shots, so keeping it on saves you the 10 seconds every picture.
@@ -43,6 +46,9 @@ if not disable_priority:contains('Soultrap') then
 	-- just under "User", so it beats everything Sel does on its own (weapons, use-item, TH, etc.)
 	table.insert(disable_priority, #disable_priority, 'Soultrap')
 end
+
+local st_long = {['H.S. Soul Plate'] = 'Blank High-Speed Soul Plate', ['Blank Soulplate'] = 'Blank Soul Plate'}
+local function st_name(p) return p and st_long[p] or p end
 
 local function st_say(text, mode) linktri_chat(mode or 207, '[Soultrap] '..text) end
 
@@ -101,7 +107,7 @@ local function st_set_on(on, quiet)
 			st.saved_auto_ammo = state.AutoAmmoMode.value
 			state.AutoAmmoMode:set(false)
 		end
-		if not quiet then st_say('ON: '..st.trapper..' + '..st_plate()..' locked. //gs c soultrap off to put your gear back.') end
+		if not quiet then st_say('ON: '..st.trapper..' + '..st_name(st_plate())..' locked. //gs c soultrap off to put your gear back.') end
 	else
 		st.on, st.waiting, st.auto = false, false, nil
 		internal_enable_set('Soultrap')
@@ -129,7 +135,7 @@ local function st_fire()
 	coroutine.schedule(function()
 		local plate = st_plate()
 		local left = plate and st_count(plate) or 0
-		st_say('Snapped '..t.name..' at '..t.hpp..'% HP. Plates left: '..left..(plate and (' ('..plate..')') or ''))
+		st_say('Snapped '..t.name..' at '..t.hpp..'% HP. Plates left: '..left..(plate and (' ('..st_name(plate)..')') or ''))
 		if not plate then st_say('Out of blank plates.', 123) end
 	end, 4)
 	return true
@@ -184,7 +190,7 @@ local function st_status()
 	local r = st_ready_in()
 	st_say('Mode '..(st.on and 'ON' or 'off')
 		..' | Auto: '..(st.auto and (st.auto..'% HP') or 'off')
-		..' | Plates: H.S. '..st_count('H.S. Soul Plate')..', Blank '..st_count('Blank Soulplate')
+		..' | Blank plates: high-speed '..st_count('H.S. Soul Plate')..', regular '..st_count('Blank Soulplate')
 		..' | '..(r == nil and 'Soultrapper not equipped' or (r == 0 and 'Ready' or ('Ready in '..r..'s'))), 122)
 end
 
