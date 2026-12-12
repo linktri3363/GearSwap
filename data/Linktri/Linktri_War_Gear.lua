@@ -568,7 +568,7 @@ function init_gear_sets()
     sets.buff.Retaliation = {}
     sets.buff.Restraint = {}
     sets.TreasureHunter = {waist = "Chaac Belt", legs = "Volte Hose"} -- LINKTRI 2026-11-01: original: {} (TH mode equipped nothing)
-    sets.Capacity = {back = "Mecisto. Mantle"} -- LINKTRI: augments didn't match the owned cape (only one owned)
+    sets.Capacity = {}  -- LINKTRI 2026-12-11: emptied, capacity mode is off (was {back = "Mecisto. Mantle"}); kept as {} because Sel equips it by name
 
     -- Custom melee group sets
     sets.engaged.Adoulin = {body = "Councilor's Garb"}
