@@ -150,6 +150,8 @@ sets.weapons.Tizbron = {
 
     sets.precast.WS.FullAcc = {
         ammo="Mantoptera Eye", -- original: "Falcon Eye" (not owned)
+        -- 2026-12-12: Assim. Keffiyeh +4 (Acc+66) / Jubbah +4 (Acc+60, WSD 12%) checked: Hashishin Kavuk/Mintan +3 still win
+        -- (Acc 61/64 plus Attack 61/64; the Kavuk adds Sword skill +30 and WSD 12%, the Mintan DT-13%).
         head="Hashishin Kavuk +3", -- LINKTRI 2026-11-02: Hashishin +3 Acc+60~64; original: "Malignance Chapeau"
         neck="Null Loop", -- original: "Mirage Stole +2" (not owned)
         ear1="Mache Earring +1",
@@ -459,7 +461,7 @@ sets.weapons.Tizbron = {
         neck="Voltsurge Torque",
         ear1="Etiolation Earring", -- original: "Enchntr. Earring +1" (not owned)
         ear2="Loquac. Earring",
-        body="Assim. Jubbah +3", -- 2026-11-30: was "Assim. Jubbah +2"
+        body="Assim. Jubbah +4", -- 2026-12-12: was +3 (Blue magic skill +25); 2026-11-30: was +2
         hands="Assim. Bazu. +3", -- 2026-11-30: was +2
         ring1="Kishar Ring",
         ring2="Lebeche Ring",
@@ -487,12 +489,12 @@ sets.weapons.Tizbron = {
 
     -- LINKTRI 2026-11-01: Diamondhide, Magic Barrier, Occultation, Plasma Charge and Reactor Cool scale with
     -- Blue Magic skill (BLU.lua maps them to SkillBasedBuff; this set didn't exist, so they fell back to the base set).
-    -- Skill: Luh. Keffiyeh +3 17, Assim. Jubbah +3 24, Hashi. Earring +1 11, Stikini x2 10, Cornflower Cape 5,
+    -- Skill: Luh. Keffiyeh +3 17, Assim. Jubbah +4 25, Hashi. Earring +1 11, Stikini x2 10, Cornflower Cape 5,
     -- Hashishin Tayt +3 33, Luhlaza Charuqs +3 12 = +112.
     sets.midcast['Blue Magic'].SkillBasedBuff = set_combine(sets.midcast['Blue Magic'].Buff, {
         head="Luh. Keffiyeh +3", -- LINKTRI 2026-11-02: original: "Luh. Keffiyeh +1"
         ear2="Hashi. Earring +1",
-        body="Assim. Jubbah +3", -- 2026-11-30: was "Assim. Jubbah +2"
+        body="Assim. Jubbah +4", -- 2026-12-12: was +3 (Blue magic skill +25); 2026-11-30: was +2
         ring1="Stikini Ring",
         ring2="Stikini Ring",
         back="Cornflower Cape",
