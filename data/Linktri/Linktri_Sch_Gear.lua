@@ -887,7 +887,19 @@ function init_gear_sets()
     sets.buff["Dark Arts"] = {body="Acad. Gown +4"}
 
 
-    sets.buff.Sublimation = {head = "Acad. Mortar. +4", waist = "Embla Sash"}
+    -- Worn over normal idle while Sublimation charges (PDT idle uses DTSublimation below instead).
+    -- LINKTRI 2026-12-12: Sublimation+12 total (Acad. head 4, Peda. Gown +4 5, Embla 3): 20 MP/tick, about 1:30 per charge
+    -- (was 15/tick, about 2:00). The gown and Acad. head take off Arbatel Gown (DT-13%) and Null Masque (DT-10%), so the
+    -- empty DT slots are filled: Nyame hands/feet (-7% each), Defending Ring (-10%) -> 58%, capped at 50%.
+    -- Cost: Refresh+5 from Arbatel Gown/Null Masque while charging. Was: {head = "Acad. Mortar. +4", waist = "Embla Sash"}
+    sets.buff.Sublimation = {
+        head = "Acad. Mortar. +4",          -- Sublimation+4
+        body = "Peda. Gown +4",             -- Sublimation+5
+        hands = { name="Nyame Gauntlets", augments={'Path: B',}},  -- DT-7%
+        ring2 = "Defending Ring",           -- DT-10%
+        waist = "Embla Sash",               -- Sublimation+3
+        feet = { name="Nyame Sollerets", augments={'Path: B',}},   -- DT-7%
+    }
     sets.buff.DTSublimation = {waist = "Embla Sash"}
 
     -- Weapons sets
