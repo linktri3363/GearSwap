@@ -1,6 +1,6 @@
 -------------------------------------------------------------------------------------------------------------------
 -- LINKTRI (2026-10-20) SCH audit notes:
---   * Gear rebuilt around what you own: Arbatel +3, Pedagogy +4 (Gown still +3; search GOWN +4 to update), Academic +4 (Acad. Mortar. +4 is stored), Agwu R15.
+--   * Gear rebuilt around what you own: Arbatel +3, Pedagogy +4 (full set as of 2026-12-12), Academic +4 (Acad. Mortar. +4 is stored), Agwu R15.
 --     Items replaced keep an "original:" comment so they can be restored if acquired.
 --   * Rare items (one copy per character) never sit in both ear or both ring slots of one set.
 --   * Fixed sides to avoid "Failed to equip" mirror swaps:
@@ -186,7 +186,7 @@ function init_gear_sets()
     -- Precast sets to enhance JAs
 
     sets.precast.JA["Tabula Rasa"] = {legs = "Peda. Pants +4"}
-    sets.precast.JA["Enlightenment"] = {body="Peda. Gown +3"}  -- GOWN +4: change to "Peda. Gown +4" when you get it
+    sets.precast.JA["Enlightenment"] = {body="Peda. Gown +4"}  -- 2026-12-12: was +3
 
     -- FC about 72%: Grioavolr 11, Clerisy 3, Merlinic Hood 8, Voltsurge 4, Malignance 4, Etiolation 1, Agwu's Robe 8,
     -- Acad. Bracers 9, Kishar 4, Embla 5, Agwu's Slops 7, Peda. Loafers 8
@@ -298,7 +298,7 @@ function init_gear_sets()
         neck = "Voltsurge Torque",          -- original: Debilis Medallion (not owned)
         ear1 = "Malignance Earring",
 		ear2 = "Meili Earring",
-        body = "Peda. Gown +3",             -- GOWN +4: change to "Peda. Gown +4" (Healing +20) when you get it. Healing +19  -- original: Zendik Robe (not owned)
+        body = "Peda. Gown +4",             -- Healing +20 (2026-12-12: was +3, +19)  -- original: Zendik Robe (not owned)
         hands = "Peda. Bracers +4",         -- Healing +20  -- original: Hieros Mittens (not owned)
         ring1 = "Menelaus's Ring",          -- Cursna+20  -- original: ring1 Haoma's Ring (not owned), ring2 Menelaus's Ring
         ring2 = "Lebeche Ring",
@@ -319,7 +319,7 @@ function init_gear_sets()
         neck = { name="Loricate Torque +1", augments={'Path: A',}},  -- original: Incanter's Torque (not owned)
         ear1 = "Andoaa Earring",
         ear2 = "Magnetic Earring",          -- Conserve MP+5, SIRD 8%  -- original: Gifted Earring (not owned)
-        body = "Peda. Gown +3",             -- GOWN +4: change to "Peda. Gown +4" (Enhancing skill +20, MAB+55) when you get it. Enhancing duration +12%  -- original: Telchine Chas. (+10%)
+        body = "Peda. Gown +4",             -- Enhancing duration +12%, Enhancing skill +20 (2026-12-12: was +3)  -- original: Telchine Chas. (+10%)
         hands = "Telchine Gloves",
         ring1 = "Stikini Ring",
         ring2 = "Stikini Ring",
