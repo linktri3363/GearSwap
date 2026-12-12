@@ -1,6 +1,6 @@
 -------------------------------------------------------------------------------------------------------------------
 -- LINKTRI (2026-10-20) SCH audit notes:
---   * Gear rebuilt around what you own: Arbatel +3, Pedagogy +3/+4, Academic +4 (Acad. Mortar. +4 is stored), Agwu R15.
+--   * Gear rebuilt around what you own: Arbatel +3, Pedagogy +4 (Gown still +3; search GOWN +4 to update), Academic +4 (Acad. Mortar. +4 is stored), Agwu R15.
 --     Items replaced keep an "original:" comment so they can be restored if acquired.
 --   * Rare items (one copy per character) never sit in both ear or both ring slots of one set.
 --   * Fixed sides to avoid "Failed to equip" mirror swaps:
@@ -186,7 +186,7 @@ function init_gear_sets()
     -- Precast sets to enhance JAs
 
     sets.precast.JA["Tabula Rasa"] = {legs = "Peda. Pants +4"}
-    sets.precast.JA["Enlightenment"] = {body="Peda. Gown +3"}
+    sets.precast.JA["Enlightenment"] = {body="Peda. Gown +3"}  -- GOWN +4: change to "Peda. Gown +4" when you get it
 
     -- FC about 72%: Grioavolr 11, Clerisy 3, Merlinic Hood 8, Voltsurge 4, Malignance 4, Etiolation 1, Agwu's Robe 8,
     -- Acad. Bracers 9, Kishar 4, Embla 5, Agwu's Slops 7, Peda. Loafers 8
@@ -209,9 +209,9 @@ function init_gear_sets()
     }
 
     -- LINKTRI: SCH.lua equips this over FC when the spell matches your active Arts (white magic in Light Arts,
-    -- black magic in Dark Arts). Peda. M.Board +3: Grimoire spellcasting time -13%; Acad. Loafers +4: Arts casting time -12%.
+    -- black magic in Dark Arts). Peda. Mortar. +4: Arts casting time -13%; Acad. Loafers +4: Arts casting time -12%.
     -- original: {}
-    sets.precast.FC.Arts = {head = "Peda. M.Board +3", feet = "Acad. Loafers +4"}
+    sets.precast.FC.Arts = {head = "Peda. Mortar. +4", feet = "Acad. Loafers +4"}  -- LINKTRI 2026-12-12: was Peda. M.Board +3
 
     sets.precast.FC["Enhancing Magic"] = set_combine(sets.precast.FC, {waist = "Siegel Sash"})
 
@@ -298,7 +298,7 @@ function init_gear_sets()
         neck = "Voltsurge Torque",          -- original: Debilis Medallion (not owned)
         ear1 = "Malignance Earring",
 		ear2 = "Meili Earring",
-        body = "Peda. Gown +3",             -- Healing +19  -- original: Zendik Robe (not owned)
+        body = "Peda. Gown +3",             -- GOWN +4: change to "Peda. Gown +4" (Healing +20) when you get it. Healing +19  -- original: Zendik Robe (not owned)
         hands = "Peda. Bracers +4",         -- Healing +20  -- original: Hieros Mittens (not owned)
         ring1 = "Menelaus's Ring",          -- Cursna+20  -- original: ring1 Haoma's Ring (not owned), ring2 Menelaus's Ring
         ring2 = "Lebeche Ring",
@@ -319,7 +319,7 @@ function init_gear_sets()
         neck = { name="Loricate Torque +1", augments={'Path: A',}},  -- original: Incanter's Torque (not owned)
         ear1 = "Andoaa Earring",
         ear2 = "Magnetic Earring",          -- Conserve MP+5, SIRD 8%  -- original: Gifted Earring (not owned)
-        body = "Peda. Gown +3",             -- Enhancing duration +12%  -- original: Telchine Chas. (+10%)
+        body = "Peda. Gown +3",             -- GOWN +4: change to "Peda. Gown +4" (Enhancing skill +20, MAB+55) when you get it. Enhancing duration +12%  -- original: Telchine Chas. (+10%)
         hands = "Telchine Gloves",
         ring1 = "Stikini Ring",
         ring2 = "Stikini Ring",
@@ -635,13 +635,13 @@ function init_gear_sets()
     -- Gear for Magic Burst mode.
     -- LINKTRI: Magic burst damage from gear caps at +40: Bunzi's Rod 10 + Mizu. Kubikazari 10 + Agwu's Robe 10 +
     -- Arbatel Bracers +3 15 = 45 (capped). That frees legs for Arbatel Pants (MAB54). Magic burst damage II is a separate
-    -- uncapped bonus: Peda. M.Board +3 (+4) + Arbatel Loafers +3 (+5).
+    -- uncapped bonus: Peda. Mortar. +4 (+4) + Arbatel Loafers +3 (+5).
     -- original: Agwu's Cap/Gages/Slops/Pigaches, Metamor./Stikini, Acuity Belt +1 (not owned)
     sets.MagicBurst = {
         main = "Bunzi's Rod",
         sub = "Ammurapi Shield",
         ammo = "Pemphredo Tathlum",
-        head = "Peda. M.Board +3",          -- MB II +4, MB accuracy +15
+        head = "Peda. Mortar. +4",          -- MB II +4, MB accuracy +15, MAB+52, M.Acc+42  -- LINKTRI 2026-12-12: was Peda. M.Board +3
         neck = "Mizu. Kubikazari",          -- MB +10
         ear1 = "Malignance Earring",
 		ear2 = "Arbatel Earring +1",
