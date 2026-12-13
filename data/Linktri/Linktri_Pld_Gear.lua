@@ -1021,9 +1021,11 @@ sets.idle.Regen = {
 
     -- LINKTRI 2026-12-13: Dual Wield (sub NIN/DNC with a weapon in the off hand). These were empty sets, so dual wielding
     -- equipped nothing for TP and, in the default Tank hybrid mode, nothing at all. Now they mirror the single-wield sets.
-    -- /NIN's Dual Wield III (25%) already caps attack delay once magic Haste is capped, so no extra DW gear is needed there.
-    sets.engaged.DW = set_combine(sets.engaged, {})
-    sets.engaged.DW.Acc = set_combine(sets.engaged.Acc, {})
+    -- Built for SOLO (no party Haste): gear Haste 25% + /NIN Dual Wield III 25% is far from the delay cap (needs ~74% DW
+    -- with no magic Haste), so every point of Dual Wield is worth more swings. Dudgeon + Heartseeker set bonus: DW+7%
+    -- (same sides as BST). Reiki Yotai (DW+7) not used: it would replace Sailfi Belt +1's Haste+9%, a net loss.
+    sets.engaged.DW = set_combine(sets.engaged, {ear1="Dudgeon Earring", ear2="Heartseeker Earring"})
+    sets.engaged.DW.Acc = set_combine(sets.engaged.Acc, {ear1="Dudgeon Earring", ear2="Heartseeker Earring"})
     sets.engaged.DW.Tank = sets.engaged.Tank
     sets.engaged.DW.DDTank = sets.engaged.DDTank
     sets.engaged.DW.Acc.DDTank = sets.engaged.Acc.DDTank
