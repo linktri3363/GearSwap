@@ -382,8 +382,8 @@ function init_gear_sets()
         ammo = "Coiste Bodhar",
         head = "Nyame Helm",
         neck = "Loricate Torque +1",
-        ear1 = "Telos Earring",         -- original: Brutal Earring (DA/STP only; Telos Acc+10 helps the proc WS land)
-        ear2 = "Sanare Earring",
+        ear1 = "Sherida Earring",       -- LINKTRI 2026-12-13: sides fixed so Telos stays ear2 (was ear1 Telos, ear2 Sanare; Sanare adds nothing to a WS)
+        ear2 = "Telos Earring",         -- original: Brutal Earring (DA/STP only; Telos Acc+10 helps the proc WS land)
         body = "Nyame Mail",
         hands = "Nyame Gauntlets",
         ring1 = { name="Murky Ring", augments={'Path: A',}},
@@ -860,8 +860,8 @@ function init_gear_sets()
         ammo = "Staunch Tathlum +1",        -- DT -3%
         head = "Gleti's Mask",              -- Regain +2/tick, HP +147
         neck = "Loricate Torque +1",        -- DT -6%
-        ear1 = "Sanare Earring",            -- MEVA
-        ear2 = "Odnowa Earring +1",           -- MDT -2%, HP conversion
+        ear1 = "Odnowa Earring +1",         -- MDT -2%, HP conversion (LINKTRI 2026-12-13: sides swapped so Odnowa stays ear1, Sanare ear2)
+        ear2 = "Sanare Earring",            -- MEVA
         body = "Macu. Casaque +3", 			-- DT -14%
         hands = "Regal Gloves",             -- Converts 20% damage to TP, DT +20%, HP +342, DEX +40, Acc +45
         ring1 = { name="Murky Ring", augments={'Path: A',}},
