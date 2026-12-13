@@ -945,9 +945,7 @@ sets.idle.Regen = {
     back="Null Shawl",
 	}
 
-    sets.engaged.DW = {}
-
-    sets.engaged.DW.Acc = {}
+    -- sets.engaged.DW: see the end of the engaged sets (it mirrors every engaged set, so it's defined after them).
 
 	-- LINKTRI (2026-10-20): real tanking set for the default HybridMode (Tank). It used to be a copy of the damage set.
 	--   DT: Armet 11 + Sakpata's Plate 10 + Gauntlets 8 + Chev. Cuisses 13 + Leggings 6 + Chev. Earring 5 = 53, plus Priwen 6
@@ -1020,6 +1018,18 @@ sets.idle.Regen = {
 
     sets.engaged.Reraise = set_combine(sets.engaged.Tank, sets.Reraise)
     sets.engaged.Acc.Reraise = set_combine(sets.engaged.Acc, sets.Reraise) -- original: set_combine(sets.engaged.Acc.Tank, ...) (Acc.Tank doesn't exist)
+
+    -- LINKTRI 2026-12-13: Dual Wield (sub NIN/DNC with a weapon in the off hand). These were empty sets, so dual wielding
+    -- equipped nothing for TP and, in the default Tank hybrid mode, nothing at all. Now they mirror the single-wield sets.
+    -- /NIN's Dual Wield III (25%) already caps attack delay once magic Haste is capped, so no extra DW gear is needed there.
+    sets.engaged.DW = set_combine(sets.engaged, {})
+    sets.engaged.DW.Acc = set_combine(sets.engaged.Acc, {})
+    sets.engaged.DW.Tank = sets.engaged.Tank
+    sets.engaged.DW.DDTank = sets.engaged.DDTank
+    sets.engaged.DW.Acc.DDTank = sets.engaged.Acc.DDTank
+    sets.engaged.DW.NoShellTank = sets.engaged.NoShellTank
+    sets.engaged.DW.Reraise = sets.engaged.Reraise
+    sets.engaged.DW.Acc.Reraise = sets.engaged.Acc.Reraise
 
 	--------------------------------------
 	-- Custom buff sets
