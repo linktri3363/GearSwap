@@ -252,7 +252,7 @@ function init_gear_sets()
         ammo = "Yamarang",              -- LINKTRI: Acc+15/MAcc+15 for step landing; Pebble added nothing
         head = "Maxixi Tiara +4",       -- Step Accuracy +35
         neck = "Etoile Gorget +2",
-        ear1 = "Telos Earring",
+        ear1 = "Sherida Earring",    -- LINKTRI 2026-12-13: was Telos (Acc+10); Telos stays ear2 so it never swaps sides
         ear2 = "Macu. Earring +1",
         body = "Macu. Casaque +3",      -- Highest accuracy, DT-14%
         hands = "Maxixi Bangles +4",    -- Step Accuracy +40
@@ -288,7 +288,7 @@ function init_gear_sets()
         ammo = "Yamarang",              -- LINKTRI: Acc+15/MAcc+15 for stun landing; Pebble added nothing
         head = "Maculele Tiara +3",
         neck = "Etoile Gorget +2",
-        ear1 = "Telos Earring",
+        ear1 = "Sherida Earring",    -- LINKTRI 2026-12-13: was Telos (Acc+10); Telos stays ear2 so it never swaps sides
         ear2 = "Macu. Earring +1",
         body = "Malignance Tabard",
         hands = "Maculele Bangles +3",
@@ -306,7 +306,7 @@ function init_gear_sets()
         ammo = "Yamarang",              -- LINKTRI: Acc+15/MAcc+15 for gravity landing; Pebble added nothing
         head = "Maculele Tiara +3",
         neck = "Etoile Gorget +2",
-        ear1 = "Telos Earring",
+        ear1 = "Sherida Earring",    -- LINKTRI 2026-12-13: was Telos (Acc+10); Telos stays ear2 so it never swaps sides
         ear2 = "Macu. Earring +1",
         body = "Malignance Tabard",
         hands = "Maculele Bangles +3",
