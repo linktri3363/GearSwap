@@ -694,21 +694,25 @@ function init_gear_sets()
 
     -- Defense sets
 
+    -- LINKTRI 2026-12-13: F10 rebuilt from full Nyame (59% DT, almost no offense) to DT-61% that keeps TP flowing.
+    -- STP ~49, gear Haste ~37% (cap 25%), Dual Wield+11, Subtle Blow+14. Adamantite Armor (DT-20%) checked: it would let
+    -- Alabaster go, but Macu. Casaque +3 (DT-14% plus DW/Subtle Blow/Acc+64/Atk+64) keeps far more of the job running.
+    -- Was: Coiste / Nyame x5 / Loricate / Etiolation+Sanare / Murky+Epona's / JSE back / Chaac Belt.
     sets.defense.PDT = {
         ammo = "Coiste Bodhar",
-        head = "Nyame Helm",
-        neck = "Loricate Torque +1",
-        ear1 = "Etiolation Earring",
-        ear2 = "Sanare Earring",
-        body = "Nyame Mail",
-        hands = "Nyame Gauntlets",
-        ring1 = { name="Murky Ring", augments={'Path: A',}},
-        ring2 = "Epona's Ring",
-        back = gear.stp_jse_back,
-        waist = "Chaac Belt",
-        legs = "Nyame Flanchard",
-        feet = "Nyame Sollerets"
-    }
+        head = "Maculele Tiara +3",            -- Haste+8%, STP+10, Acc+61, Atk+71
+        neck = "Null Loop",                    -- DT-5%, Acc+50
+        ear1 = "Sherida Earring",              -- STP+5, DA+5%
+        ear2 = "Alabaster Earring",            -- DT-5%, Haste+5%
+        body = "Macu. Casaque +3",             -- DT-14%, Haste+4%, Dual Wield+11, Subtle Blow+14
+        hands = "Malignance Gloves",           -- DT-5%, STP+12, Haste+4%
+        ring1 = { name="Murky Ring", augments={'Path: A',}}, -- DT-10%
+        ring2 = "Chirich Ring +1",             -- STP+4 (DT already capped, so no Defending Ring)
+        back = gear.stp_jse_back,              -- DT-5%, STP+10
+        waist = "Sailfi Belt +1",
+        legs = "Malignance Tights",            -- DT-7%, STP+10, Haste+9%
+        feet = "Macu. Toe Sh. +3"              -- DT-10%, STP+12, Haste+5%
+    }                                          -- total DT-61% (cap 50%), so one piece can fail to swap and you're still capped
 
     sets.defense.MDT = {
         ammo = "Coiste Bodhar",
