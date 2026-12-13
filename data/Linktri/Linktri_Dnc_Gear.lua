@@ -715,36 +715,42 @@ function init_gear_sets()
         feet = "Macu. Toe Sh. +3"              -- DT-10%, STP+12, Haste+5%
     }                                          -- total DT-61% (cap 50%), so one piece can fail to swap and you're still capped
 
+    -- LINKTRI 2026-12-13: MDT rebuilt around Adamantite Armor. Damage taken (which also cuts magic) 65% (cap 50%),
+    -- Magic Def. Bonus +66 from gear (each point shaves magic damage further), gear Haste 28%, STP ~38.
+    -- Was full Nyame + Loricate/Etiolation/Sanare/Murky/Epona's/JSE/Null Belt (DT-59%+MDT-3%, MDB+29).
     sets.defense.MDT = {
         ammo = "Coiste Bodhar",
-        head = "Nyame Helm",
-        neck = "Loricate Torque +1",
-        ear1 = "Etiolation Earring",
-        ear2 = "Sanare Earring",
-        body = "Nyame Mail",
-        hands = "Nyame Gauntlets",
-        ring1 = { name="Murky Ring", augments={'Path: A',}},
-        ring2 = "Epona's Ring",
-        back = gear.stp_jse_back,
-        waist = "Null Belt",
-        legs = "Nyame Flanchard",
-        feet = "Nyame Sollerets"
+        head = "Null Masque",                  -- DT-10%, MDB+8, Haste+10%, Regen/Refresh/Regain
+        neck = "Null Loop",                    -- DT-5%, Acc+50
+        ear1 = "Sherida Earring",              -- STP+5, DA+5%
+        ear2 = "Alabaster Earring",            -- DT-5%, Haste+5%
+        body = "Adamantite Armor",             -- DT-20%, MDB+20, HP+182
+        hands = "Gleti's Gauntlets",           -- MDB+12, Haste+3%, Regain+2
+        ring1 = { name="Murky Ring", augments={'Path: A',}}, -- DT-10%
+        ring2 = "Chirich Ring +1",             -- STP+4 (already capped)
+        back = gear.stp_jse_back,              -- DT-5%, STP+10
+        waist = "Null Belt",                   -- MEva+30, MDB+3, Regen+3
+        legs = "Gleti's Breeches",             -- MDB+14, Haste+5%, Regain+3
+        feet = "Macu. Toe Sh. +3"              -- DT-10%, MDB+9, STP+12, Haste+5%
     }
 
+    -- LINKTRI 2026-12-13: MEVA set (land fewer debuffs). DT-53% + MDT-3%, Magic Evasion ~769 from gear
+    -- (was ~719), STP ~48, gear Haste 26%. Null Shawl (MEva+50, DA+7%, STP+7) replaces the DT cape;
+    -- Malignance Gloves (STP+12) replace Nyame's; Nyame Sollerets (DT-7%) replace Malignance Boots to keep DT over 50.
     sets.defense.MEVA = {
-        ammo = "Staunch Tathlum +1",    -- LINKTRI: resist all status +11, DT-3%; Coiste added nothing to a resist set
-        head = "Malignance Chapeau",    -- LINKTRI: MEva+123 vs Maxixi 98, plus DT-6%
-        neck = "Loricate Torque +1",    -- LINKTRI: Yarak Torque unowned and adds zero MEva (katana/archery/evasion skill only)
-        ear1 = "Etiolation Earring",
-        ear2 = "Sanare Earring",
-        body = "Malignance Tabard",     -- LINKTRI: MEva+139 vs Horos 124, plus DT-9%
-        hands = "Nyame Gauntlets",
-        ring1 = { name="Murky Ring", augments={'Path: A',}},
-        ring2 = "Vengeful Ring",
-        back = gear.stp_jse_back,
-        waist = "Null Belt",
-        legs = "Malignance Tights",     -- LINKTRI: MEva+150 vs Rawhide ~69
-        feet = "Malignance Boots"
+        ammo = "Staunch Tathlum +1",           -- DT-3%, resist all status +11
+        head = "Malignance Chapeau",           -- MEva+123, DT-6%, STP+8
+        neck = "Loricate Torque +1",           -- DT-6%
+        ear1 = "Etiolation Earring",           -- MDT-3%, resist Silence +15
+        ear2 = "Sanare Earring",               -- MEva+6, MDB+4
+        body = "Malignance Tabard",            -- MEva+139, DT-9%, STP+11
+        hands = "Malignance Gloves",           -- MEva+112, DT-5%, STP+12
+        ring1 = { name="Murky Ring", augments={'Path: A',}}, -- DT-10%
+        ring2 = "Vengeful Ring",               -- MEva+9
+        back = "Null Shawl",                   -- MEva+50, DA+7%, STP+7
+        waist = "Null Belt",                   -- MEva+30
+        legs = "Malignance Tights",            -- MEva+150, DT-7%, STP+10, Haste+9%
+        feet = "Nyame Sollerets"               -- MEva+150, DT-7%
     }
 
     sets.Kiting = {ring1 = "Shneddick Ring +1"}
