@@ -639,7 +639,8 @@ function init_gear_sets()
     }
 	
     sets.MaxTP["Ruthless Stroke"] = {
-        ear1 = "Odr Earring"  -- Swap Moonshade for Odr at 3000 TP; ear2 stays Macu. Earring +1 from base set
+        ear1 = "Sherida Earring"  -- Swap Moonshade for Sherida at 3000 TP (STR/DEX+5, DA+5%); ear2 stays Macu. Earring +1 (PDL+8%).
+                                  -- LINKTRI 2026-12-13: was Odr, which is ear2 everywhere else
     }
 
     sets.Skillchain = {
