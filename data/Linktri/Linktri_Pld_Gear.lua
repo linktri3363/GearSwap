@@ -784,7 +784,7 @@ sets.idle.Regen = {
 	sets.weapons.BurtgangPriwen = {main="Burtgang",sub={ name="Priwen", augments={'HP+50','Mag. Evasion+50','Damage Taken -3%'}}}
 	sets.weapons.SakpataPriwen = {main="Sakpata's Sword",sub={ name="Priwen", augments={'HP+50','Mag. Evasion+50','Damage Taken -3%'}}}
 	sets.weapons.NaeglingBlurred = {main="Naegling",sub="Blurred Shield +1"}
-	sets.weapons.DualWeapons = {main="Naegling",sub={ name="Ternion Dagger +1", augments={'Path: A'}}}
+	sets.weapons.DualWeapons = {main="Naegling",sub={ name="Thibron", augments={'TP Bonus +1000',}}}  -- LINKTRI 2026-12-13: TP Bonus +1000 for Savage Blade; was Ternion Dagger +1 (TA+4%)
 	-- LINKTRI (2026-10-20): Prime weapons (currently Incomplete: no DT/refresh yet, and both drain 1 HP/MP per tick)
 	sets.weapons.CaliburnusPriwen = {main="Caliburnus",sub={ name="Priwen", augments={'HP+50','Mag. Evasion+50','Damage Taken -3%'}}}
 	sets.weapons.CaliburnusDuban = {main="Caliburnus",sub="Duban"}
@@ -1021,11 +1021,28 @@ sets.idle.Regen = {
 
     -- LINKTRI 2026-12-13: Dual Wield (sub NIN/DNC with a weapon in the off hand). These were empty sets, so dual wielding
     -- equipped nothing for TP and, in the default Tank hybrid mode, nothing at all. Now they mirror the single-wield sets.
-    -- Built for SOLO (no party Haste): gear Haste 25% + /NIN Dual Wield III 25% is far from the delay cap (needs ~74% DW
-    -- with no magic Haste), so every point of Dual Wield is worth more swings. Dudgeon + Heartseeker set bonus: DW+7%
-    -- (same sides as BST). Reiki Yotai (DW+7) not used: it would replace Sailfi Belt +1's Haste+9%, a net loss.
-    sets.engaged.DW = set_combine(sets.engaged, {ear1="Dudgeon Earring", ear2="Heartseeker Earring"})
-    sets.engaged.DW.Acc = set_combine(sets.engaged.Acc, {ear1="Dudgeon Earring", ear2="Heartseeker Earring"})
+    -- Built for SOLO /NIN (no party Haste). Gear Haste is capped at 25% but /NIN's Dual Wield III (25%) is far from the
+    -- delay cap (~74% DW needed with no magic Haste), so every point of Dual Wield is more swings.
+    --   Dual Wield 32% (Dudgeon + Heartseeker set bonus +7%; same sides as BST). Hypothetical upgrade: Suppanomimi +
+    --   Eabani Earring (DW+9). Reiki Yotai not used: Sailfi's Haste+9% speeds swings as much as DW+7 and adds TA/Atk.
+    --   Full Sakpata's: Double Attack ~40% total, Physical damage limit +30%, DT-40% (45% with Null Loop).
+    --   Gear Haste: Sakpata 4/2/4/4/2 + Sailfi 9 = 25%. Swap ring2 to Murky Ring for DT-55% if a fight gets rough.
+    sets.engaged.DW = {
+        ammo={ name="Coiste Bodhar", augments={'Path: A',}},
+        head={ name="Sakpata's Helm", augments={'Path: A',}},          -- DA+5%, PDL+5%, Haste+4%, DT-7%
+        neck="Null Loop",                                              -- Acc+50, DT-5%
+        ear1="Dudgeon Earring",                                        -- set bonus with Heartseeker: Dual Wield+7
+        ear2="Heartseeker Earring",
+        body={ name="Sakpata's Plate", augments={'Path: A',}},         -- DA+8%, PDL+8%, DT-10%
+        hands={ name="Sakpata's Gauntlets", augments={'Path: A',}},    -- DA+6%, PDL+6%, Haste+4%, DT-8%
+        ring1="Chirich Ring +1",                                       -- STP+6
+        ring2="Hetairoi Ring",                                         -- TA+2%
+        back="Null Shawl",                                             -- DA+7%, STP+7, Acc+50
+        waist={ name="Sailfi Belt +1", augments={'Path: A',}},         -- Haste+9%, TA+2%
+        legs={ name="Sakpata's Cuisses", augments={'Path: A',}},       -- DA+7%, PDL+7%, Haste+4%, DT-9%
+        feet={ name="Sakpata's Leggings", augments={'Path: A',}},      -- DA+4%, Haste+2%, DT-6% (Flam. Gambieras +2: more DA/STP, no DT)
+    }
+    sets.engaged.DW.Acc = set_combine(sets.engaged.DW, {ring2="Crepuscular Ring"})  -- Acc+10, STP+6 instead of TA
     sets.engaged.DW.Tank = sets.engaged.Tank
     sets.engaged.DW.DDTank = sets.engaged.DDTank
     sets.engaged.DW.Acc.DDTank = sets.engaged.Acc.DDTank
