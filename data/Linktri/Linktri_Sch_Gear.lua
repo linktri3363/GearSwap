@@ -1,13 +1,13 @@
 -------------------------------------------------------------------------------------------------------------------
 -- LINKTRI (2026-10-20) SCH audit notes:
---   * Gear rebuilt around what you own: Arbatel +3, Pedagogy +4 (full set as of 2026-12-12), Academic +4 (Acad. Mortar. +4 is stored), Agwu R15.
+--   * Gear rebuilt around what you own: Arbatel +3, Pedagogy +4 (full set as of 2026-12-12), Academic +4 (full set), Agwu R15.
 --     Items replaced keep an "original:" comment so they can be restored if acquired.
 --   * Rare items (one copy per character) never sit in both ear or both ring slots of one set.
 --   * Fixed sides to avoid "Failed to equip" mirror swaps:
 --       ear1 = Malignance / Alabaster / Andoaa / Evans / Dedition      ear2 = Etiolation / Arbatel +1 (right ear only) / Meili / Sanare / Magnetic / Telos
 --       ring1 = Murky / Kishar / Menelaus / Vengeful / Chirich        ring2 = Metamor. +1 / Defending / Lebeche / Mephitas / Petrov / Shneddick
 --     (Stikini Ring: two owned, either side.)
---   * Stored (unpack with PorterPacker): Acad. Mortar. +4, Twilight Cloak, Twilight Cape, Maxentius.
+--   * Stored (unpack with PorterPacker): Twilight Cloak, Twilight Cape, Maxentius.
 --   * Shedir Seraweels (Stoneskin/Aquaveil/bar-spells) is listed in those sets; it starts working once bought.
 -------------------------------------------------------------------------------------------------------------------
 
