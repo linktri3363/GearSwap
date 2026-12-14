@@ -30,7 +30,7 @@ function user_job_setup()
 
     autows = "Expiacion"  -- LINKTRI 2026-12-07: back to the original now that Tizona is owned (was "Savage Blade")
     -- AutoWS picks the weaponskill that fits each weapon set
-    autows_list = {Tizbron = "Expiacion", Naegbron = "Savage Blade", Sakbron = "Savage Blade", MeleeClubs = "Black Halo"}
+    autows_list = {Tizbron = "Expiacion", Naegbron = "Savage Blade", Sakbron = "Savage Blade", MeleeClubs = "Black Halo", MagicClubs = "Black Halo"}
 
     -- Additional local binds
     send_command('bind ^` input /ja "Chain Affinity" <me>')
