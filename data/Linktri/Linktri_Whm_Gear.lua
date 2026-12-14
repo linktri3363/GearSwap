@@ -1381,11 +1381,11 @@ function init_gear_sets()
 
     -- LINKTRI 2026-12-13: F11 tuned for Magic Def. Bonus. Damage taken (which cuts magic too) stays far over the 50% gear cap
     -- (Shell V is a separate cap on top), so the Nyame/Bunzi pieces were swapped for Ebers +3 pieces with more MDB.
-    -- MDB 44 -> 56, magic DT 84 -> ~99. Was: sub Ammurapi Shield, head Nyame Helm, hands Bunzi's Gloves,
+    -- MDB 44 -> 56, magic DT 84 -> 89 (Genmei is physical-only). Was: sub Ammurapi Shield, head Nyame Helm, hands Bunzi's Gloves,
     -- legs Nyame Flanchard, feet Nyame Sollerets.
     sets.defense.MDT = {
         main = "Daybreak",
-        sub = "Genmei Shield", -- DT-10
+        sub = "Genmei Shield", -- PDT-10
         ammo = "Staunch Tathlum +1", -- DT-3
         head = "Ebers Cap +3", -- MDB+10, M.Eva+125
         neck = "Loricate Torque +1", -- DT-6 (Warder's Charm +1 not owned)
