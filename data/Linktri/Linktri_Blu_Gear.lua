@@ -328,7 +328,7 @@ sets.weapons.Tizbron = {
     -- Blue Magic Skill for learning spells
     sets.midcast['Blue Magic'] = sets.midcast['Blue Magic'] or {}
     sets.midcast['Blue Magic'].Learning = {
-        hands="Assim. Bazu. +3" -- 2026-11-30: was +2
+        hands="Assim. Bazu. +4" -- 2026-11-30: was +2
     }
 
     -- Physical Blue Magic
@@ -462,7 +462,7 @@ sets.weapons.Tizbron = {
         ear1="Etiolation Earring", -- original: "Enchntr. Earring +1" (not owned)
         ear2="Loquac. Earring",
         body="Assim. Jubbah +4", -- 2026-12-12: was +3 (Blue magic skill +25); 2026-11-30: was +2
-        hands="Assim. Bazu. +3", -- 2026-11-30: was +2
+        hands="Assim. Bazu. +4", -- 2026-11-30: was +2
         ring1="Kishar Ring",
         ring2="Lebeche Ring",
         back="Perimede Cape",
@@ -910,8 +910,8 @@ sets.weapons.Tizbron = {
 
     -- Special sets
 
-    sets.buff['Burst Affinity'] = {legs="Assim. Shalwar +3", feet="Hashi. Basmak +3"} -- 2026-11-30: legs was "Assim. Shalwar +2"
-    sets.buff['Chain Affinity'] = {feet="Assim. Charuqs +3"}  -- Chain Affinity+24, Skillchain Bonus+10 (2026-11-30: was +2; original: +1)
+    sets.buff['Burst Affinity'] = {legs="Assim. Shalwar +4", feet="Hashi. Basmak +3"} -- 2026-11-30: legs was "Assim. Shalwar +2"
+    sets.buff['Chain Affinity'] = {feet="Assim. Charuqs +4"}  -- Chain Affinity+24, Skillchain Bonus+10 (2026-11-30: was +2; original: +1)
     sets.buff.Convergence = {head="Luh. Keffiyeh +3"} -- LINKTRI 2026-11-02: original: "Luh. Keffiyeh +1"
     sets.buff.Diffusion = {feet="Luhlaza Charuqs +3"} -- LINKTRI 2026-11-01: original: "Luhlaza Charuqs +1"
     -- LINKTRI 2026-11-01: Azure Lore had no set. Luh. Bazubands +3 (enhances Azure Lore).
@@ -919,7 +919,7 @@ sets.weapons.Tizbron = {
     sets.buff.Efflux = {back=gear.nuke_jse_back, legs="Hashishin Tayt +3"}  -- any Rosmerta's Cape has Efflux TP Bonus +250; original back: gear.stp_jse_back
 
     -- Learning Mode set
-    sets.Learning = {hands="Assim. Bazu. +3"} -- 2026-11-30: was +2
+    sets.Learning = {hands="Assim. Bazu. +4"} -- 2026-11-30: was +2
 
     -- Magic Burst set
     sets.MagicBurst = {
