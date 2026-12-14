@@ -1379,22 +1379,26 @@ function init_gear_sets()
         feet = "Ebers Duckbills +3", -- DT-11, EVA+105, M.Eva+157
     }
 
+    -- LINKTRI 2026-12-13: F11 tuned for Magic Def. Bonus. Damage taken (which cuts magic too) stays far over the 50% gear cap
+    -- (Shell V is a separate cap on top), so the Nyame/Bunzi pieces were swapped for Ebers +3 pieces with more MDB.
+    -- MDB 44 -> 56, magic DT 84 -> ~99. Was: sub Ammurapi Shield, head Nyame Helm, hands Bunzi's Gloves,
+    -- legs Nyame Flanchard, feet Nyame Sollerets.
     sets.defense.MDT = {
         main = "Daybreak",
-        sub = "Ammurapi Shield",
-        ammo = "Staunch Tathlum +1",
-        head = "Nyame Helm",
-        neck = "Loricate Torque +1", -- LINKTRI MOD 2026-07-02: Warder's Charm +1 not in inventory (Dynamis-D wanted)
-        ear1 = "Alabaster Earring", -- LINKTRI MOD 2026-07-02: DT-5, HP+100 (Ethereal Earring not in inventory)
-        ear2 = "Ebers Earring +1", -- LINKTRI 2026-10-25: DT-5 (Alabaster moved to ear1, its side in every casting set; was Etiolation MDT-3)
-        body = "Adamantite Armor", -- LINKTRI MOD 2026-07-02: DT-20, MDB+20, M.Eva+107 (was Nyame Mail)
-        hands = { name="Bunzi's Gloves", augments={'Path: A',}}, -- LINKTRI 2026-11-03: R30 DT-8, MDB+7; original: "Nyame Gauntlets"
-        ring1 = { name="Murky Ring", augments={'Path: A',}}, -- LINKTRI MOD 2026-07-02: DT-10 (Shadow Ring not in inventory)
-        ring2 = "Defending Ring", -- LINKTRI MOD 2026-07-02: DT-10 (Archon Ring not in inventory)
-        back = "Aurist's Cape +1", -- LINKTRI MOD 2026-07-02: M.Eva (Moonlight Cape not in inventory)
-        waist = "Carrier's Sash",
-        legs = "Nyame Flanchard",
-        feet = "Nyame Sollerets"
+        sub = "Genmei Shield", -- DT-10
+        ammo = "Staunch Tathlum +1", -- DT-3
+        head = "Ebers Cap +3", -- MDB+10, M.Eva+125
+        neck = "Loricate Torque +1", -- DT-6 (Warder's Charm +1 not owned)
+        ear1 = "Alabaster Earring", -- DT-5
+        ear2 = "Ebers Earring +1", -- DT-5
+        body = "Adamantite Armor", -- DT-20, MDB+20
+        hands = "Ebers Mitts +3", -- DT-11, MDB+7
+        ring1 = { name="Murky Ring", augments={'Path: A',}}, -- DT-10
+        ring2 = "Defending Ring", -- DT-10
+        back = "Aurist's Cape +1",
+        waist = "Carrier's Sash", -- elemental resistance +15 to every element
+        legs = "Ebers Pant. +3", -- DT-13, MDB+10, M.Eva+157
+        feet = "Ebers Duckbills +3" -- DT-11, MDB+9, M.Eva+157
     }
 
     sets.defense.MEVA = {
