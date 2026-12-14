@@ -10,7 +10,7 @@ function user_job_setup()
     state.ResistDefenseMode:options("MEVA")
     -- original: "Tizbron","Tizalmace","None","Almace","MeleeClubs","HybridWeapons","Naegbron","Naegmace"
     -- (Tizona/Almace/Sequence not owned; Tizbron was a duplicate of Naegbron)
-    state.Weapons:options("Tizbron", "Naegbron", "Sakbron", "MeleeClubs", "None") -- LINKTRI 2026-12-07: + Tizbron (Tizona) as the default
+    state.Weapons:options("Tizbron", "Naegbron", "Sakbron", "MeleeClubs", "MagicClubs", "None") -- LINKTRI 2026-12-07: + Tizbron (Tizona) as the default
 
     state.ExtraMeleeMode = M {["description"] = "Extra Melee Mode", "None", "MP", "SuppaBrutal", "DWEarrings", "DWMax"}
 
@@ -72,6 +72,14 @@ sets.weapons.MeleeClubs = {
     sub="Bunzi's Rod"
 }
 
+
+-- LINKTRI 2026-12-14: magical blue magic / nukes. Bunzi's Rod in the MAIN hand for its Magic Accuracy skill +255
+-- (only the main weapon's skill counts); both weapons' other stats add up: MAB+56, Magic Damage+480, M.Acc+80,
+-- INT/MND+30, Magic burst damage+10. MeleeClubs is the same pair flipped for Black Halo (Maxentius must be main).
+sets.weapons.MagicClubs = {
+    main="Bunzi's Rod",
+    sub="Maxentius"
+}
 
 sets.weapons.Naegbron = {
     main="Naegling",
