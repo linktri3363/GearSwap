@@ -188,13 +188,13 @@ function init_gear_sets()
     sets.precast.JA["Tabula Rasa"] = {legs = "Peda. Pants +4"}
     sets.precast.JA["Enlightenment"] = {body="Peda. Gown +4"}  -- 2026-12-12: was +3
 
-    -- FC about 72%: Grioavolr 11, Clerisy 3, Merlinic Hood 8, Voltsurge 4, Malignance 4, Etiolation 1, Agwu's Robe 8,
+    -- FC about 72%: Grioavolr 11, Clerisy 3, Acad. Mortar. +4 8, Voltsurge 4, Malignance 4, Etiolation 1, Agwu's Robe 8,
     -- Acad. Bracers 9, Kishar 4, Embla 5, Agwu's Slops 7, Peda. Loafers 8
     sets.precast.FC = {
         main = gear.grioavolr_fc_staff,
         sub = "Clerisy Strap +1",
         ammo = "Impatiens",
-        head = gear.merlinic_nuke_head,     -- FC+8  -- original: Agwu's Cap (FC+5)
+        head = "Acad. Mortar. +4",          -- FC+8 (LINKTRI 2026-12-14: was Merlinic Hood, same FC+8)  -- original: Agwu's Cap (FC+5)
         neck = "Voltsurge Torque",
         ear1 = "Malignance Earring",
 		ear2 = "Etiolation Earring",        -- original: Enchntr. Earring +1 (not owned)
@@ -294,7 +294,7 @@ function init_gear_sets()
         main = gear.grioavolr_fc_staff,
         sub = "Clemency Grip",
         ammo = "Impatiens",                 -- original: Hasty Pinion +1 (not owned)
-        head = gear.merlinic_nuke_head,     -- FC+8  -- original: Agwu's Cap
+        head = "Acad. Mortar. +4",          -- FC+8 (LINKTRI 2026-12-14: was Merlinic Hood)  -- original: Agwu's Cap
         neck = "Voltsurge Torque",          -- original: Debilis Medallion (not owned)
         ear1 = "Malignance Earring",
 		ear2 = "Meili Earring",
@@ -580,7 +580,7 @@ function init_gear_sets()
         main = "Daybreak",
         sub = "Ammurapi Shield",
         ammo = "Pemphredo Tathlum",
-        head = gear.merlinic_nuke_head,
+        head = "Arbatel Bonnet +3",         -- LINKTRI 2026-12-14: MAB51/MAcc61/Magic Damage+31 (was Merlinic Hood, MAB49/MAcc53)
         neck = "Sibyl Scarf",               -- original: Saevus Pendant +1 (not owned)
         ear1 = "Malignance Earring",
 		ear2 = "Arbatel Earring +1",        -- original: Crematio Earring
