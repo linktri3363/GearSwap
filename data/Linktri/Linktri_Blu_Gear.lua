@@ -74,11 +74,12 @@ sets.weapons.MeleeClubs = {
 
 
 -- LINKTRI 2026-12-14: magical blue magic / nukes. Bunzi's Rod in the MAIN hand for its Magic Accuracy skill +255
--- (only the main weapon's skill counts); both weapons' other stats add up: MAB+56, Magic Damage+480, M.Acc+80,
--- INT/MND+30, Magic burst damage+10. MeleeClubs is the same pair flipped for Black Halo (Maxentius must be main).
+-- (only the main weapon's skill counts). Off hand Septoptic +1 (R15): MAB+46, Magic Damage+124, M.Acc+40,
+-- Conserve MP +7~11 (Unity). Totals: MAB+81, Magic Damage+372, M.Acc+80, Magic burst damage+10.
+-- (First version had Maxentius off hand: MAB+21/Magic Damage+232; about even on damage, Septoptic saves MP.)
 sets.weapons.MagicClubs = {
     main="Bunzi's Rod",
-    sub="Maxentius"
+    sub="Septoptic +1"
 }
 
 sets.weapons.Naegbron = {
