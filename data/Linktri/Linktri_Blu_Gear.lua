@@ -10,7 +10,7 @@ function user_job_setup()
     state.ResistDefenseMode:options("MEVA")
     -- original: "Tizbron","Tizalmace","None","Almace","MeleeClubs","HybridWeapons","Naegbron","Naegmace"
     -- (Tizona/Almace/Sequence not owned; Tizbron was a duplicate of Naegbron)
-    state.Weapons:options("Tizbron", "Naegbron", "Sakbron", "MeleeClubs", "MagicClubs", "None") -- LINKTRI 2026-12-07: + Tizbron (Tizona) as the default
+    state.Weapons:options("Tizbron", "Naegbron", "Sakbron", "MeleeClub", "MagicClubs", "None") -- LINKTRI 2026-12-07: + Tizbron (Tizona) as the default
 
     state.ExtraMeleeMode = M {["description"] = "Extra Melee Mode", "None", "MP", "SuppaBrutal", "DWEarrings", "DWMax"}
 
@@ -30,7 +30,7 @@ function user_job_setup()
 
     autows = "Expiacion"  -- LINKTRI 2026-12-07: back to the original now that Tizona is owned (was "Savage Blade")
     -- AutoWS picks the weaponskill that fits each weapon set
-    autows_list = {Tizbron = "Expiacion", Naegbron = "Savage Blade", Sakbron = "Savage Blade", MeleeClubs = "Black Halo", MagicClubs = "Black Halo"}
+    autows_list = {Tizbron = "Expiacion", Naegbron = "Savage Blade", Sakbron = "Savage Blade", MeleeClub = "Black Halo", MagicClubs = "Black Halo"}
 
     -- Additional local binds
     send_command('bind ^` input /ja "Chain Affinity" <me>')
@@ -52,7 +52,7 @@ function user_job_setup()
     -- send_command("bind @q gs c weapons MaccWeapons;gs c update")  -- removed: no MaccWeapons set
     send_command("bind ^q gs c weapons Naegbron;gs c update")  -- original: Almace (not owned)
     send_command("bind @q gs c weapons Tizbron;gs c update")  -- LINKTRI 2026-12-07: Tizona
-    send_command("bind !q gs c weapons MeleeClubs;gs c update")  -- original: HybridWeapons (Sequence/Almace not owned)
+    send_command("bind !q gs c weapons MeleeClub;gs c update")  -- original: HybridWeapons (Sequence/Almace not owned)
 
     select_default_macro_book()
 end
@@ -67,9 +67,11 @@ sets.weapons.Sakbron = {      -- for when Naegling is packed: Sakpata's Sword (F
     sub="Thibron"
 }
 
-sets.weapons.MeleeClubs = {
+-- LINKTRI 2026-12-14: Black Halo / melee. Thibron's TP Bonus +1000 pushes every Black Halo far up its TP scale.
+-- Was MeleeClubs = {main="Maxentius", sub="Bunzi's Rod"} (more magic, much weaker Black Halo); MagicClubs covers nuking.
+sets.weapons.MeleeClub = {
     main="Maxentius",
-    sub="Bunzi's Rod"
+    sub="Thibron"
 }
 
 
@@ -289,7 +291,7 @@ sets.weapons.Tizbron = {
 
     sets.precast.WS["Expiacion"].Acc = set_combine(sets.precast.WS["Savage Blade"].Acc, {})
 
-    -- LINKTRI 2026-11-02: Black Halo (MeleeClubs/Maxentius) had no set and fell back to the generic multi-hit set.
+    -- LINKTRI 2026-11-02: Black Halo (MeleeClub/Maxentius) had no set and fell back to the generic multi-hit set.
     sets.precast.WS["Black Halo"] = set_combine(sets.precast.WS["Savage Blade"], {})
     sets.precast.WS["Black Halo"].Acc = set_combine(sets.precast.WS["Savage Blade"].Acc, {})
 
