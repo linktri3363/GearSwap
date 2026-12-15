@@ -130,6 +130,8 @@ function init_gear_sets()
     -- LINKTRI: Quick Draw damage. Nyame (MAB+30 each), Chass. Bottes +3 (MAB+50, Quick Draw+31).
     -- LINKTRI 2026-12-10: Laksa. Bottes +3 (Quick Draw damage+20, no MAB) checked and not used: +20 base damage is a few %,
     -- Chass. Bottes +3's MAB+50 is worth far more. Also loses to Chasseur's for Light/Dark Shot and R.Acc, and to Nyame (WSD) in Last Stand.
+    -- LINKTRI 2026-12-15: Laksa. Tricorne +3 (Quick Draw+20, M.Acc+56, no MAB) checked too: Nyame Helm's MAB+30 wins here, and
+    -- Chass. Tricorne +3 (M.Acc+61, DT-10%) wins Light/Dark Shot. Full Laksa +3 set bonus (+60) doesn't catch the full Chasseur's set's M.Acc.
     sets.precast.CorsairShot = {
         ammo = gear.QDbullet,
         head = "Nyame Helm",             -- original: gear.herculean_nuke_head (not owned)
