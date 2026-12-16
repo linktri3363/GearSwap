@@ -323,22 +323,23 @@ function init_gear_sets()
         hands = "Telchine Gloves",
         ring1 = "Stikini Ring",
         ring2 = "Stikini Ring",
-        back = "Perimede Cape",
+        back = { name="Ghostfyre Cape", augments={'Enfb.mag. skill +3','Enha.mag. skill +2','Enh. Mag. eff. dur. +17',}}, -- LINKTRI 2026-12-16: Enhancing duration +17% (was Perimede Cape, Enhancing skill +7)
         waist = "Embla Sash",
         legs = "Telchine Braconi",
         feet = "Telchine Pigaches"
     }
 
     -- Arbatel Bonnet +3: Regen potency +25%; Lugh's Cape: Regen duration +15
-    sets.midcast.Regen = set_combine(sets.midcast["Enhancing Magic"], {head = "Arbatel Bonnet +3", back = gear.nuke_jse_back}) -- original: back only
+    sets.midcast.Regen = set_combine(sets.midcast["Enhancing Magic"], {head = "Arbatel Bonnet +3", body = "Telchine Chas.", back = gear.nuke_jse_back}) -- original: back only
+    -- LINKTRI 2026-12-16: Telchine Chas. adds Regen duration +12 plus its Enhancing duration +10% (Peda. Gown +4 only has +12%)
 
     sets.midcast.Stoneskin =
         set_combine(
         sets.midcast["Enhancing Magic"],
-        {neck = "Nodens Gorget", waist = "Siegel Sash", legs = "Shedir Seraweels"} -- original: also ear2 = "Earthcry Earring" (not owned)
+        {neck = "Nodens Gorget", waist = "Siegel Sash", legs = "Shedir Seraweels", back = "Perimede Cape"} -- original: also ear2 = "Earthcry Earring" (not owned)  -- LINKTRI 2026-12-16: Perimede (Enhancing skill+7) kept here, Stoneskin scales with skill
     )
 
-    sets.midcast.Refresh = set_combine(sets.midcast["Enhancing Magic"], {head = "Agwu's Cap"})
+    sets.midcast.Refresh = set_combine(sets.midcast["Enhancing Magic"], {})  -- LINKTRI 2026-12-16: was head = "Agwu's Cap"; Telchine Cap's Enhancing duration +10% is what Refresh needs
 
     -- original: main = "Vadose Rod", sub = "Genmei Shield", hands = "Regal Cuffs", waist = "Emphatikos Rope" (not owned)
     sets.midcast.Aquaveil =
@@ -350,7 +351,9 @@ function init_gear_sets()
         }
     )
 
-    sets.midcast.BarElement = set_combine(sets.precast.FC["Enhancing Magic"], {legs = "Shedir Seraweels"})
+    -- LINKTRI 2026-12-16: was set_combine(sets.precast.FC["Enhancing Magic"], ...), a Fast Cast set with no Enhancing skill.
+    -- Bar-spell potency scales with Enhancing skill: Arbatel Bonnet +3 (+24), Peda. Gown +4 (+20), Perimede Cape (+7), Andoaa (+5), Gada (+18).
+    sets.midcast.BarElement = set_combine(sets.midcast["Enhancing Magic"], {head = "Arbatel Bonnet +3", back = "Perimede Cape", legs = "Shedir Seraweels"})
 
     sets.midcast.Storm = set_combine(sets.midcast["Enhancing Magic"], {feet = "Peda. Loafers +4"})
 
