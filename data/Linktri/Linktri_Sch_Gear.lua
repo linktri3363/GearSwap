@@ -368,12 +368,12 @@ function init_gear_sets()
         main = "Daybreak",
         sub = "Ammurapi Shield",
         ammo = "Pemphredo Tathlum",
-        head = "Arbatel Bonnet +3",
+        head = "Acad. Mortar. +4",          -- M.Acc+62 (+15 set)  -- LINKTRI 2026-12-16: Academic +4 for the Reforged set bonus (Regal + Acad head/body/hands/feet = 5 pieces, +60 M.Acc); was Arbatel Bonnet +3
         neck = "Null Loop",                 -- Magic Accuracy+50  -- original: Erra Pendant (+17)
         ear1 = "Regal Earring",  -- LINKTRI 2026-12-10: INT/MND+10, M.Acc+15 set bonus with Acad. +4 (was "Malignance Earring")
 		ear2 = "Arbatel Earring +1",
-        body = "Arbatel Gown +3",           -- Magic Accuracy+64  -- original: Chironic Doublet (not owned)
-        hands = "Arbatel Bracers +3",       -- Magic Accuracy+62  -- original: Regal Cuffs (not owned)
+        body = "Acad. Gown +4",             -- M.Acc+60 (+15 set); was Arbatel Gown +3
+        hands = "Acad. Bracers +4",         -- M.Acc+58 (+15 set); was Arbatel Bracers +3
         ring1 = "Kishar Ring",
         ring2 = "Stikini Ring",
         back = gear.nuke_jse_back,
@@ -386,12 +386,12 @@ function init_gear_sets()
         main = "Daybreak",
         sub = "Ammurapi Shield",
         ammo = "Pemphredo Tathlum",
-        head = "Arbatel Bonnet +3",
+        head = "Acad. Mortar. +4",          -- M.Acc+62 (+15 set)  -- LINKTRI 2026-12-16: Academic +4 for the Reforged set bonus (Regal + Acad head/body/hands/feet = 5 pieces, +60 M.Acc); was Arbatel Bonnet +3
         neck = "Null Loop",                 -- original: Erra Pendant
         ear1 = "Regal Earring",  -- LINKTRI 2026-12-10: INT/MND+10, M.Acc+15 set bonus with Acad. +4 (was "Malignance Earring")        -- original: Digni. Earring (not owned)
 		ear2 = "Arbatel Earring +1",
-        body = "Arbatel Gown +3",           -- original: Chironic Doublet (not owned)
-        hands = "Arbatel Bracers +3",
+        body = "Acad. Gown +4",             -- M.Acc+60 (+15 set); was Arbatel Gown +3
+        hands = "Acad. Bracers +4",         -- M.Acc+58 (+15 set); was Arbatel Bracers +3
         ring1 = "Murky Ring",               -- Magic Accuracy+15  -- original: ring1 Metamor. Ring +1 (moved to ring2)
         ring2 = { name="Metamor. Ring +1", augments={'Path: A',}},  -- original: Stikini Ring
         back = gear.nuke_jse_back,
@@ -403,23 +403,23 @@ function init_gear_sets()
     sets.midcast.ElementalEnfeeble =
         set_combine(
         sets.midcast["Enfeebling Magic"],
-        {head = "Agwu's Cap", ear1 = "Regal Earring", back = gear.nuke_jse_back, waist = "Sacro Cord"} -- original: waist = "Acuity Belt +1" (not owned)  -- LINKTRI 2026-12-10: ear1 was "Malignance Earring"
+        {head = "Acad. Mortar. +4", ear1 = "Regal Earring", back = gear.nuke_jse_back, waist = "Sacro Cord"} -- original: waist = "Acuity Belt +1" (not owned)  -- LINKTRI 2026-12-10: ear1 was "Malignance Earring"
     )
     sets.midcast.ElementalEnfeeble.Resistant =
         set_combine(
         sets.midcast["Enfeebling Magic"].Resistant,
-        {head = "Agwu's Cap", back = gear.nuke_jse_back, waist = "Null Belt"} -- original: waist = "Acuity Belt +1" (not owned)
+        {head = "Acad. Mortar. +4", back = gear.nuke_jse_back, waist = "Null Belt"} -- original: waist = "Acuity Belt +1" (not owned)
     )
 
     sets.midcast.IntEnfeebles =
         set_combine(
         sets.midcast["Enfeebling Magic"],
-        {head = "Agwu's Cap", ear1 = "Regal Earring", back = gear.nuke_jse_back, waist = "Sacro Cord"} -- original: waist = "Acuity Belt +1" (not owned)  -- LINKTRI 2026-12-10: ear1 was "Malignance Earring"
+        {head = "Acad. Mortar. +4", ear1 = "Regal Earring", back = gear.nuke_jse_back, waist = "Sacro Cord"} -- original: waist = "Acuity Belt +1" (not owned)  -- LINKTRI 2026-12-10: ear1 was "Malignance Earring"
     )
     sets.midcast.IntEnfeebles.Resistant =
         set_combine(
         sets.midcast["Enfeebling Magic"].Resistant,
-        {head = "Agwu's Cap", back = gear.nuke_jse_back, waist = "Null Belt"} -- original: waist = "Acuity Belt +1" (not owned)
+        {head = "Acad. Mortar. +4", back = gear.nuke_jse_back, waist = "Null Belt"} -- original: waist = "Acuity Belt +1" (not owned)
     )
 
     sets.midcast.MndEnfeebles = set_combine(sets.midcast["Enfeebling Magic"], {})
@@ -535,12 +535,12 @@ function init_gear_sets()
         main = "Daybreak",
         sub = "Ammurapi Shield",
         ammo = "Pemphredo Tathlum",
-        head = "Arbatel Bonnet +3",
+        head = "Acad. Mortar. +4",          -- M.Acc+62 (+15 set)  -- LINKTRI 2026-12-16: Academic +4 for the Reforged set bonus (Regal + Acad head/body/hands/feet = 5 pieces, +60 M.Acc); was Arbatel Bonnet +3
         neck = "Null Loop",                 -- original: Erra Pendant
         ear1 = "Regal Earring",  -- LINKTRI 2026-12-10: INT/MND+10, M.Acc+15 set bonus with Acad. +4 (was "Malignance Earring")
 		ear2 = "Arbatel Earring +1",
-        body = "Arbatel Gown +3",           -- original: Zendik Robe (not owned)
-        hands = "Arbatel Bracers +3",
+        body = "Acad. Gown +4",             -- M.Acc+60 (+15 set); was Arbatel Gown +3
+        hands = "Acad. Bracers +4",         -- M.Acc+58 (+15 set); was Arbatel Bracers +3
         ring1 = "Murky Ring",               -- original: ring1 Metamor. Ring +1, ring2 Stikini Ring
         ring2 = { name="Metamor. Ring +1", augments={'Path: A',}},
         back = gear.nuke_jse_back,
@@ -580,7 +580,7 @@ function init_gear_sets()
         main = "Daybreak",
         sub = "Ammurapi Shield",
         ammo = "Pemphredo Tathlum",
-        head = "Arbatel Bonnet +3",         -- LINKTRI 2026-12-14: MAB51/MAcc61/Magic Damage+31 (was Merlinic Hood, MAB49/MAcc53)
+        head = "Acad. Mortar. +4",          -- LINKTRI 2026-12-16: 9k is a fast-recast set; Fast Cast+8% like the old Merlinic Hood (12-14 Arbatel Bonnet had none)
         neck = "Sibyl Scarf",               -- original: Saevus Pendant +1 (not owned)
         ear1 = "Malignance Earring",
 		ear2 = "Arbatel Earring +1",        -- original: Crematio Earring
@@ -633,8 +633,8 @@ function init_gear_sets()
     }
 
     -- Gear for Magic Burst mode.
-    -- LINKTRI: Magic burst damage from gear caps at +40: Bunzi's Rod 10 + Mizu. Kubikazari 10 + Agwu's Robe 10 +
-    -- Arbatel Bracers +3 15 = 45 (capped). That frees legs for Arbatel Pants (MAB54). Magic burst damage II is a separate
+    -- LINKTRI: Magic burst damage from gear caps at +40: Bunzi's Rod 10 + Mizu. Kubikazari 10 + Arbatel Bracers +3 15 = 35
+    -- (2026-12-16: Agwu's Robe MB+10 dropped for Arbatel Gown +3; it was 45, over the cap). That frees legs for Arbatel Pants (MAB54). Magic burst damage II is a separate
     -- uncapped bonus: Peda. Mortar. +4 (+4) + Arbatel Loafers +3 (+5).
     -- original: Agwu's Cap/Gages/Slops/Pigaches, Metamor./Stikini, Acuity Belt +1 (not owned)
     sets.MagicBurst = {
@@ -645,7 +645,7 @@ function init_gear_sets()
         neck = "Mizu. Kubikazari",          -- MB +10
         ear1 = "Malignance Earring",
 		ear2 = "Arbatel Earring +1",
-        body = "Agwu's Robe",               -- MB +10
+        body = "Arbatel Gown +3",           -- LINKTRI 2026-12-16: MAB59/Magic Damage+34/M.Acc+64 (was Agwu's Robe, MB+10; MB still 35%)
         hands = "Arbatel Bracers +3",       -- MB +15
         ring1 = "Murky Ring",               -- original: ring1 Metamor. Ring +1, ring2 Stikini Ring
         ring2 = { name="Metamor. Ring +1", augments={'Path: A',}},
