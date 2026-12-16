@@ -764,7 +764,7 @@ function init_gear_sets()
         head = "Maculele Tiara +3",            -- Haste+8%, STP+10, WSD+12%
         neck = "Etoile Gorget +2",
         ear1 = "Sherida Earring",              -- STP+5, DA+5%
-        ear2 = "Telos Earring",                -- Acc+10, DA+5%
+        ear2 = "Macu. Earring +1",             -- Acc+15, STP+5, PDL+8% (LINKTRI 2026-12-16: was Telos Earring)
         body = "Horos Casaque +4",             -- PDT-6%, Haste+4%, TA+4%, Attack+96
         hands = "Malignance Gloves",           -- DT-5%, STP+12, Haste+4%
         ring1 = "Chirich Ring +1",             -- STP+4
@@ -801,7 +801,7 @@ function init_gear_sets()
         head = "Null Masque",                  -- DT-10%, Haste+10%, Acc+50 (LINKTRI: was Malignance Chapeau)
         neck = "Null Loop",                    -- DT-5%, Acc+50/MAcc+50 (LINKTRI: was Loricate Torque +1)
         ear1 = "Sherida Earring",              -- STP+5, DA+5%
-        ear2 = "Telos Earring",                -- Acc+10, DA+1%, STP+5 (LINKTRI: DT still capped at 50% after Null Masque/Null Loop swaps)
+        ear2 = "Macu. Earring +1",             -- Acc+15, STP+5, PDL+8% (LINKTRI 2026-12-16: was Telos Earring; DT unchanged, still capped)
         body = "Horos Casaque +4",             -- PDT-6%, Haste+4%, TA+4%
         hands = "Malignance Gloves",           -- DT-5%, STP+12, Haste+4%
         ring1 = "Chirich Ring +1",             -- STP+4 (LINKTRI: sides swapped so Defending stays ring2)
