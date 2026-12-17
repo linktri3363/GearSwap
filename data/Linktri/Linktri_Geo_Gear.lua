@@ -684,7 +684,7 @@ function init_gear_sets()
         
     sets.idle.PDT = {
         main="Malignance Pole",
-        sub="Umbra Strap",
+        sub = "Telopanos Grip",  -- LINKTRI 2026-12-17: was "Umbra Strap"
         ammo = "Staunch Tathlum +1",  -- original: "Homiliary" (Homiliary is not GEO-equippable)
         head={ name="Nyame Helm", augments={'Path: B',}},
         neck={ name="Loricate Torque +1", augments={'Path: A',}},
@@ -812,7 +812,7 @@ function init_gear_sets()
     -- Defense sets
     sets.defense.PDT = {
         main="Malignance Pole",
-        sub="Umbra Strap",
+        sub = "Telopanos Grip",  -- LINKTRI 2026-12-17: was "Umbra Strap"
         ammo = "Staunch Tathlum +1",  -- original: "Homiliary" (Homiliary is not GEO-equippable)
         head={ name="Nyame Helm", augments={'Path: B',}},
         neck={ name="Loricate Torque +1", augments={'Path: A',}},
@@ -830,7 +830,7 @@ function init_gear_sets()
 
     sets.defense.MDT = {
         main="Malignance Pole",
-        sub="Umbra Strap",
+        sub = "Telopanos Grip",  -- LINKTRI 2026-12-17: was "Umbra Strap"
         ammo = "Staunch Tathlum +1",  -- original: "Homiliary" (Homiliary is not GEO-equippable)
         head="Mall. Chapeau +2",
         neck={ name="Loricate Torque +1", augments={'Path: A',}},
@@ -974,7 +974,7 @@ function init_gear_sets()
     }
     sets.weapons.Skill = {
         main="Malignance Pole",
-        sub="Enki Strap"
+        sub = "Telopanos Grip"  -- LINKTRI 2026-12-17: was "Enki Strap"
     }
     -- Ngai fight lockout: Idris/Ammurapi/Dunna, no ammo.
     -- Locked via //gs c ngai (see user_job_self_command). Unlock with //gs c ngai off.

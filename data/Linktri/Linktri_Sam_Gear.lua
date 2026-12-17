@@ -404,10 +404,10 @@ function init_gear_sets()
     ---------------------------------------------------------------------------------------------
     -- Weapons (Shining One and Ullr are packed - PorterPacker)
     ---------------------------------------------------------------------------------------------
-    sets.weapons.Dojikiri = {main = "Dojikiri Yasutsuna", sub = "Utu Grip"}
-    sets.weapons.Masamune = {main = "Masamune", sub = "Utu Grip"}  -- Path A; augment upgrades still to come
-    sets.weapons.ShiningOne = {main = "Shining One", sub = "Utu Grip"}  -- original: sets.weapons.Bow = {main = "Shining One"}
-    sets.weapons.Bow = {main = "Dojikiri Yasutsuna", sub = "Utu Grip", range = "Ullr", ammo = "Kabura Arrow"}
+    sets.weapons.Dojikiri = {main = "Dojikiri Yasutsuna", sub = "Telopanos Grip"}  -- LINKTRI 2026-12-17: was "Utu Grip"
+    sets.weapons.Masamune = {main = "Masamune", sub = "Telopanos Grip"}  -- Path A; augment upgrades still to come  -- LINKTRI 2026-12-17: was "Utu Grip"
+    sets.weapons.ShiningOne = {main = "Shining One", sub = "Telopanos Grip"}  -- original: sets.weapons.Bow = {main = "Shining One"}  -- LINKTRI 2026-12-17: was "Utu Grip"
+    sets.weapons.Bow = {main = "Dojikiri Yasutsuna", sub = "Telopanos Grip", range = "Ullr", ammo = "Kabura Arrow"}  -- LINKTRI 2026-12-17: was "Utu Grip"
     sets.weapons.ProcWeapon = {main = "Hachimonji", sub = "Bloodrain Strap"}  -- Hachimonji packed (PorterPacker)
 
     -- Buff sets

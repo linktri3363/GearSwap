@@ -555,13 +555,13 @@ function init_gear_sets()
     sets.engaged.FullAcc.MDT = set_combine(sets.engaged.FullAcc, sets.HybridDT)
 
     -- Weapon sets
-    sets.weapons.Chango = {main = "Chango", sub = "Utu Grip"}
+    sets.weapons.Chango = {main = "Chango", sub = "Telopanos Grip"}  -- LINKTRI 2026-12-17: was "Utu Grip"
     sets.weapons.Naegling = {main = "Naegling", sub = "Blurred Shield +1"}
-	sets.weapons.Shining = {main = "Shining One", sub = "Utu Grip"}
+	sets.weapons.Shining = {main = "Shining One", sub = "Telopanos Grip"}  -- LINKTRI 2026-12-17: was "Utu Grip"
     sets.weapons.NaeglingDual = {main = "Naegling", sub = {name = "Ternion Dagger +1", augments = {'Path: A'}}}
     sets.weapons.Loxotic = {main = "Loxotic Mace +1", sub = "Blurred Shield +1"}
     sets.weapons.DualWeapons = {main = "Naegling", sub = {name = "Ternion Dagger +1", augments = {'Path: A'}}}
-    sets.weapons.Greatsword = {main = "Mes'Yohi Sword", sub = "Utu Grip"}
+    sets.weapons.Greatsword = {main = "Mes'Yohi Sword", sub = "Telopanos Grip"}  -- LINKTRI 2026-12-17: was "Utu Grip"
     sets.weapons.ProcStaff = {main = "Chatoyant Staff", sub = empty} -- LINKTRI 2026-11-01: original: sub = "" (doesn't unequip)
 
     -- Special buff sets

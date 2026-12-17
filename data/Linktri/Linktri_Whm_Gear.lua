@@ -1321,7 +1321,7 @@ function init_gear_sets()
 
     sets.idle.PDT = {
         main = "Malignance Pole",
-        sub = "Umbra Strap",
+        sub = "Telopanos Grip",  -- LINKTRI 2026-12-17: was "Umbra Strap"
         ammo = "Homiliary",
         head = "Null Masque",
         neck = "Loricate Torque +1",

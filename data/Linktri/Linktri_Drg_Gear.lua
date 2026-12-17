@@ -241,10 +241,10 @@ function init_gear_sets()
 		feet={name="Valorous Greaves", augments={'Mag. Acc.+1','"Cure" spellcasting time -9%','Phalanx +5','Mag. Acc.+14 "Mag.Atk.Bns."+14',}}}
 	
 	-- Weapons sets - Geirrothr is highest DMG with Haste/Crit, Areadbhar for STP/skill
-	sets.weapons.Geirrothr = {main="Geirrothr",sub="Utu Grip"}
-	sets.weapons.Areadbhar = {main="Areadbhar",sub="Utu Grip"}
-	sets.weapons.ShiningOne = {main="Shining One",sub="Utu Grip"}
-	sets.weapons.Trishula = {main="Trishula",sub="Utu Grip"} -- not owned; removed from the Weapons cycle, kept for when you get it
+	sets.weapons.Geirrothr = {main="Geirrothr",sub = "Telopanos Grip"}  -- LINKTRI 2026-12-17: was "Utu Grip"
+	sets.weapons.Areadbhar = {main="Areadbhar",sub = "Telopanos Grip"}  -- LINKTRI 2026-12-17: was "Utu Grip"
+	sets.weapons.ShiningOne = {main="Shining One",sub = "Telopanos Grip"}  -- LINKTRI 2026-12-17: was "Utu Grip"
+	sets.weapons.Trishula = {main="Trishula",sub = "Telopanos Grip"} -- not owned; removed from the Weapons cycle, kept for when you get it  -- LINKTRI 2026-12-17: was "Utu Grip"
 	sets.weapons.Naegling = {main="Naegling",sub=""}
 
 	-- Swap to these on Moonshade using WS if at 3000 TP

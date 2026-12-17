@@ -866,7 +866,7 @@ function init_gear_sets()
 	sets.weapons.Prime = {main = "Varga Purnikawa", sub = empty}
 	sets.weapons.Godhands = {main = "Godhands", sub = empty}
 	sets.weapons.Barehanded = {main = empty, sub = empty}
-	sets.weapons.Staff = {main = "Malignance Pole", sub = "Bloodrain Strap"}
+	sets.weapons.Staff = {main = "Malignance Pole", sub = "Telopanos Grip"}  -- LINKTRI 2026-12-17: was "Bloodrain Strap"
 	-- sets.weapons.ProcStaff = {main = "Terra's Staff", sub = empty}
 	-- sets.weapons.ProcClub = {main = "Mafic Cudgel", sub = empty}
 	-- sets.weapons.ProcSword = {main = "Ark Sword", sub = empty}

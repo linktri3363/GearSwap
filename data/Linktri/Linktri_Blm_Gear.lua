@@ -107,7 +107,7 @@ function init_gear_sets()
     -- Weapons sets
     -- LINKTRI MODIFICATION (Jul 2026): Prime staff weapon set. Enki Strap: INT+10 MND+10 MAcc+10 MEva+10 (BLM ok).
     -- Stage 3 Opashoro: MAB+60, Magic Damage+294, INT+25, MAcc+25, MAcc skill+260, Sortie Oshala Aftermath (MAB+/mDMG+).
-    sets.weapons.Opashoro = {main = "Opashoro", sub = "Enki Strap"}
+    sets.weapons.Opashoro = {main = "Opashoro", sub = "Telopanos Grip"}  -- LINKTRI 2026-12-17: was "Enki Strap"
     sets.weapons.BurstWeapons = {main = "Bunzi's Rod", sub = "Ammurapi Shield"}
 
     sets.buff.Sublimation = {waist = "Embla Sash"}
@@ -402,7 +402,7 @@ function init_gear_sets()
 
     sets.midcast["Enfeebling Magic"] = {
         main = "Opashoro",
-        sub = "Enki Strap",
+        sub = "Telopanos Grip",  -- LINKTRI 2026-12-17: was "Enki Strap"
         ammo = "Pemphredo Tathlum",
         head = "Wicce Petasos +3", -- 2026-12-08: M.Acc+61, INT+39 (was Mall. Chapeau +2)
         neck = "Null Loop", -- LINKTRI: MAcc+50 vs Erra's 17 (Erra's dark skill does nothing for enfeebles)
@@ -420,7 +420,7 @@ function init_gear_sets()
 
     sets.midcast["Enfeebling Magic"].Resistant = {
         main = "Opashoro",
-        sub = "Enki Strap",
+        sub = "Telopanos Grip",  -- LINKTRI 2026-12-17: was "Enki Strap"
         ammo = "Pemphredo Tathlum",
         head = "Wicce Petasos +3", -- 2026-12-08: M.Acc+61, INT+39 (was Mall. Chapeau +2)
         neck = "Null Loop", -- LINKTRI: MAcc+50
@@ -439,7 +439,7 @@ function init_gear_sets()
     -- Arch. Tonban +4 augment specifically increases Elemental Magic debuff time and potency
     sets.midcast.ElementalEnfeeble = {
         main = "Opashoro",
-        sub = "Enki Strap",
+        sub = "Telopanos Grip",  -- LINKTRI 2026-12-17: was "Enki Strap"
         ammo = "Pemphredo Tathlum",
         head = "Spae. Petasos +4", -- LINKTRI: MAcc+57 and 3pc Spae set bonus (+30 MAcc with body+hands)
         neck = "Null Loop", -- LINKTRI: MAcc+50
@@ -494,7 +494,7 @@ function init_gear_sets()
     -- Spae. Tonban +2: Drain/Aspir potency +10 is a separate multiplicative term — outweighs Wicce Chausses MAB on drain spells
     sets.midcast.Drain = {
         main = "Opashoro",
-        sub = "Enki Strap",
+        sub = "Telopanos Grip",  -- LINKTRI 2026-12-17: was "Enki Strap"
         ammo = "Pemphredo Tathlum",
         head = "Pixie Hairpin +1", -- LINKTRI (Sep 2026): dark affinity x1.28 also multiplies Drain/Aspir potency (Aspir inherits)
         neck = "Src. Stole +2", -- LINKTRI (Aug 2026): MAcc+30 MAB+7; rank to 25 in Dyna-D
@@ -517,7 +517,7 @@ function init_gear_sets()
 
     sets.midcast.Aspir.Death = {
         main = gear.grioavolr_nuke_staff,
-        sub = "Enki Strap",
+        sub = "Telopanos Grip",  -- LINKTRI 2026-12-17: was "Enki Strap"
         ammo = "Pemphredo Tathlum",
         head = "Pixie Hairpin +1", -- LINKTRI (Sep 2026): dark affinity x1.28 on Aspir potency
         neck = "Src. Stole +2", -- LINKTRI (Aug 2026): MAcc+30 MAB+7; rank to 25 in Dyna-D
@@ -571,7 +571,7 @@ function init_gear_sets()
 
     sets.midcast.Stun = {
         main = "Opashoro",
-        sub = "Enki Strap",
+        sub = "Telopanos Grip",  -- LINKTRI 2026-12-17: was "Enki Strap"
         ammo = "Impatiens",
         head = "Wicce Petasos +3",
         neck = "Src. Stole +2", -- LINKTRI (Aug 2026): MAcc+30 for stun landing (Voltsurge is a precast FC neck)
@@ -589,7 +589,7 @@ function init_gear_sets()
 
     sets.midcast.Stun.Resistant = {
         main = "Opashoro",
-        sub = "Enki Strap",
+        sub = "Telopanos Grip",  -- LINKTRI 2026-12-17: was "Enki Strap"
         ammo = "Pemphredo Tathlum",
         head = "Wicce Petasos +3",
         neck = "Null Loop", -- LINKTRI: MAcc+50, stun landing is pure MAcc
@@ -625,7 +625,7 @@ function init_gear_sets()
 
     sets.midcast.Impact = {
         main = "Opashoro",
-        sub = "Enki Strap",
+        sub = "Telopanos Grip",  -- LINKTRI 2026-12-17: was "Enki Strap"
         ammo = "Pemphredo Tathlum",
         head = empty,
         neck = "Src. Stole +2", -- LINKTRI (Aug 2026): MAcc+30 MAB+7; rank to 25 in Dyna-D
@@ -679,7 +679,7 @@ function init_gear_sets()
 
     sets.midcast["Elemental Magic"].Resistant = {
         main = "Opashoro",
-        sub = "Enki Strap",
+        sub = "Telopanos Grip",  -- LINKTRI 2026-12-17: was "Enki Strap"
         ammo = "Pemphredo Tathlum",
         head = "Wicce Petasos +3",
         neck = "Null Loop",
@@ -716,7 +716,7 @@ function init_gear_sets()
 
     sets.midcast["Elemental Magic"].LowTierNuke.Resistant = {
         main = "Opashoro",
-        sub = "Enki Strap",
+        sub = "Telopanos Grip",  -- LINKTRI 2026-12-17: was "Enki Strap"
         ammo = "Pemphredo Tathlum",
         head = "Wicce Petasos +3",
         neck = "Null Loop",
@@ -753,7 +753,7 @@ function init_gear_sets()
 
     sets.midcast["Elemental Magic"].HighTierNuke.Resistant = {
         main = "Opashoro",
-        sub = "Enki Strap",
+        sub = "Telopanos Grip",  -- LINKTRI 2026-12-17: was "Enki Strap"
         ammo = "Pemphredo Tathlum",
         head = "Wicce Petasos +3",
         neck = "Null Loop",
@@ -788,7 +788,7 @@ function init_gear_sets()
     }
     sets.midcast.Helix.Resistant = {
         main = "Opashoro",
-        sub = "Enki Strap",
+        sub = "Telopanos Grip",  -- LINKTRI 2026-12-17: was "Enki Strap"
         ammo = "Pemphredo Tathlum",
         head = "Wicce Petasos +3",
         neck = "Null Loop",
@@ -877,7 +877,7 @@ function init_gear_sets()
 
     sets.ResistantMagicBurst = {
         main = "Opashoro",
-        sub = "Enki Strap",
+        sub = "Telopanos Grip",  -- LINKTRI 2026-12-17: was "Enki Strap"
         ammo = "Pemphredo Tathlum",
         head = "Wicce Petasos +3",
         neck = "Src. Stole +2", -- LINKTRI (Aug 2026): MB+10 keeps MBD capped (no loss vs Mizukage), plus MB Acc+25/MAcc+30
@@ -919,7 +919,7 @@ function init_gear_sets()
     -- Normal refresh idle set
     sets.idle = {
         main = "Mpaca's Staff",
-        sub = "Umbra Strap",
+        sub = "Telopanos Grip",  -- LINKTRI 2026-12-17: was "Umbra Strap"
         ammo = "Staunch Tathlum +1",
         head = "Null Masque", -- LINKTRI: Refresh+1, Regen+3, Regain+2, DT-10%, Haste+10%
         neck = "Loricate Torque +1",
@@ -941,7 +941,7 @@ function init_gear_sets()
     --     + Murky 10 + Plat. Mog. 3 + Wicce feet 11 = 85 (cap 50, huge slack), Refresh+3 (Masque 1 + Assid. 2)
     sets.idle.PDT = {
         main = "Malignance Pole",
-        sub = "Umbra Strap",
+        sub = "Telopanos Grip",  -- LINKTRI 2026-12-17: was "Umbra Strap"
         ammo = "Staunch Tathlum +1",
         head = "Null Masque",
         neck = "Loricate Torque +1",
@@ -979,7 +979,7 @@ function init_gear_sets()
 
     sets.idle.Death = {
         main = gear.grioavolr_nuke_staff,
-        sub = "Umbra Strap",
+        sub = "Umbra Strap",  -- LINKTRI 2026-12-17: kept Umbra (MP+20 feeds Death)
         ammo = "Staunch Tathlum +1",
         head = "Befouled Crown",
         neck = "Loricate Torque +1",
@@ -1038,7 +1038,7 @@ function init_gear_sets()
 
     sets.defense.PDT = {
         main = "Malignance Pole",
-        sub = "Umbra Strap",
+        sub = "Telopanos Grip",  -- LINKTRI 2026-12-17: was "Umbra Strap"
         ammo = "Staunch Tathlum +1",
         head = "Wicce Petasos +3",
         neck = "Loricate Torque +1",

@@ -52,7 +52,7 @@ function init_gear_sets()
 
     -- Elemental Siphon: summoning magic skill + Beck. Pigaches +3 ("Elemental Siphon"+80) + Conveyance Cape
     -- original: Telchine Cap/Chasuble/Gloves/Braconi, Andoaa/C. Palug, Regal Belt, Beck. Pigaches +1 (not owned)
-    sets.precast.JA['Elemental Siphon'] = {main="Espiritus",sub="Umbra Strap",ammo={name="Epitaph", augments={'Path: A'}},
+    sets.precast.JA['Elemental Siphon'] = {main="Espiritus",sub = "Telopanos Grip",ammo={name="Epitaph", augments={'Path: A'}},  -- LINKTRI 2026-12-17: was "Umbra Strap"
         head="Beckoner's Horn +3",          -- Summoning skill +23
         neck="Adad Amulet",
         ear1="C. Palug Earring",            -- Summoning skill +5
@@ -72,7 +72,7 @@ function init_gear_sets()
     --   Delay I: Glyphic Horn +3 -10, Glyphic Bracers +3 -8 (= -18, capped)
     --   Delay II: Epitaph -5, Glyphic Doublet +3 -4, Glyph. Pigaches +3 -3, Espiritus -2 (= -14)
     -- original: Beckoner's +1 head/body/hands/legs/feet (not owned; no delay stats), Andoaa/Lugalbanda, Conveyance Cape
-    sets.precast.BloodPactWard = {main="Espiritus",sub="Umbra Strap",ammo={name="Epitaph", augments={'Path: A'}},
+    sets.precast.BloodPactWard = {main="Espiritus",sub = "Telopanos Grip",ammo={name="Epitaph", augments={'Path: A'}},  -- LINKTRI 2026-12-17: was "Umbra Strap"
         head={name="Glyphic Horn +3", augments={'Enhances "Astral Flow" effect',}},
         neck="Adad Amulet",
         ear1="Lugalbanda Earring",
@@ -104,7 +104,7 @@ function init_gear_sets()
         waist="Embla Sash",                 -- FC+5  -- original: Witful Belt
         legs={name="Lengo Pants", augments={'INT+10','Mag. Acc.+15','"Mag.Atk.Bns."+15','"Refresh"+1'}},feet={name="Regal Pumps +1", augments={'Path: A'}}}
 
-    sets.precast.FC.Cure = set_combine(sets.precast.FC, {}) -- original: {main="Espiritus",sub="Umbra Strap"} (dropped the fast cast staff)
+    sets.precast.FC.Cure = set_combine(sets.precast.FC, {}) -- original: {main="Espiritus",sub = "Telopanos Grip"} (dropped the fast cast staff)  -- LINKTRI 2026-12-17: was "Umbra Strap"
 
     sets.precast.FC['Enhancing Magic'] = set_combine(sets.precast.FC, {waist="Siegel Sash"})
 
@@ -155,10 +155,10 @@ function init_gear_sets()
     -- original: Cure set + Kaykaus Cuffs +1 (SMN can't equip), Stikini x2, Witful Belt
     sets.midcast.Cursna = set_combine(sets.midcast.FastRecast, {ring1="Menelaus's Ring",ear2="Meili Earring"})
 
-    sets.midcast.StatusRemoval = set_combine(sets.midcast.FastRecast, {main=gear.grioavolr_fc_staff,sub="Umbra Strap"})
+    sets.midcast.StatusRemoval = set_combine(sets.midcast.FastRecast, {main=gear.grioavolr_fc_staff,sub = "Telopanos Grip"})  -- LINKTRI 2026-12-17: was "Umbra Strap"
 
     -- Summoning magic skill set. original: Beckoner's +1 head/body/hands/feet, Andoaa/Lugalbanda, Stikini x2, Regal Belt, Assid. Pants +1
-    sets.midcast['Summoning Magic'] = {main="Espiritus",sub="Umbra Strap",ammo={name="Epitaph", augments={'Path: A'}},
+    sets.midcast['Summoning Magic'] = {main="Espiritus",sub = "Telopanos Grip",ammo={name="Epitaph", augments={'Path: A'}},  -- LINKTRI 2026-12-17: was "Umbra Strap"
         head="Beckoner's Horn +3",neck="Adad Amulet",ear1="C. Palug Earring",ear2="Beck. Earring +1",
         body="Beck. Doublet +3",hands="Glyphic Bracers +3",ring1="Evoker's Ring",ring2="Stikini Ring",
         back="Conveyance Cape",waist="Lucidity Sash",legs="Beck. Spats +3",feet="Beck. Pigaches +3"}
@@ -243,7 +243,7 @@ function init_gear_sets()
     -- Conveyance +8, Lucidity +7, C. Palug +5) and Avatar Lv.+1 (Beck. Earring +1, Bunzi's Sabots)
     -- original: Beckoner's +1 head/body/hands/legs/feet (not owned), Andoaa/Lugalbanda
     -- LINKTRI: Opashoro (stage 3) main: avatar Lv.+1, Acc/MAcc+25. original main: Espiritus
-    sets.midcast.Pet.BloodPactWard = {main="Opashoro",sub="Umbra Strap",ammo={name="Epitaph", augments={'Path: A'}},
+    sets.midcast.Pet.BloodPactWard = {main="Opashoro",sub = "Telopanos Grip",ammo={name="Epitaph", augments={'Path: A'}},  -- LINKTRI 2026-12-17: was "Umbra Strap"
         head="Beckoner's Horn +3",neck="Adad Amulet",ear1="C. Palug Earring",ear2="Beck. Earring +1",
         body="Beck. Doublet +3",hands="Glyphic Bracers +3",ring1="Evoker's Ring",ring2="Stikini Ring",
         back="Conveyance Cape",waist="Lucidity Sash",legs="Beck. Spats +3",feet={name="Bunzi's Sabots", augments={'Path: A'}}}
@@ -251,7 +251,7 @@ function init_gear_sets()
     -- Debuff wards: avatar Magic Accuracy (Beckoner's +3: +60-64 each)
     -- original: Beckoner's +1 head/body/feet (not owned), Chironic Gloves (SMN can't equip), C. Palug, Regal Belt, Assid. Pants +1
     -- LINKTRI: Opashoro (stage 3) main: avatar Magic Accuracy+25, Lv.+1 (Espiritus: +15). original main: Espiritus
-    sets.midcast.Pet.DebuffBloodPactWard = {main="Opashoro",sub="Umbra Strap",ammo={name="Epitaph", augments={'Path: A'}},
+    sets.midcast.Pet.DebuffBloodPactWard = {main="Opashoro",sub = "Telopanos Grip",ammo={name="Epitaph", augments={'Path: A'}},  -- LINKTRI 2026-12-17: was "Umbra Strap"
         head="Beckoner's Horn +3",neck="Adad Amulet",ear1="Lugalbanda Earring",ear2="Beck. Earring +1",
         body="Beck. Doublet +3",hands="Beck. Bracers +3",ring1="Evoker's Ring",ring2="Stikini Ring",
         back=gear.magic_jse_back,waist="Incarnation Sash",legs="Beck. Spats +3",feet="Beck. Pigaches +3"}
@@ -265,7 +265,7 @@ function init_gear_sets()
     --   Regal Belt, Assid. Pants +1
     -- LINKTRI: Opashoro (stage 3) main: Blood Pact damage +30, avatar Acc+25, Lv.+1. Espiritus's avatar MAB+120 does
     -- nothing for physical pacts (it only adds BP damage +3). Magical pacts keep Espiritus. original main: Espiritus
-    sets.midcast.Pet.PhysicalBloodPactRage = {main="Opashoro",sub="Umbra Strap",ammo={name="Epitaph", augments={'Path: A'}},
+    sets.midcast.Pet.PhysicalBloodPactRage = {main="Opashoro",sub = "Telopanos Grip",ammo={name="Epitaph", augments={'Path: A'}},  -- LINKTRI 2026-12-17: was "Umbra Strap"
         head={name="Glyphic Horn +3", augments={'Enhances "Astral Flow" effect',}},neck="Shulmanu Collar",ear1="Lugalbanda Earring",ear2="Beck. Earring +1",
         body={name="Glyphic Doublet +3", augments={'Reduces Sp. "Blood Pact" MP cost',}},hands="Beck. Bracers +3",ring1="Stikini Ring",ring2="Stikini Ring",
         back=gear.phys_jse_back,waist="Incarnation Sash",legs={name="Enticer's Pants", augments={'MP+50','Pet: Accuracy+15 Pet: Rng. Acc.+15','Pet: Mag. Acc.+15','Pet: Damage taken -5%'}},feet="Beck. Pigaches +3"}
@@ -277,7 +277,7 @@ function init_gear_sets()
     -- (BP dmg+13/12/12), Enticer's Pants, Adad Amulet, Regal Belt (avatar MAB+10)
     -- original: Grioavolr (its augments boost YOUR MAB, not the avatar's), Beckoner's +1 head/body/feet (not owned),
     --   Gelos Earring (not owned), Chironic Gloves (SMN can't equip), Conveyance Cape
-    sets.midcast.Pet.MagicalBloodPactRage = {main="Espiritus",sub="Umbra Strap",ammo={name="Epitaph", augments={'Path: A'}},
+    sets.midcast.Pet.MagicalBloodPactRage = {main="Espiritus",sub = "Telopanos Grip",ammo={name="Epitaph", augments={'Path: A'}},  -- LINKTRI 2026-12-17: was "Umbra Strap"
         head={name="Glyphic Horn +3", augments={'Enhances "Astral Flow" effect',}},neck="Adad Amulet",ear1="Lugalbanda Earring",ear2="Beck. Earring +1",
         body="Udug Jacket",hands="Beck. Bracers +3",ring1="Stikini Ring",ring2="Stikini Ring", -- LINKTRI 2026-12-01: Udug avatar MAB+45 M.Acc+45 (was "Beck. Doublet +3")
         back=gear.magic_jse_back,waist="Regal Belt",legs={name="Enticer's Pants", augments={'MP+50','Pet: Accuracy+15 Pet: Rng. Acc.+15','Pet: Mag. Acc.+15','Pet: Damage taken -5%'}},feet="Beck. Pigaches +3"}
@@ -329,7 +329,7 @@ function init_gear_sets()
     -- original: Beckoner's Horn +1 / Beck. Pigaches +1 (not owned), Ethereal Earring (not owned), Chironic Gloves (SMN can't
     --   equip), Stikini x2
     -- LINKTRI 2026-10-24: Shomonjijoe +1 referenced by name only - the augment upgrade changed its augment text, so the old Path: A filter stopped matching
-    sets.idle = {main={name="Mpaca's Staff", augments={'Path: A'}},sub="Umbra Strap",ammo="Impatiens",
+    sets.idle = {main={name="Mpaca's Staff", augments={'Path: A'}},sub = "Telopanos Grip",ammo="Impatiens",  -- LINKTRI 2026-12-17: was "Umbra Strap"
         head="Beckoner's Horn +3",neck={name="Loricate Torque +1", augments={'Path: A'}},ear1="C. Palug Earring",ear2="Beck. Earring +1",
         body="Shomonjijoe +1",hands={name="Bunzi's Gloves", augments={'Path: A'}},ring1="Defending Ring",ring2={name="Murky Ring", augments={'Path: A',}},
         back="Conveyance Cape",waist="Regal Belt",legs="Assid. Pants +1",feet={name="Bunzi's Sabots", augments={'Path: A'}}}
@@ -337,7 +337,7 @@ function init_gear_sets()
     sets.resting = set_combine(sets.idle, {})
 
     -- original: Beckoner's Horn +1 (not owned), Ethereal Earring (not owned), ring2 Stikini Ring
-    sets.idle.PDT = {main="Malignance Pole",sub="Umbra Strap",ammo="Impatiens",
+    sets.idle.PDT = {main="Malignance Pole",sub = "Telopanos Grip",ammo="Impatiens",  -- LINKTRI 2026-12-17: was "Umbra Strap"
         head="Beckoner's Horn +3",neck={name="Loricate Torque +1", augments={'Path: A'}},ear1="C. Palug Earring",ear2="Beck. Earring +1",
         body={name="Nyame Mail", augments={'Path: B'}},hands={name="Nyame Gauntlets", augments={'Path: B'}},ring1="Defending Ring",ring2={name="Murky Ring", augments={'Path: A',}},
         back="Conveyance Cape",waist="Regal Belt",legs={name="Nyame Flanchard", augments={'Path: B'}},feet={name="Nyame Sollerets", augments={'Path: B'}}}
@@ -356,26 +356,26 @@ function init_gear_sets()
     -- Beck. Horn +3 also gives "Avatar's Favor"+5.
     -- original: Espiritus, Beckoner's Horn +1, Ethereal Earring, Shomonjijoe +1, Chironic Gloves/Slippers (SMN can't equip),
     --   Evoker's/Stikini, Lucidity Sash
-    sets.idle.Avatar = {main={name="Mpaca's Staff", augments={'Path: A'}},sub="Umbra Strap",ammo={name="Epitaph", augments={'Path: A'}},
+    sets.idle.Avatar = {main={name="Mpaca's Staff", augments={'Path: A'}},sub = "Telopanos Grip",ammo={name="Epitaph", augments={'Path: A'}},  -- LINKTRI 2026-12-17: was "Umbra Strap"
         head="Beckoner's Horn +3",neck="Adad Amulet",ear1="C. Palug Earring",ear2="Beck. Earring +1",
         body="Beck. Doublet +3",hands={name="Bunzi's Gloves", augments={'Path: A'}},ring1="Defending Ring",ring2={name="Murky Ring", augments={'Path: A',}},
         back="Conveyance Cape",waist="Regal Belt",legs="Assid. Pants +1",feet="Beck. Pigaches +3"}
 
     -- original: Beckoner's Horn +1, Ethereal Earring, Nyame Mail/Flanchard, Chironic Slippers (SMN can't equip), Stikini
-    sets.idle.PDT.Avatar = {main="Malignance Pole",sub="Umbra Strap",ammo={name="Epitaph", augments={'Path: A'}},
+    sets.idle.PDT.Avatar = {main="Malignance Pole",sub = "Telopanos Grip",ammo={name="Epitaph", augments={'Path: A'}},  -- LINKTRI 2026-12-17: was "Umbra Strap"
         head="Beckoner's Horn +3",neck={name="Loricate Torque +1", augments={'Path: A'}},ear1="C. Palug Earring",ear2="Beck. Earring +1",
         body="Beck. Doublet +3",hands={name="Nyame Gauntlets", augments={'Path: B'}},ring1="Defending Ring",ring2={name="Murky Ring", augments={'Path: A',}},
         back="Conveyance Cape",waist="Regal Belt",legs="Beck. Spats +3",feet="Beck. Pigaches +3"}
 
     -- Spirits (perp 7): Beck. Doublet +3 alone covers it. Glyphic Spats +3 shorten spirits' magic recast.
     -- original: Beckoner's Horn +1, Ethereal Earring, Shomonjijoe +1, Chironic Gloves/Slippers, Evoker's/Stikini, Assid. Pants +1
-    sets.idle.Spirit = {main="Espiritus",sub="Umbra Strap",ammo={name="Epitaph", augments={'Path: A'}},
+    sets.idle.Spirit = {main="Espiritus",sub = "Telopanos Grip",ammo={name="Epitaph", augments={'Path: A'}},  -- LINKTRI 2026-12-17: was "Umbra Strap"
         head="Beckoner's Horn +3",neck="Adad Amulet",ear1="C. Palug Earring",ear2="Beck. Earring +1",
         body="Beck. Doublet +3",hands={name="Bunzi's Gloves", augments={'Path: A'}},ring1="Defending Ring",ring2={name="Murky Ring", augments={'Path: A',}},
         back="Conveyance Cape",waist="Lucidity Sash",legs={name="Glyphic Spats +3", augments={'Increases Sp. "Blood Pact" accuracy',}},feet={name="Bunzi's Sabots", augments={'Path: A'}}}
 
     -- original: Beckoner's Horn +1 / Beck. Pigaches +1, Ethereal Earring, Nyame Mail, Stikini
-    sets.idle.PDT.Spirit = {main="Malignance Pole",sub="Umbra Strap",ammo={name="Epitaph", augments={'Path: A'}},
+    sets.idle.PDT.Spirit = {main="Malignance Pole",sub = "Telopanos Grip",ammo={name="Epitaph", augments={'Path: A'}},  -- LINKTRI 2026-12-17: was "Umbra Strap"
         head="Beckoner's Horn +3",neck={name="Loricate Torque +1", augments={'Path: A'}},ear1="C. Palug Earring",ear2="Beck. Earring +1",
         body="Beck. Doublet +3",hands={name="Nyame Gauntlets", augments={'Path: B'}},ring1="Defending Ring",ring2={name="Murky Ring", augments={'Path: A',}},
         back="Conveyance Cape",waist="Lucidity Sash",legs={name="Nyame Flanchard", augments={'Path: B'}},feet={name="Nyame Sollerets", augments={'Path: B'}}}
@@ -415,7 +415,7 @@ function init_gear_sets()
 
     -- Defense sets
     -- original PDT/MDT: Beckoner's Horn +1 (not owned), Ethereal Earring (not owned, PDT), ring2 Stikini Ring
-    sets.defense.PDT = {main="Malignance Pole",sub="Umbra Strap",ammo={name="Epitaph", augments={'Path: A'}},
+    sets.defense.PDT = {main="Malignance Pole",sub = "Telopanos Grip",ammo={name="Epitaph", augments={'Path: A'}},  -- LINKTRI 2026-12-17: was "Umbra Strap"
         head="Beckoner's Horn +3",neck={name="Loricate Torque +1", augments={'Path: A'}},ear1="C. Palug Earring",ear2="Beck. Earring +1",
         body={name="Nyame Mail", augments={'Path: B'}},hands={name="Nyame Gauntlets", augments={'Path: B'}},ring1="Defending Ring",ring2={name="Murky Ring", augments={'Path: A',}},
         back="Conveyance Cape",waist="Regal Belt",legs={name="Nyame Flanchard", augments={'Path: B'}},feet={name="Nyame Sollerets", augments={'Path: B'}}}
@@ -423,7 +423,7 @@ function init_gear_sets()
     sets.defense.MDT = set_combine(sets.defense.PDT, {ear2="Sanare Earring"})
 
     -- original: Inyanga Jubbah +2, Telchine Gloves/Braconi/Pigaches, ring2 Stikini Ring
-    sets.defense.MEVA = {main="Malignance Pole",sub="Umbra Strap",ammo={name="Epitaph", augments={'Path: A'}},
+    sets.defense.MEVA = {main="Malignance Pole",sub = "Telopanos Grip",ammo={name="Epitaph", augments={'Path: A'}},  -- LINKTRI 2026-12-17: was "Umbra Strap"
         head={name="Bunzi's Hat", augments={'Path: A'}},neck={name="Loricate Torque +1", augments={'Path: A'}},ear1="Lugalbanda Earring",ear2="Sanare Earring",
         body={name="Bunzi's Robe", augments={'Path: A'}},hands={name="Bunzi's Gloves", augments={'Path: A'}},ring1="Defending Ring",ring2={name="Murky Ring", augments={'Path: A',}},
         back="Conveyance Cape",waist="Regal Belt",legs="Beck. Spats +3",feet="Beck. Pigaches +3"}

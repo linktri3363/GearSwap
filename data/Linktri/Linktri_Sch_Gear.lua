@@ -703,7 +703,7 @@ function init_gear_sets()
     -- Idle sets
     sets.idle = {
         main = "Mpaca's Staff",
-        sub = "Umbra Strap",
+        sub = "Telopanos Grip",  -- LINKTRI 2026-12-17: was "Umbra Strap"
         ammo = "Homiliary",
         head = "Null Masque",
         neck = { name="Loricate Torque +1", augments={'Path: A',}},
@@ -721,7 +721,7 @@ function init_gear_sets()
 
     sets.idle.PDT = {
         main = "Malignance Pole",
-        sub = "Umbra Strap",
+        sub = "Telopanos Grip",  -- LINKTRI 2026-12-17: was "Umbra Strap"
         ammo = "Staunch Tathlum +1",
         head = { name="Nyame Helm", augments={'Path: B',}},        -- original: Gende. Caubeen +1 (not owned)
         neck = { name="Loricate Torque +1", augments={'Path: A',}},
@@ -906,10 +906,10 @@ function init_gear_sets()
     sets.buff.DTSublimation = {waist = "Embla Sash"}
 
     -- Weapons sets
-    sets.weapons.Akademos = {main = "Akademos", sub = "Enki Strap"}
+    sets.weapons.Akademos = {main = "Akademos", sub = "Telopanos Grip"}  -- LINKTRI 2026-12-17: was "Enki Strap"
     -- LINKTRI (2026-10-20): Opashoro stage 3 (MAB+60, Magic Damage+294, INT/MND+25, MAcc+25). About even with Bunzi's Rod +
     -- Ammurapi Shield for free nukes; the Rod's Magic burst damage +10 is better for bursts. Option, not default.
-    sets.weapons.Opashoro = {main = "Opashoro", sub = "Enki Strap"}
+    sets.weapons.Opashoro = {main = "Opashoro", sub = "Telopanos Grip"}  -- LINKTRI 2026-12-17: was "Enki Strap"
     -- sets.weapons.Khatvanga = {main = "Khatvanga", sub = "Bloodrain Strap"} -- LINKTRI: restore (and add to state.Weapons) when Khatvanga is owned
 end
 

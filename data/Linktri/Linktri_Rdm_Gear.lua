@@ -447,7 +447,7 @@ function init_gear_sets()
 
     sets.midcast["Enfeebling Magic"] = {
         main = { name="Contemplator +1", augments={'Path: A',}},
-        sub = "Enki Strap",
+        sub = "Telopanos Grip",  -- LINKTRI 2026-12-17: was "Enki Strap"
         range = empty,
         ammo = "Regal Gem",
         head = "Viti. Chapeau +3",
@@ -466,7 +466,7 @@ function init_gear_sets()
 
     sets.midcast["Enfeebling Magic"].Resistant = {
         main = { name="Contemplator +1", augments={'Path: A',}},
-        sub = "Enki Strap",
+        sub = "Telopanos Grip",  -- LINKTRI 2026-12-17: was "Enki Strap"
         range = empty,
         ammo = "Regal Gem",
         head = "Viti. Chapeau +3",
@@ -771,7 +771,7 @@ function init_gear_sets()
     -- Idle sets
     sets.idle = {
         main = "Mpaca's Staff",
-        sub = "Umbra Strap",
+        sub = "Telopanos Grip",  -- LINKTRI 2026-12-17: was "Umbra Strap"
         range = empty,
         ammo = "Homiliary",
         head = "Null Masque",  -- DT-10%, Refresh+1, Regen+3; original: "Viti. Chapeau +1" (2026-10-23)

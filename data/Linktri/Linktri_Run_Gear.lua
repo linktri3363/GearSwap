@@ -413,7 +413,7 @@ function init_gear_sets()
     sets.TreasureHunter = set_combine(sets.TreasureHunter, {})
 
     -- Weapons sets
-    sets.weapons.Zantetsuken = {main = "Zantetsuken X", sub = "Utu Grip"}
+    sets.weapons.Zantetsuken = {main = "Zantetsuken X", sub = "Telopanos Grip"}  -- LINKTRI 2026-12-17: was "Utu Grip"
     sets.weapons.Naegling = {main = "Naegling", sub = "Sors Shield"}
 
     -- Defense Sets

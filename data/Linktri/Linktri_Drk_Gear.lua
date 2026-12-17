@@ -423,8 +423,8 @@ function init_gear_sets()
 	
 	-- Weapons sets
 	-- LINKTRI 2026-11-06: rebuilt around owned weapons. Montante +1 and Lycurgos aren't owned; Malignance Pole is a staff (DRK can't equip).
-	sets.weapons.Zantetsuken = {main="Zantetsuken X",sub="Utu Grip"}
-	sets.weapons.Deathbane = {main="Deathbane",sub="Utu Grip"}
+	sets.weapons.Zantetsuken = {main="Zantetsuken X",sub = "Telopanos Grip"}  -- LINKTRI 2026-12-17: was "Utu Grip"
+	sets.weapons.Deathbane = {main="Deathbane",sub = "Telopanos Grip"}  -- LINKTRI 2026-12-17: was "Utu Grip"
 	sets.weapons.Naegling = {main="Naegling",sub="Blurred Shield +1"}
 	
 end
