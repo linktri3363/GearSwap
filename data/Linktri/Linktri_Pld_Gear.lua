@@ -32,7 +32,7 @@ function user_job_setup()
 	state.ResistDefenseMode:options('MEVA_HP','MEVA')
 	state.IdleMode:options('Normal','Tank','Kiting','Block','MEVA','Aminon','Regen','elemental','Statresist')
 	-- LINKTRI: Caliburnus/Duban sets added at the end so the default and usual cycle order are unchanged
-	state.Weapons:options('None','BurtgangPriwen','SakpataPriwen','NaeglingBlurred','DualWeapons','CaliburnusPriwen','CaliburnusDuban','BurtgangDuban')
+	state.Weapons:options('None','BurtgangPriwen','SakpataPriwen','NaeglingBlurred','DualWeapons','CaliburnusPriwen','CaliburnusDuban','BurtgangDuban','Zantetsuken')
 
     state.ExtraDefenseMode = M{['description']='Extra Defense Mode','None','MP','Twilight'}
 
@@ -789,6 +789,8 @@ sets.idle.Regen = {
 	sets.weapons.CaliburnusPriwen = {main="Caliburnus",sub={ name="Priwen", augments={'HP+50','Mag. Evasion+50','Damage Taken -3%'}}}
 	sets.weapons.CaliburnusDuban = {main="Caliburnus",sub="Duban"}
 	sets.weapons.BurtgangDuban = {main="Burtgang",sub="Duban"}
+	-- LINKTRI 2026-12-17: two-handed damage option (no shield): STR+25, Acc+42, Atk+48, Haste+7%, Store TP+6
+	sets.weapons.Zantetsuken = {main="Zantetsuken X",sub="Telopanos Grip"}
 
     sets.defense.Block = {
 	ammo	= "Staunch Tathlum +1",     -- original: Staunch Tathlum (not owned)

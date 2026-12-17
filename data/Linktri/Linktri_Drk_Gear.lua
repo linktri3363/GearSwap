@@ -7,7 +7,7 @@ function user_job_setup()
     state.MagicalDefenseMode:options('MDT', 'MDTReraise')
 	state.ResistDefenseMode:options('MEVA')
 	state.IdleMode:options('Normal', 'PDT','Refresh','Reraise')
-	state.Weapons:options('Zantetsuken','Deathbane','Naegling')  -- LINKTRI 2026-11-06: owned weapons; original: 'Montante','Anguta','Lycurgos','Scythe','Sword'
+	state.Weapons:options('Zantetsuken','Drepanum','Deathbane','Naegling')  -- LINKTRI 2026-11-06: owned weapons; original: 'Montante','Anguta','Lycurgos','Scythe','Sword'
     state.ExtraMeleeMode = M{['description']='Extra Melee Mode','None'}
 	state.Passive = M{['description'] = 'Passive Mode','None','MP','Twilight'}
 	state.DrainSwapWeaponMode = M{'Never','Always','300','1000'}  -- LINKTRI 2026-11-06: default Never (no Drain weapon owned); original default 'Always'
@@ -424,6 +424,8 @@ function init_gear_sets()
 	-- Weapons sets
 	-- LINKTRI 2026-11-06: rebuilt around owned weapons. Montante +1 and Lycurgos aren't owned; Malignance Pole is a staff (DRK can't equip).
 	sets.weapons.Zantetsuken = {main="Zantetsuken X",sub = "Telopanos Grip"}  -- LINKTRI 2026-12-17: was "Utu Grip"
+	-- LINKTRI 2026-12-17: Drepanum (DMG 366 vs Deathbane 290; Acc+40, Atk+30, DEX/INT/MND+20, MAB+21, Magic Damage+226)
+	sets.weapons.Drepanum = {main="Drepanum",sub="Telopanos Grip"}
 	sets.weapons.Deathbane = {main="Deathbane",sub = "Telopanos Grip"}  -- LINKTRI 2026-12-17: was "Utu Grip"
 	sets.weapons.Naegling = {main="Naegling",sub="Blurred Shield +1"}
 	

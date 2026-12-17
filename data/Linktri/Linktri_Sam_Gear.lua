@@ -9,7 +9,7 @@ function user_job_setup()
     state.MagicalDefenseMode:options("MDT")
     state.ResistDefenseMode:options("MEVA")
     state.IdleMode:options("Normal")
-    state.Weapons:options("Dojikiri", "Masamune", "ShiningOne", "ProcWeapon", "Bow")  -- original: "Dojikiri", "ProcWeapon", "Bow"
+    state.Weapons:options("Dojikiri", "Hachimonji", "Masamune", "ShiningOne", "ProcWeapon", "Bow")  -- original: "Dojikiri", "ProcWeapon", "Bow"
 
     gear.ws_jse_back = "Null Shawl"
     gear.stp_jse_back = "Null Shawl"
@@ -405,6 +405,8 @@ function init_gear_sets()
     -- Weapons (Shining One and Ullr are packed - PorterPacker)
     ---------------------------------------------------------------------------------------------
     sets.weapons.Dojikiri = {main = "Dojikiri Yasutsuna", sub = "Telopanos Grip"}  -- LINKTRI 2026-12-17: was "Utu Grip"
+    -- LINKTRI 2026-12-17: Hachimonji (DMG 318, STR/DEX/VIT+20, Acc+40, Atk+30) beats Masamune at its current stage (DMG 222)
+    sets.weapons.Hachimonji = {main = "Hachimonji", sub = "Telopanos Grip"}
     sets.weapons.Masamune = {main = "Masamune", sub = "Telopanos Grip"}  -- Path A; augment upgrades still to come  -- LINKTRI 2026-12-17: was "Utu Grip"
     sets.weapons.ShiningOne = {main = "Shining One", sub = "Telopanos Grip"}  -- original: sets.weapons.Bow = {main = "Shining One"}  -- LINKTRI 2026-12-17: was "Utu Grip"
     sets.weapons.Bow = {main = "Dojikiri Yasutsuna", sub = "Telopanos Grip", range = "Ullr", ammo = "Kabura Arrow"}  -- LINKTRI 2026-12-17: was "Utu Grip"
