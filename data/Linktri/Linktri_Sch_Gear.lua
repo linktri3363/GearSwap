@@ -460,7 +460,7 @@ function init_gear_sets()
         sub = "Enki Strap",
         ammo = "Pemphredo Tathlum",
         head = "Pixie Hairpin +1",
-        neck = "Sibyl Scarf",               -- original: Saevus Pendant +1 (not owned)
+        neck = "Argute Stole +2",          -- LINKTRI 2026-12-17: M.Acc+30, MB+10, INT/MND+15, Magic Damage+25, Helix duration+10% (was "Sibyl Scarf")
         ear1 = "Malignance Earring",
 		ear2 = "Arbatel Earring +1",        -- original: Crematio Earring
         body = "Arbatel Gown +3",           -- original: gear.merlinic_nuke_body
@@ -562,7 +562,7 @@ function init_gear_sets()
         sub = "Ammurapi Shield",
         ammo = "Pemphredo Tathlum",
         head = "Arbatel Bonnet +3",
-        neck = "Sibyl Scarf",
+        neck = "Argute Stole +2",          -- LINKTRI 2026-12-17: M.Acc+30, MB+10, INT/MND+15, Magic Damage+25, Helix duration+10% (was "Sibyl Scarf")
         ear1 = "Malignance Earring",
         ear2 = "Arbatel Earring +1",
         body = "Arbatel Gown +3",
@@ -584,7 +584,7 @@ function init_gear_sets()
         sub = "Ammurapi Shield",
         ammo = "Pemphredo Tathlum",
         head = "Acad. Mortar. +4",          -- LINKTRI 2026-12-16: 9k is a fast-recast set; Fast Cast+8% like the old Merlinic Hood (12-14 Arbatel Bonnet had none)
-        neck = "Sibyl Scarf",               -- original: Saevus Pendant +1 (not owned)
+        neck = "Argute Stole +2",          -- LINKTRI 2026-12-17: M.Acc+30, MB+10, INT/MND+15, Magic Damage+25, Helix duration+10% (was "Sibyl Scarf")
         ear1 = "Malignance Earring",
 		ear2 = "Arbatel Earring +1",        -- original: Crematio Earring
         body = gear.merlinic_nuke_body,
@@ -645,7 +645,7 @@ function init_gear_sets()
         sub = "Ammurapi Shield",
         ammo = "Pemphredo Tathlum",
         head = "Peda. Mortar. +4",          -- MB II +4, MB accuracy +15, MAB+52, M.Acc+42  -- LINKTRI 2026-12-12: was Peda. M.Board +3
-        neck = "Mizu. Kubikazari",          -- MB +10
+        neck = "Argute Stole +2",          -- LINKTRI 2026-12-17: M.Acc+30, MB+10, INT/MND+15, Magic Damage+25, Helix duration+10% (was "Mizu. Kubikazari") (MB+10 kept)
         ear1 = "Malignance Earring",
 		ear2 = "Arbatel Earring +1",
         body = "Arbatel Gown +3",           -- LINKTRI 2026-12-16: MAB59/Magic Damage+34/M.Acc+64 (was Agwu's Robe, MB+10; MB still 35%)

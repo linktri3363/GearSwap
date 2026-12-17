@@ -130,7 +130,7 @@ sets.weapons.Tizbron = {
     sets.precast.WS = {
         ammo="Coiste Bodhar", -- original: "Aurgelmir Orb +1" (not owned)
         head={ name="Gleti's Mask", augments={'Path: A',}}, -- LINKTRI 2026-11-02: Gleti R30; original: "Lilitu Headpiece"
-        neck="Null Loop", -- original: "Mirage Stole +2" (not owned)
+        neck="Mirage Stole +2", -- LINKTRI 2026-12-17: STR/DEX+25, Acc/M.Acc+25, STP+7, Crit+5%, Blue magic skill+20 (was "Null Loop")
         ear1="Mache Earring +1", -- original: "Cessance Earring" (not owned)
         ear2="Brutal Earring",
         body={ name="Gleti's Cuirass", augments={'Path: A',}}, -- original: "Adhemar Jacket +1" (not owned)
@@ -146,7 +146,7 @@ sets.weapons.Tizbron = {
     sets.precast.WS.Acc = {
         ammo="Mantoptera Eye", -- original: "Falcon Eye" (not owned)
         head={ name="Gleti's Mask", augments={'Path: A',}}, -- LINKTRI 2026-11-02: Gleti R30 Acc+55 Atk+70; original: "Malignance Chapeau"
-        neck="Null Loop", -- original: "Mirage Stole +2" (not owned)
+        neck="Mirage Stole +2", -- LINKTRI 2026-12-17: STR/DEX+25, Acc/M.Acc+25, STP+7, Crit+5%, Blue magic skill+20 (was "Null Loop")
         ear1="Mache Earring +1",
         ear2="Telos Earring",
         body={ name="Gleti's Cuirass", augments={'Path: A',}}, -- LINKTRI 2026-11-02: Gleti R30 Acc+55 Atk+70; original: "Assim. Jubbah +2"
@@ -196,7 +196,7 @@ sets.weapons.Tizbron = {
     sets.precast.WS.Fodder = {
         ammo="Coiste Bodhar", -- original: "Aurgelmir Orb +1" (not owned)
         head={ name="Gleti's Mask", augments={'Path: A',}}, -- LINKTRI 2026-11-02: Gleti R30; original: "Lilitu Headpiece"
-        neck="Null Loop", -- original: "Mirage Stole +2" (not owned)
+        neck="Mirage Stole +2", -- LINKTRI 2026-12-17: STR/DEX+25, Acc/M.Acc+25, STP+7, Crit+5%, Blue magic skill+20 (was "Null Loop")
         ear1="Mache Earring +1", -- original: "Cessance Earring" (not owned)
         ear2="Brutal Earring",
         body={ name="Gleti's Cuirass", augments={'Path: A',}}, -- original: "Adhemar Jacket +1" (not owned)
@@ -230,7 +230,7 @@ sets.weapons.Tizbron = {
     sets.precast.WS["Chant du Cygne"] = set_combine(sets.precast.WS, {
         ammo="Coiste Bodhar", -- LINKTRI MODIFICATION: multi-hit crit WS ammo
         head={ name="Gleti's Mask", augments={'Path: A',}},
-        neck="Light Gorget", -- original: "Mirage Stole +2" (not owned)
+        neck="Mirage Stole +2", -- LINKTRI 2026-12-17: STR/DEX+25, Acc/M.Acc+25, STP+7, Crit+5%, Blue magic skill+20 (was "Light Gorget")
         ear1="Mache Earring +1",
         ear2="Odr Earring",
         body={ name="Gleti's Cuirass", augments={'Path: A',}},
@@ -259,7 +259,7 @@ sets.weapons.Tizbron = {
     sets.precast.WS["Savage Blade"] = set_combine(sets.precast.WS, {
         ammo="Oshasha's Treatise", -- LINKTRI MODIFICATION: single-hit-style WS damage ammo
         head="Hashishin Kavuk +3",
-        neck="Null Loop", -- original: "Mirage Stole +2" (not owned)
+        neck="Mirage Stole +2", -- LINKTRI 2026-12-17: STR/DEX+25, Acc/M.Acc+25, STP+7, Crit+5%, Blue magic skill+20 (was "Null Loop")
         ear1="Moonshade Earring",
         ear2="Ishvara Earring",
         body={ name="Nyame Mail", augments={'Path: B'} },
@@ -274,7 +274,7 @@ sets.weapons.Tizbron = {
 
     sets.precast.WS["Savage Blade"].Acc = set_combine(sets.precast.WS.Acc, {
         head="Hashishin Kavuk +3",
-        neck="Null Loop", -- original: "Mirage Stole +2" (not owned)
+        neck="Mirage Stole +2", -- LINKTRI 2026-12-17: STR/DEX+25, Acc/M.Acc+25, STP+7, Crit+5%, Blue magic skill+20 (was "Null Loop")
         ear1="Moonshade Earring",
         ear2="Ishvara Earring",
         body={ name="Nyame Mail", augments={'Path: B'} },
@@ -346,7 +346,7 @@ sets.weapons.Tizbron = {
     sets.midcast['Blue Magic'].Physical = {
         ammo="Coiste Bodhar", -- original: "Aurgelmir Orb +1" (not owned)
         head="Hashishin Kavuk +3",
-        neck="Null Loop", -- original: "Mirage Stole +2" (not owned)
+        neck="Mirage Stole +2", -- LINKTRI 2026-12-17: STR/DEX+25, Acc/M.Acc+25, STP+7, Crit+5%, Blue magic skill+20 (was "Null Loop")
         ear1="Mache Earring +1", -- original: "Cessance Earring" (not owned)
         ear2="Brutal Earring",
         body="Hashishin Mintan +3",
@@ -362,7 +362,7 @@ sets.weapons.Tizbron = {
     sets.midcast['Blue Magic'].PhysicalAcc = {
         ammo="Mantoptera Eye", -- original: "Falcon Eye" (not owned)
         head="Hashishin Kavuk +3",
-        neck="Null Loop", -- original: "Mirage Stole +2" (not owned)
+        neck="Mirage Stole +2", -- LINKTRI 2026-12-17: STR/DEX+25, Acc/M.Acc+25, STP+7, Crit+5%, Blue magic skill+20 (was "Null Loop")
         ear1="Mache Earring +1",
         ear2="Hashi. Earring +1", -- LINKTRI MODIFICATION: BLU Sortie earring
         body="Hashishin Mintan +3",
@@ -511,6 +511,7 @@ sets.weapons.Tizbron = {
         back="Cornflower Cape",
         legs="Hashishin Tayt +3",
         feet="Luhlaza Charuqs +3",
+        neck="Mirage Stole +2", -- LINKTRI 2026-12-17: Blue magic skill +20 (total now +132)
     })
 
     sets.midcast['Blue Magic']['Battery Charge'] = set_combine(sets.midcast['Blue Magic'].Buff, {
@@ -820,7 +821,7 @@ sets.weapons.Tizbron = {
     sets.engaged = {
         ammo="Coiste Bodhar", -- original: "Aurgelmir Orb +1" (not owned)
         head={ name="Gleti's Mask", augments={'Path: A',}}, -- LINKTRI MODIFICATION: full Gleti's balanced TP base
-        neck="Null Loop", -- original: "Mirage Stole +2" (not owned)
+        neck="Mirage Stole +2", -- LINKTRI 2026-12-17: STR/DEX+25, Acc/M.Acc+25, STP+7, Crit+5%, Blue magic skill+20 (was "Null Loop")
         ear1="Mache Earring +1", -- original: "Cessance Earring" (not owned)
         ear2="Brutal Earring",
         body={ name="Gleti's Cuirass", augments={'Path: A',}},
@@ -837,7 +838,7 @@ sets.weapons.Tizbron = {
     sets.engaged.Fodder = {
         ammo="Coiste Bodhar", -- original: "Aurgelmir Orb +1" (not owned)
         head="Hashishin Kavuk +3",
-        neck="Null Loop", -- original: "Mirage Stole +2" (not owned)
+        neck="Mirage Stole +2", -- LINKTRI 2026-12-17: STR/DEX+25, Acc/M.Acc+25, STP+7, Crit+5%, Blue magic skill+20 (was "Null Loop")
         ear1="Mache Earring +1", -- original: "Cessance Earring" (not owned)
         ear2="Brutal Earring",
         body={ name="Gleti's Cuirass", augments={'Path: A',}}, -- LINKTRI 2026-11-02: Gleti R30; original: "Ayanmo Corazza +2"
@@ -853,7 +854,7 @@ sets.weapons.Tizbron = {
     sets.engaged.Acc = {
         ammo="Mantoptera Eye", -- original: "Falcon Eye" (not owned)
         head="Hashishin Kavuk +3",
-        neck="Null Loop", -- original: "Mirage Stole +2" (not owned)
+        neck="Mirage Stole +2", -- LINKTRI 2026-12-17: STR/DEX+25, Acc/M.Acc+25, STP+7, Crit+5%, Blue magic skill+20 (was "Null Loop")
         ear1="Mache Earring +1", -- original: "Cessance Earring" (not owned)
         ear2="Telos Earring",
         body={ name="Gleti's Cuirass", augments={'Path: A',}}, -- LINKTRI 2026-11-02: Gleti R30 Acc+55 Atk+70; original: "Malignance Tabard"
