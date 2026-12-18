@@ -192,7 +192,7 @@ function init_gear_sets()
         ear1 = "Moonshade Earring",
         ear2 = "Kasuga Earring +1",
         body = {name = "Nyame Mail", augments = {"Path: B"}},
-        hands = "Kasuga Kote +3",
+        hands = {name = "Nyame Gauntlets", augments = {"Path: B"}},  -- LINKTRI 2026-12-18: MAB+30 (was Kasuga Kote +3, WSD+12 but no MAB)
         ring1 = "Ephramad's Ring",
         ring2 = "Epaminondas's Ring", -- 2026-12-08: WSD+5% (was Ilabrat Ring)
         back = "Null Shawl",
@@ -200,6 +200,18 @@ function init_gear_sets()
         legs = {name = "Nyame Flanchard", augments = {"Path: B"}},
         feet = {name = "Nyame Sollerets", augments = {"Path: B"}}
     }
+
+    -- LINKTRI 2026-12-18: hybrid weapon skills = physical hit + (that hit x magic multipliers), so Magic Atk. Bonus multiplies
+    -- most of the damage while WSD/Attack/STR still feed the base. Full Nyame (MAB+30 each) + Baetyl + Orpheus.
+    -- Accuracy modes used to fall back to the physical WS.Acc set (no MAB at all); they now stay on this set.
+    sets.precast.WS["Tachi: Jinpu"].SomeAcc = set_combine(sets.precast.WS["Tachi: Jinpu"], {neck = "Null Loop"})          -- Acc/M.Acc+50
+    sets.precast.WS["Tachi: Jinpu"].Acc = sets.precast.WS["Tachi: Jinpu"].SomeAcc
+    sets.precast.WS["Tachi: Jinpu"].FullAcc = set_combine(sets.precast.WS["Tachi: Jinpu"].SomeAcc, {waist = "Null Belt"})  -- Acc/M.Acc+30 over Orpheus
+    sets.precast.WS["Tachi: Jinpu"].Fodder = sets.precast.WS["Tachi: Jinpu"]
+    -- The other hybrid great katana WS (Goten thunder, Kagero fire, Koki light) use the same set; Orpheus works for any element.
+    for _, ws in ipairs({"Tachi: Goten", "Tachi: Kagero", "Tachi: Koki"}) do
+        sets.precast.WS[ws] = sets.precast.WS["Tachi: Jinpu"]
+    end
 
     -- Apex Arrow (Ullr): no ammo key so the bow keeps its arrows
     -- (original: Ynglinga Sallet, Clearview Earring, Kyujutsugi, Buremte Gloves - not owned)
