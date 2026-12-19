@@ -1,3 +1,7 @@
+-- LINKTRI 2026-12-19: skillchain / magic burst window, shared with BLM, GEO and SCH (your party/alliance's skillchains,
+-- and only on the monster that was skillchained)
+include('Linktri-MBWindow.lua')
+
 near_porter = false
 
 -- Helper function to convert item name to ID
@@ -56,6 +60,11 @@ function user_job_setup()
     -- Additional local binds
     send_command("bind ^` gs c cycle ElementalMode")
     send_command("bind @` gs c cycle MagicBurstMode")
+
+    -- LINKTRI 2026-12-19: Auto Magic Burst (shared with BLM/GEO/SCH). On by default; Ctrl+F7 toggles it.
+    state.AutoMBMode = M(true, 'Auto MB Mode')
+    send_command('bind ^f7 gs c toggle AutoMBMode')
+
     send_command('bind ^@!` input /ja "Accession" <me>')
     send_command('bind ^backspace input /ja "Saboteur" <me>')
     send_command('bind !backspace input /ja "Spontaneity" <t>')
@@ -283,6 +292,9 @@ function init_gear_sets()
         legs = { name="Bunzi's Pants", augments={'Path: A',}},
         feet = { name="Bunzi's Sabots", augments={'Path: A',}}
     }
+
+    -- LINKTRI 2026-12-19: Resistant casting mode keeps Null Loop (MAcc+50). Mizuchi's MB+10 isn't needed: rod + Bunzi = 50, cap 40.
+    sets.ResistantMagicBurst = set_combine(sets.MagicBurst, {neck = "Null Loop"})
 
     sets.midcast.FastRecast = {
         main = gear.grioavolr_fc_staff,
@@ -1194,6 +1206,41 @@ function user_job_customize_idle_set(idleSet)
     end
 
     return idleSet
+end
+
+-- LINKTRI 2026-12-19: Auto Magic Burst. Runs after RDM.lua's job_post_midcast; F10 defense sets still win (Sel applies
+-- them afterwards). Manual MagicBurstMode (Win+`) works as before.
+function user_job_post_midcast(spell, spellMap, eventArgs)
+    if eventArgs.handled or not state.AutoMBMode.value then return end
+    if spell.skill ~= 'Elemental Magic' or spellMap == 'ElementalEnfeeble' or spell.english == 'Impact'
+        or state.CastingMode.value == 'Proc' then
+        return
+    end
+    if not is_sc_window_open(spell.target and spell.target.id) then return end
+
+    local resistant = state.CastingMode.value == 'Resistant'
+    windower.add_to_chat(121, '[GearSwap] MB window open - equipping '..(resistant and 'ResistantMagicBurst' or 'MagicBurst')..' for: '..spell.english)
+    equip(resistant and sets.ResistantMagicBurst or sets.MagicBurst)
+end
+
+function user_job_self_command(cmdParams, eventArgs)
+    if cmdParams[1] and cmdParams[1]:lower() == 'mb' then
+        -- Manual MB window control: //gs c mb [on|off|status], or //gs c mb to flip the window
+        local sub = cmdParams[2] and cmdParams[2]:lower() or ''
+        if sub == 'on' then
+            mb_window_manual(true)
+            windower.add_to_chat(121, '[GearSwap] MB window manually enabled (any target)')
+        elseif sub == 'off' then
+            mb_window_manual(false)
+            windower.add_to_chat(121, '[GearSwap] MB window manually disabled')
+        elseif sub == 'status' then
+            windower.add_to_chat(121, '[GearSwap] Auto MB mode: '..(state.AutoMBMode.value and 'ON' or 'OFF')..
+                ' | Window open: '..tostring(is_sc_window_open()))
+        else
+            windower.add_to_chat(121, '[GearSwap] MB window: '..tostring(mb_window_manual()))
+        end
+        eventArgs.handled = true
+    end
 end
 
 function near_porter_moogle()

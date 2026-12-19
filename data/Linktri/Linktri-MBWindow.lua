@@ -1,6 +1,6 @@
 -------------------------------------------------------------------------------------------------------------------
 -- LINKTRI (2026-10-20): shared skillchain / magic burst window detection.
--- Used by BLM, GEO and SCH. To add it to another job (RDM, etc.):
+-- Used by BLM, GEO, SCH, RDM and WHM. To add it to another job:
 --   1. Optionally set SC_WINDOW_DURATION (seconds) before the include; default 10.
 --   2. include('Linktri-MBWindow.lua') at the top of the job's gear file (GearSwap finds it in data/Linktri/).
 --   3. In that job's post-midcast, check  is_sc_window_open(spell.target and spell.target.id)

@@ -1,3 +1,6 @@
+-- LINKTRI 2026-12-19: skillchain / magic burst window, shared with BLM, GEO and SCH (your party/alliance's skillchains,
+-- and only on the monster that was skillchained)
+include('Linktri-MBWindow.lua')
 include('Linktri-DivineVeil.lua') -- LINKTRI: shared party-ailment detection for Divine Seal / Divine Caress
 -- Setup vars that are user-dependent.  Can override this in a sidecar file.
 function user_job_setup()
@@ -21,6 +24,11 @@ function user_job_setup()
     send_command('bind ^` input /ma "Arise" <t>')
     send_command('bind !` input /ja "Penury" <me>')
     send_command("bind @` gs c cycle MagicBurstMode")
+
+    -- LINKTRI 2026-12-19: Auto Magic Burst (shared with BLM/GEO/SCH). On by default; Ctrl+F7 toggles it.
+    state.AutoMBMode = M(true, 'Auto MB Mode')
+    send_command('bind ^f7 gs c toggle AutoMBMode')
+
     send_command("bind ^@!` gs c cycle AutoDivineCaress") -- LINKTRI: was "toggle AutoCaress" (WHM.lua's always-on Caress, now replaced below)
     send_command('bind ^backspace input /ja "Sacrosanctity" <me>')
     send_command('bind @backspace input /ma "Aurora Storm" <me>')
@@ -424,6 +432,20 @@ function init_gear_sets()
     sets.MagicBurst = {
         neck = "Sibyl Scarf" -- MB dmg +10  -- original: "Mizu. Kubikazari" (owned, swapped: 5 Bunzi pieces = MB dmg +40 cap already; Sibyl INT+10 MAB+10 counts, Mizuchi's MB+10 did not)
     }
+    -- LINKTRI 2026-12-19: Resistant casting mode keeps Erra Pendant (MAcc+17). The set is already at the MB cap.
+    sets.ResistantMagicBurst = {neck = "Erra Pendant"}
+
+    -- LINKTRI 2026-12-19: Holy / Banish bursts (used by Auto MB). Daybreak stays main, so the 5 Bunzi pieces have to supply
+    -- the MB damage: 7+10+8+9+6 = 40 (cap). The normal sets fall short: Holy 33 (C. Palug Crown), Banish 15 (Crown + Theo.).
+    sets.DivineMagicBurst = {
+        head = { name="Bunzi's Hat", augments={'Path: A',}},
+        neck = "Baetyl Pendant",
+        body = { name="Bunzi's Robe", augments={'Path: A',}},
+        hands = { name="Bunzi's Gloves", augments={'Path: A',}},
+        legs = { name="Bunzi's Pants", augments={'Path: A',}},
+        feet = { name="Bunzi's Sabots", augments={'Path: A',}}
+    }
+    sets.ResistantDivineMagicBurst = set_combine(sets.DivineMagicBurst, {neck = "Null Loop"})
     -- LINKTRI MODIFICATION END
 
     sets.midcast.FastRecast = {
@@ -1654,7 +1676,23 @@ sortie_stripped = false
 
 -- LINKTRI: renamed from job_self_command (replaced WHM.lua's) and made nil-safe; marks the command handled.
 function user_job_self_command(cmdParams, eventArgs)
-    if cmdParams[1] and cmdParams[1]:lower() == 'sortie' then
+    if cmdParams[1] and cmdParams[1]:lower() == 'mb' then
+        -- Manual MB window control: //gs c mb [on|off|status], or //gs c mb to flip the window
+        local sub = cmdParams[2] and cmdParams[2]:lower() or ''
+        if sub == 'on' then
+            mb_window_manual(true)
+            windower.add_to_chat(121, '[GearSwap] MB window manually enabled (any target)')
+        elseif sub == 'off' then
+            mb_window_manual(false)
+            windower.add_to_chat(121, '[GearSwap] MB window manually disabled')
+        elseif sub == 'status' then
+            windower.add_to_chat(121, '[GearSwap] Auto MB mode: '..(state.AutoMBMode.value and 'ON' or 'OFF')..
+                ' | Window open: '..tostring(is_sc_window_open()))
+        else
+            windower.add_to_chat(121, '[GearSwap] MB window: '..tostring(mb_window_manual()))
+        end
+        eventArgs.handled = true
+    elseif cmdParams[1] and cmdParams[1]:lower() == 'sortie' then
         eventArgs.handled = true
         if not sortie_stripped then
             -- Lock all slots to prevent GearSwap from auto-equipping
@@ -1743,6 +1781,18 @@ function user_job_post_midcast(spell, spellMap, eventArgs)
         end
         return
     end
+
+    -- LINKTRI 2026-12-19: Auto Magic Burst. Before the waist overlay, so Orpheus/Hachirin also apply to bursts.
+    -- (SIRD mode in combat returned above, so it never gets burst gear.)
+    local divine = LINKTRI_DIVINE_NUKES:contains(spell.english)
+    local elemental = spell.skill == 'Elemental Magic' and spellMap ~= 'ElementalEnfeeble' and spell.english ~= 'Impact'
+    if (divine or elemental) and not eventArgs.handled and state.AutoMBMode.value
+        and is_sc_window_open(spell.target and spell.target.id) then
+        local name = (state.CastingMode.value == 'Resistant' and 'Resistant' or '')..(divine and 'DivineMagicBurst' or 'MagicBurst')
+        windower.add_to_chat(121, '[GearSwap] MB window open - equipping '..name..' for: '..spell.english)
+        equip(sets[name])
+    end
+
     if spell.action_type == 'Magic' and (spell.skill == 'Elemental Magic' or LINKTRI_DIVINE_NUKES:contains(spell.english)) then
         local waist = nuke_waist_bonus(spell)
         if waist then
