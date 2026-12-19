@@ -284,7 +284,7 @@ function init_gear_sets()
         main = { name="Bunzi's Rod", augments={'Path: A',}},
         sub = "Ammurapi Shield",
         head = { name="Bunzi's Hat", augments={'Path: A',}},
-        neck = "Mizu. Kubikazari",
+        neck = "Sibyl Scarf",  -- LINKTRI 2026-12-19: INT+10 MAB+10. original: "Mizu. Kubikazari" (its MB+10 was over the cap: 5 Bunzi armor = 40 even without the rod)
         body = { name="Bunzi's Robe", augments={'Path: A',}},
         hands = { name="Bunzi's Gloves", augments={'Path: A',}},
         ring1 = "Metamor. Ring +1",  -- original: "Mujin Band" (not owned) -- no MB ring owned
@@ -293,7 +293,7 @@ function init_gear_sets()
         feet = { name="Bunzi's Sabots", augments={'Path: A',}}
     }
 
-    -- LINKTRI 2026-12-19: Resistant casting mode keeps Null Loop (MAcc+50). Mizuchi's MB+10 isn't needed: rod + Bunzi = 50, cap 40.
+    -- LINKTRI 2026-12-19: Resistant casting mode keeps Null Loop (MAcc+50). MB damage is capped by the Bunzi armor alone.
     sets.ResistantMagicBurst = set_combine(sets.MagicBurst, {neck = "Null Loop"})
 
     sets.midcast.FastRecast = {
