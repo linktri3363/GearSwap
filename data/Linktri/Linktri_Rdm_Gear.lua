@@ -476,11 +476,13 @@ function init_gear_sets()
         feet = "Vitiation Boots +3"
     }
 
+    -- LINKTRI 2026-12-20: Ullr (MAcc+40) instead of Regal Gem (MAcc+15, enfeebling effect+10). Also used by Frazzle II and
+    -- Dispel, which share this set. Never while engaged or with a Weapons mode locked: Regal Gem stays (see rdm_keep_weapons).
     sets.midcast["Enfeebling Magic"].Resistant = {
         main = { name="Contemplator +1", augments={'Path: A',}},
         sub = "Telopanos Grip",  -- LINKTRI 2026-12-17: was "Enki Strap"
-        range = empty,
-        ammo = "Regal Gem",
+        range = "Ullr",  -- original: empty
+        ammo = empty,  -- original: "Regal Gem" (Ullr and Regal Gem can't be worn together)
         head = "Viti. Chapeau +3",
         neck = "Null Loop",  -- original: "Dls. Torque +2" (not owned)
         ear1 = "Malignance Earring",
@@ -525,7 +527,7 @@ function init_gear_sets()
     sets.midcast["Distract III"] = sets.midcast.SkillBasedEnfeebling
     sets.midcast["Distract III"].Resistant = sets.midcast["Enfeebling Magic"].Resistant
 
-    sets.midcast["Divine Magic"] = set_combine(sets.midcast["Enfeebling Magic"].Resistant, {})
+    sets.midcast["Divine Magic"] = set_combine(sets.midcast["Enfeebling Magic"].Resistant, {range = empty, ammo = "Regal Gem"})
 
     sets.midcast.Dia = set_combine(sets.midcast["Enfeebling Magic"], sets.TreasureHunter)
     sets.midcast.Diaga = set_combine(sets.midcast["Enfeebling Magic"], sets.TreasureHunter)
@@ -626,8 +628,8 @@ function init_gear_sets()
     sets.midcast.Impact = {
         main = { name="Bunzi's Rod", augments={'Path: A',}},
         sub = "Ammurapi Shield",
-        range = empty,  -- original: "Kaja Bow" (not owned)
-        ammo = "Pemphredo Tathlum",  -- original: empty (was empty because of Kaja Bow)
+        range = "Ullr",  -- LINKTRI 2026-12-20: MAcc+40 (Kaja Bow became Ullr). Not while engaged: see rdm_keep_weapons
+        ammo = empty,  -- was "Pemphredo Tathlum" (MAcc+8), still used whenever Ullr can't be
         head = empty,
         neck = "Erra Pendant",
         ear1 = "Malignance Earring",
@@ -1208,10 +1210,44 @@ function user_job_customize_idle_set(idleSet)
     return idleSet
 end
 
+-- LINKTRI 2026-12-20: Ullr for resistant enfeebles and Impact, without ever costing TP in melee.
+--   * Engaged: keep the weapons you're holding (no staff, no Ullr) for Impact and for any enfeeble in Resistant mode.
+--   * A Weapons mode (Naegling, DualWeapons...) locks the range slot, or Ullr isn't on you: use the normal ammo instead.
+function rdm_keep_weapons(spell, spellMap)
+    local impact = spell.english == 'Impact'
+    if not impact and spell.skill ~= 'Enfeebling Magic' then return end
+    local set = get_midcast_set(spell, spellMap) or {}
+    local uses_ullr = set.range == "Ullr"
+    local ammo = impact and "Pemphredo Tathlum" or "Regal Gem"
+
+    if player.status == 'Engaged' then
+        if not uses_ullr and state.CastingMode.value ~= 'Resistant' then return end
+        local function held(slot)
+            local item = player.equipment[slot]
+            return (not item or item == 'empty') and empty or item
+        end
+        local range = held('range')
+        equip({main = held('main'), sub = held('sub'), range = range, ammo = range == empty and ammo or held('ammo')})
+    elseif uses_ullr then
+        local weapons = state.Weapons.value ~= 'None' and not state.UnlockWeapons.value and sets.weapons[state.Weapons.value]
+        local locked = weapons and weapons.range and weapons.range ~= "Ullr"
+        if locked or not item_equippable("Ullr") then equip({range = empty, ammo = ammo}) end
+    end
+end
+
+function user_job_post_precast(spell, spellMap, eventArgs)
+    -- Only weapons matter before the cast (the Fast Cast set would bring in a staff)
+    if eventArgs.handled or player.status ~= 'Engaged' then return end
+    if spell.english ~= 'Impact' and spell.skill ~= 'Enfeebling Magic' then return end
+    rdm_keep_weapons(spell, spellMap)
+end
+
 -- LINKTRI 2026-12-19: Auto Magic Burst. Runs after RDM.lua's job_post_midcast; F10 defense sets still win (Sel applies
 -- them afterwards). Manual MagicBurstMode (Win+`) works as before.
 function user_job_post_midcast(spell, spellMap, eventArgs)
-    if eventArgs.handled or not state.AutoMBMode.value then return end
+    if eventArgs.handled then return end
+    rdm_keep_weapons(spell, spellMap)
+    if not state.AutoMBMode.value then return end
     if spell.skill ~= 'Elemental Magic' or spellMap == 'ElementalEnfeeble' or spell.english == 'Impact'
         or state.CastingMode.value == 'Proc' then
         return
