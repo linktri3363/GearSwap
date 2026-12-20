@@ -1,7 +1,7 @@
 near_porter = false
 
 -- LINKTRI (2026-10-20) SMN audit notes:
---   * Owned: full Beckoner's +3, Glyphic +3 and Convoker's sets (Convoker's +2 since 2026-11-04; Doublet/Horn/Bracers +3 since 2026-12-01). Every "Beckoner's +1" slot (not owned) was
+--   * Owned: full Beckoner's +3, Glyphic +3 and Convoker's sets (full Convoker's +3 since 2026-12-20). Every "Beckoner's +1" slot (not owned) was
 --     re-evaluated: kept as the +3 piece where that piece is right for the set, otherwise the best owned piece.
 --     Items replaced keep an "original:" comment.
 --   * Fixed sides to avoid "Failed to equip" mirror swaps:
