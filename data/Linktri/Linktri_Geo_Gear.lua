@@ -50,7 +50,7 @@ function user_job_setup()
     -- Auto Magic Burst mode: off by default, must be manually enabled per fight.
     -- Safeguards: will not fire if PetDT weapon set is active.
     -- Toggle: //gs c automg or ^F7
-    state.AutoMBMode = M(false, 'Auto MB Mode')
+    state.AutoMBMode = M(true, 'Auto MB Mode')
 
     -- Additional local binds
     send_command('bind ^` gs c cycle ElementalMode')
@@ -1162,7 +1162,7 @@ end
 -- Auto Magic Burst: equips MagicBurst or ResistantMagicBurst set when a skillchain
 -- window is active and AutoMBMode is enabled.
 -- Safeguards:
---   1. state.AutoMBMode must be manually enabled (defaults to false)
+--   1. state.AutoMBMode must be on (on by default since 2026-12-20; Ctrl+F7 toggles)
 --   2. Will not fire when PetDT weapon set is active (protects luopan)
 -- Window stays open after a burst, to allow multiple bursts.
 -- LINKTRI 2026-10-19: renamed from job_post_midcast. The old name replaced GEO.lua's job_post_midcast, which is
