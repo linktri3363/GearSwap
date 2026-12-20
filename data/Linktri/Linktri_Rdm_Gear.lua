@@ -1252,7 +1252,7 @@ function user_job_post_midcast(spell, spellMap, eventArgs)
         or state.CastingMode.value == 'Proc' then
         return
     end
-    if not is_sc_window_open(spell.target and spell.target.id) then return end
+    if not is_sc_window_open(spell.target and spell.target.id, spell.element) then return end
 
     local resistant = state.CastingMode.value == 'Resistant'
     windower.add_to_chat(121, '[GearSwap] MB window open - equipping '..(resistant and 'ResistantMagicBurst' or 'MagicBurst')..' for: '..spell.english)

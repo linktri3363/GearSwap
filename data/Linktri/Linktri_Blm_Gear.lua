@@ -11,7 +11,7 @@
 -- their pets, and only for the monster that was skillchained. Spell skillchains (category 4) and pet abilities
 -- (category 13) now count too. Previously any weapon-skill skillchain seen nearby counted.
 --   original: SC_MESSAGES = S{196, 288-302} on category 3 only, no actor or target check
-SC_WINDOW_DURATION = 8
+SC_WINDOW_DURATION = 9  -- seconds after a 2-step skillchain; 1s less per extra step (see Linktri-MBWindow.lua)
 include('Linktri-MBWindow.lua')
 
 -- Magic burst message IDs on spell finish (category 4)
@@ -1250,7 +1250,7 @@ function user_job_post_midcast(spell, spellMap, eventArgs)
     if spell.action_type == 'Magic' then
 
         -- Auto Magic Burst detection (skillchain window open)
-        if spell.skill == 'Elemental Magic' and state.AutoMBMode.value and is_sc_window_open(spell.target and spell.target.id) then
+        if spell.skill == 'Elemental Magic' and state.AutoMBMode.value and is_sc_window_open(spell.target and spell.target.id, spell.element) then
             if state.CastingMode.value == 'Resistant' then
                 windower.add_to_chat(121, '[GearSwap] MB window open - equipping ResistantMagicBurst for: '..spell.english)
                 equip(sets.ResistantMagicBurst)

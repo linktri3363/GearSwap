@@ -15,7 +15,7 @@ near_porter = false  -- Track if we're near Porter Moogle
 -- Skillchain / Magic Burst window (shared with BLM and SCH): Linktri-MBWindow.lua
 -- LINKTRI (2026-10-20): windows open only for skillchains made by you, your party/alliance (trusts included) or
 -- their pets, and only for the monster that was skillchained. Previously any skillchain seen nearby counted.
-SC_WINDOW_DURATION = 8  -- Skillchain window duration in seconds
+SC_WINDOW_DURATION = 9  -- seconds after a 2-step skillchain; 1s less per extra step (see Linktri-MBWindow.lua)
 include('Linktri-MBWindow.lua')
 include('Linktri-DivineVeil.lua') -- LINKTRI: shared party-ailment detection for /WHM Divine Seal
 
@@ -1164,7 +1164,7 @@ end
 -- Safeguards:
 --   1. state.AutoMBMode must be manually enabled (defaults to false)
 --   2. Will not fire when PetDT weapon set is active (protects luopan)
--- Window stays open for full SC_WINDOW_DURATION (8s) to allow multiple bursts.
+-- Window stays open after a burst, to allow multiple bursts.
 -- LINKTRI 2026-10-19: renamed from job_post_midcast. The old name replaced GEO.lua's job_post_midcast, which is
 -- what equips sets.midcast.Geomancy.Indi (Solstice/Bagua Pants duration) and locks Blaze of Glory gear.
 -- Sel runs user_job_post_midcast right after GEO.lua's version, so both now apply.
@@ -1177,7 +1177,7 @@ function user_job_post_midcast(spell, spellMap, eventArgs)
     end
     if spell.skill == 'Elemental Magic'
         and state.AutoMBMode.value
-        and is_sc_window_open(spell.target and spell.target.id)
+        and is_sc_window_open(spell.target and spell.target.id, spell.element)
         and state.Weapons.value ~= 'PetDT' then
         if state.CastingMode.value == 'Resistant' then
             windower.add_to_chat(121, '[AutoMB] SC window active - equipping ResistantMagicBurst for: '..spell.english)

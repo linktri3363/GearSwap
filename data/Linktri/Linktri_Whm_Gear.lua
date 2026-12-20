@@ -1787,7 +1787,7 @@ function user_job_post_midcast(spell, spellMap, eventArgs)
     local divine = LINKTRI_DIVINE_NUKES:contains(spell.english)
     local elemental = spell.skill == 'Elemental Magic' and spellMap ~= 'ElementalEnfeeble' and spell.english ~= 'Impact'
     if (divine or elemental) and not eventArgs.handled and state.AutoMBMode.value
-        and is_sc_window_open(spell.target and spell.target.id) then
+        and is_sc_window_open(spell.target and spell.target.id, spell.element) then
         local name = (state.CastingMode.value == 'Resistant' and 'Resistant' or '')..(divine and 'DivineMagicBurst' or 'MagicBurst')
         windower.add_to_chat(121, '[GearSwap] MB window open - equipping '..name..' for: '..spell.english)
         equip(sets[name])

@@ -16,7 +16,7 @@
 -- LINKTRI (2026-10-20): windows open only for skillchains made by you, your party/alliance (trusts included) or
 -- their pets, and only for the monster that was skillchained.
 -------------------------------------------------------------------------------------------------------------------
-SC_WINDOW_DURATION = 10  -- Skillchain window lasts ~10 seconds
+SC_WINDOW_DURATION = 9  -- seconds after a 2-step skillchain; 1s less per extra step (see Linktri-MBWindow.lua)
 include('Linktri-MBWindow.lua')
 
 local near_porter = false  -- Track Porter Moogle proximity state
@@ -145,7 +145,7 @@ function user_job_post_midcast(spell, spellMap, eventArgs)
         and state.CastingMode.value ~= 'Proc' and state.CastingMode.value ~= 'OccultAcumen'
     if not is_nuke then return end
 
-    if state.AutoMBMode.value and is_sc_window_open(spell.target and spell.target.id) then
+    if state.AutoMBMode.value and is_sc_window_open(spell.target and spell.target.id, spell.element) then
         local helix = spellMap == 'Helix'
         if state.CastingMode.value == 'Resistant' then
             windower.add_to_chat(121, '[GearSwap] Auto-MB: SC Window Active - Equipping Resistant '..(helix and 'Helix ' or '')..'MB set for: '..spell.english)
