@@ -1175,7 +1175,9 @@ function user_job_post_midcast(spell, spellMap, eventArgs)
         and (buffactive['Refresh'] or buffactive['Ballad']) and item_available('Raetic Rod +1') then
         equip({main="Raetic Rod +1"})
     end
-    if spell.skill == 'Elemental Magic'
+    -- Not for Burn/Choke/Shock..., Impact, Proc or Occult Acumen (same rule as BLM and SCH)
+    if spell.skill == 'Elemental Magic' and spellMap ~= 'ElementalEnfeeble' and spell.english ~= 'Impact'
+        and state.CastingMode.value ~= 'Proc' and state.CastingMode.value ~= 'OccultAcumen'
         and state.AutoMBMode.value
         and is_sc_window_open(spell.target and spell.target.id, spell.element)
         and state.Weapons.value ~= 'PetDT' then

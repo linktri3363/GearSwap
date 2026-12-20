@@ -21,6 +21,10 @@
 --     SkillchainsPlus. This is checked when the cast STARTS; the burst itself is decided when the spell lands.
 --     Helixes (+2s) and slow trust weapon skills add their usual extra time.
 --   * its end: another weapon skill with skillchain properties on that monster closes it (BG-Wiki: Magic Burst).
+--     Your own bursts never close it: every nuke that fits in the window gets burst gear.
+--   * early casts: if the skillchain lands while you're already casting a matching nuke on that monster, the spell's
+--     gear is chosen again mid-cast, so it bursts in burst gear. If a weapon skill ends the window mid-cast, the
+--     normal nuke gear comes back the same way.
 -------------------------------------------------------------------------------------------------------------------
 
 SC_WINDOW_DURATION = SC_WINDOW_DURATION or 9
@@ -130,6 +134,26 @@ local function starts_new_chain(act, action)
     return ids ~= nil and ids[act.param] == true
 end
 
+-- The nuke you're casting on this monster right now, if any
+local function nuke_in_progress(target_id, actor_id)
+    if not (state and state.AutoMBMode and state.AutoMBMode.value) then return end
+    if player and actor_id == player.id then return end   -- your own action just finished, so nothing is being cast
+    local casting, spell, started = midaction()
+    if not casting or not spell or spell.action_type ~= 'Magic' then return end
+    if spell.skill ~= 'Elemental Magic' and spell.skill ~= 'Divine Magic' then return end
+    if not spell.target or spell.target.id ~= target_id then return end
+    if type(started) == 'number' and os.time() - started > 20 then return end   -- leftover entry, not a real cast
+    return spell
+end
+
+-- Run the whole midcast gear choice again for a spell that's still being cast, so every normal rule still applies
+-- (casting mode, weapon locks, waist choice, F10 defense).
+local function redo_midcast_gear(spell)
+    if gearswap.gearswap_disabled then return end
+    gearswap.refresh_globals(true)
+    gearswap.equip_sets(function() midcast(spell) end, nil)
+end
+
 function check_skillchain(act)
     if not act or not MB_SC_CATEGORIES[act.category] or not act.targets then return end
     local now = os.clock()
@@ -145,6 +169,8 @@ function check_skillchain(act)
         if found or ended then
             party_ids = party_ids or mb_party_ids()
             if party_ids[act.actor_id] then
+                local nuke = nuke_in_progress(target.id, act.actor_id)
+                local could_burst = nuke and is_sc_window_open(target.id, nuke.element)
                 if ended then
                     MB_WINDOWS[target.id] = nil
                 else
@@ -162,6 +188,9 @@ function check_skillchain(act)
                     local mob = windower.ffxi.get_mob_by_id(target.id)
                     windower.add_to_chat(121, '[GearSwap] SKILLCHAIN'..(name and ': '..name or '')..' on '..((mob and mob.name) or 'target')..
                         ' - BURST '..(name and table.concat(MB_SC_ELEMENTS[name], '/') or 'any element')..' ('..length..'s)')
+                end
+                if nuke and is_sc_window_open(target.id, nuke.element) ~= could_burst then
+                    redo_midcast_gear(nuke)
                 end
             end
         end
@@ -191,7 +220,7 @@ function is_sc_window_open(target_id, element)
     return open
 end
 
--- Close the window on one monster (e.g. after a confirmed burst), or all of them when no id is given.
+-- Close the window on one monster, or all of them when no id is given.
 function mb_window_close(target_id)
     if target_id then
         MB_WINDOWS[target_id] = nil

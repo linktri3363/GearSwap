@@ -22,15 +22,15 @@ include('Linktri-MBWindow.lua')
 -- 274/275 = Magic Burst + HP/MP drained
 local MB_MESSAGES = S{252, 265, 268, 269, 271, 272, 274, 275}
 
--- Category 4: spell finish - your own confirmed magic burst closes that monster's window (single-burst behavior)
+-- Category 4: spell finish - say so when one of your spells bursts.
+-- LINKTRI (2026-12-20): the window stays open afterwards, so every nuke that fits in it gets burst gear.
+--   original: mb_window_close(target.id) after the first confirmed burst (single-burst behavior)
 windower.raw_register_event('action', function(act)
     if act.category == 4 and act.actor_id == windower.ffxi.get_player().id then
         for _, target in ipairs(act.targets) do
             for _, action in ipairs(target.actions) do
                 if MB_MESSAGES:contains(action.message) then
                     windower.add_to_chat(121, '[GearSwap] Magic Burst confirmed')
-                    mb_window_close(target.id)
-                    SCWindowOpen = false
                 end
             end
         end
@@ -1250,7 +1250,10 @@ function user_job_post_midcast(spell, spellMap, eventArgs)
     if spell.action_type == 'Magic' then
 
         -- Auto Magic Burst detection (skillchain window open)
-        if spell.skill == 'Elemental Magic' and state.AutoMBMode.value and is_sc_window_open(spell.target and spell.target.id, spell.element) then
+        -- Not for Burn/Choke/Shock..., Impact, Proc or Occult Acumen (same rule as SCH)
+        if spell.skill == 'Elemental Magic' and spellMap ~= 'ElementalEnfeeble' and spell.english ~= 'Impact'
+            and state.CastingMode.value ~= 'Proc' and state.CastingMode.value ~= 'OccultAcumen'
+            and state.AutoMBMode.value and is_sc_window_open(spell.target and spell.target.id, spell.element) then
             if state.CastingMode.value == 'Resistant' then
                 windower.add_to_chat(121, '[GearSwap] MB window open - equipping ResistantMagicBurst for: '..spell.english)
                 equip(sets.ResistantMagicBurst)
