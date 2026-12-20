@@ -47,7 +47,7 @@ function user_job_setup()
     autoindi = "Haste"
     autogeo = "Frailty"
     
-    -- Auto Magic Burst mode: off by default, must be manually enabled per fight.
+    -- Auto Magic Burst mode: on by default (2026-12-20), like the other mage jobs.
     -- Safeguards: will not fire if PetDT weapon set is active.
     -- Toggle: //gs c automg or ^F7
     state.AutoMBMode = M(true, 'Auto MB Mode')
