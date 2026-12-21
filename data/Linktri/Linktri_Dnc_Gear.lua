@@ -768,7 +768,7 @@ function init_gear_sets()
         ring1 = { name="Murky Ring", augments={'Path: A',}}, -- DT-10%
         ring2 = "Vengeful Ring",               -- MEva+9
         back = "Null Shawl",                   -- MEva+50, DA+7%, STP+7
-        waist = "Null Belt",                   -- MEva+30
+        waist = "Carrier's Sash",              -- elemental resistance +15 to every element (LINKTRI 2026-12-20: was Null Belt, MEva+30)
         legs = "Malignance Tights",            -- MEva+150, DT-7%, STP+10, Haste+9%
         feet = "Nyame Sollerets"               -- MEva+150, DT-7%
     }
