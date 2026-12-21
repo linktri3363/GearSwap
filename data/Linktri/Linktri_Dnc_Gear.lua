@@ -430,7 +430,7 @@ function init_gear_sets()
 
     -- LINKTRI 2026-12-20: fixed Ruthless Stroke set for MEVA hybrid mode (equipped in place of the set above while
     -- HybridMode is MEVA). Full Nyame keeps WSD+Attack on the hit and gives DT-38% / Magic Evasion+674;
-    -- Murky Ring + Staunch Tathlum take DT to 51%. Moonshade/Macu. earrings, Etoile, WSD cape and Sailfi stay.
+    -- Murky Ring + Staunch Tathlum take DT to 51%. Moonshade/Macu. earrings, Etoile and WSD cape stay; Carrier's Sash for elemental resistance.
     -- At 2750+ TP, ear1 becomes Sherida (Moonshade's TP Bonus would be wasted), same as the normal max-TP swap.
     sets.precast.WS["Ruthless Stroke"].MEVA = {
         ammo = "Staunch Tathlum +1",            -- DT-3%, resist all status +11
@@ -443,7 +443,7 @@ function init_gear_sets()
         ring1 = { name="Murky Ring", augments={'Path: A',}}, -- DT-10%
         ring2 = "Gere Ring",
         back = gear.wsd_jse_back,               -- WSD+10%, DEX+30
-        waist = "Sailfi Belt +1",
+        waist = "Carrier's Sash",              -- elemental resistance +15 to every element (LINKTRI 2026-12-20: was Sailfi Belt +1)
         legs = "Nyame Flanchard",               -- DT-8%, MEva+150, WSD+11%
         feet = "Nyame Sollerets"                -- DT-7%, MEva+150
     }
