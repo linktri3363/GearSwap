@@ -118,7 +118,7 @@ end)
 -- Setup vars that are user-dependent.  Can override this function in a sidecar file.
 function user_job_setup()
     state.OffenseMode:options("Normal", "SomeAcc", "Acc", "FullAcc", "Fodder")
-    state.HybridMode:options("Normal", "DTLite", "DTFull", "MEVA", "Aminon")  -- LINKTRI 2026-12-20: added MEVA
+    state.HybridMode:options("Normal", "DTLite", "DTFull", "MEVA", "MDB", "Aminon")  -- LINKTRI 2026-12-20: added MEVA, MDB
     state.WeaponskillMode:options("Match", "Normal", "SomeAcc", "Acc", "FullAcc", "Fodder", "Proc")
     state.IdleMode:options("Normal", "Sphere")
     state.PhysicalDefenseMode:options("PDT")
@@ -891,6 +891,28 @@ function init_gear_sets()
     sets.engaged.MEVA.FullAcc = sets.engaged.MEVA.SomeAcc
     sets.engaged.MEVA.Fodder = sets.engaged.MEVA
 
+    -- LINKTRI 2026-12-20: MDB hybrid mode (Ctrl+F9 cycle), Linktri's Gleti's MDB engaged set.
+    -- MDB+56, Magic Evasion ~559 (+15 every element from Carrier's Sash), PDT 63% / MDT 41%.
+    sets.engaged.MDB = {
+        ammo = "Coiste Bodhar",
+        head = "Null Masque",                  -- DT-10%, MDB+8
+        neck = "Etoile Gorget +2",
+        ear1 = "Sherida Earring",
+        ear2 = "Alabaster Earring",            -- DT-5%
+        body = "Gleti's Cuirass",              -- PDT-9%, MDB+15
+        hands = "Macu. Bangles +3",            -- DT-11%, MDB+6
+        ring1 = { name="Murky Ring", augments={'Path: A',}}, -- DT-10% (kept on ring1 like the rest of the file)
+        ring2 = "Moonlight Ring",              -- DT-5%
+        back = "Null Shawl",                   -- Magic Evasion+50
+        waist = "Carrier's Sash",              -- elemental resistance +15
+        legs = "Gleti's Breeches",             -- PDT-8%, MDB+14
+        feet = "Gleti's Boots",                -- PDT-5%, MDB+13
+    }
+    sets.engaged.MDB.SomeAcc = sets.engaged.MDB
+    sets.engaged.MDB.Acc = sets.engaged.MDB
+    sets.engaged.MDB.FullAcc = sets.engaged.MDB
+    sets.engaged.MDB.Fodder = sets.engaged.MDB
+
     -- AMINON SORTIE MODE: Optimized for 4.9 yalm unengaged WS spam with Regal Gloves
     sets.engaged.Aminon = {
         ammo = "Staunch Tathlum +1",        -- DT -3%
@@ -1196,7 +1218,7 @@ function extra_user_post_precast(spell, spellMap, eventArgs)
         equip(meva_set)
         return
     end
-    if spell.type == 'WeaponSkill' and (state.HybridMode.value == 'DTFull' or state.HybridMode.value == 'MEVA') then
+    if spell.type == 'WeaponSkill' and (state.HybridMode.value == 'DTFull' or state.HybridMode.value == 'MEVA' or state.HybridMode.value == 'MDB') then
         ws_dt_cap()
     end
 end
