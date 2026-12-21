@@ -128,6 +128,7 @@ function init_gear_sets()
 		-- original: head=Nyame Helm, feet=Nyame Sollerets (owned; Mezail +3 Atk+71/WSD+12, Gleti's Boots R30 Atk+70/PDL+5 for a 4-hit WS)
 	sets.precast.WS['Stardiver'].SomeAcc = set_combine(sets.precast.WS['Stardiver'], {})
 	sets.precast.WS['Stardiver'].Acc = set_combine(sets.precast.WS['Stardiver'], {neck="Null Loop"})
+	sets.precast.WS['Stardiver'].FullAcc = set_combine(sets.precast.WS['Stardiver'].Acc, {waist="Null Belt"})  -- LINKTRI 2026-12-21: was missing (FullAcc fell back to no accuracy)
 	sets.precast.WS['Stardiver'].Fodder = set_combine(sets.precast.WS['Stardiver'], {})
 
 	-- Drakesbane - Crit-based WS
@@ -141,11 +142,18 @@ function init_gear_sets()
 		-- Hjarrandi kept over Gleti's Cuirass R30: crit +13% vs +8%, and crit rate is what Drakesbane scales on
 	sets.precast.WS['Drakesbane'].SomeAcc = set_combine(sets.precast.WS['Drakesbane'], {})
 	sets.precast.WS['Drakesbane'].Acc = set_combine(sets.precast.WS['Drakesbane'], {neck="Null Loop"})
+	sets.precast.WS['Drakesbane'].FullAcc = set_combine(sets.precast.WS['Drakesbane'].Acc, {waist="Null Belt"})  -- LINKTRI 2026-12-21: was missing
 	sets.precast.WS['Drakesbane'].Fodder = set_combine(sets.precast.WS['Drakesbane'], {})
 
 	-- Camlann's Torment - Single hit WS, pure WSD
 	sets.precast.WS["Camlann's Torment"] = set_combine(sets.precast.WS, {
 		back="Updraft Mantle"}) -- single hit: Attack+20 back over Null Shawl's DA; original also ear2="Ishvara Earring" (Pel. Earring +1 stays ear2; Ishvara is the ear1 max-TP swap)
+	
+	-- LINKTRI 2026-12-21: accuracy variants (Camlann's had none, so Acc/FullAcc used the no-accuracy set)
+	sets.precast.WS["Camlann's Torment"].SomeAcc = set_combine(sets.precast.WS["Camlann's Torment"], {})
+	sets.precast.WS["Camlann's Torment"].Acc = set_combine(sets.precast.WS["Camlann's Torment"], {neck="Null Loop"})
+	sets.precast.WS["Camlann's Torment"].FullAcc = set_combine(sets.precast.WS["Camlann's Torment"].Acc, {waist="Null Belt"})
+	sets.precast.WS["Camlann's Torment"].Fodder = set_combine(sets.precast.WS["Camlann's Torment"], {})
 	
 	-- Impulse Drive - 2-hit WS
 	-- Impulse Drive: Shining One adds crit rate based on TP spent (plus Impulse Drive damage +40%),
@@ -153,6 +161,7 @@ function init_gear_sets()
 	sets.precast.WS['Impulse Drive'] = set_combine(sets.precast.WS['Drakesbane'], {})
 	sets.precast.WS['Impulse Drive'].SomeAcc = set_combine(sets.precast.WS['Drakesbane'].SomeAcc, {})
 	sets.precast.WS['Impulse Drive'].Acc = set_combine(sets.precast.WS['Drakesbane'].Acc, {})
+	sets.precast.WS['Impulse Drive'].FullAcc = set_combine(sets.precast.WS['Drakesbane'].FullAcc, {})  -- LINKTRI 2026-12-21: was missing
 	sets.precast.WS['Impulse Drive'].Fodder = set_combine(sets.precast.WS['Drakesbane'].Fodder, {})
 
 	-- Savage Blade for Naegling
@@ -161,6 +170,12 @@ function init_gear_sets()
 		waist={ name="Sailfi Belt +1", augments={'Path: A',}}})
 
 	
+	-- LINKTRI 2026-12-21: accuracy variants (Savage Blade had none)
+	sets.precast.WS['Savage Blade'].SomeAcc = set_combine(sets.precast.WS['Savage Blade'], {})
+	sets.precast.WS['Savage Blade'].Acc = set_combine(sets.precast.WS['Savage Blade'], {neck="Null Loop"})
+	sets.precast.WS['Savage Blade'].FullAcc = set_combine(sets.precast.WS['Savage Blade'].Acc, {waist="Null Belt"})
+	sets.precast.WS['Savage Blade'].Fodder = set_combine(sets.precast.WS['Savage Blade'], {})
+
 	-- Sets to return to when not performing an action.
 	
 	-- Resting sets
@@ -169,22 +184,22 @@ function init_gear_sets()
 	-- Idle sets - Updated with Nyame, Murky Ring, Alabaster Earring
 	sets.idle = {ammo="Staunch Tathlum +1",
 		head="Null Masque",neck="Bathy Choker +1",ear1={ name="Alabaster Earring", augments={'Path: A',}},ear2={ name="Odnowa Earring +1", augments={'Path: A',}},
-		body="Adamantite Armor",hands="Gleti's Gauntlets",ring1="Defending Ring",ring2="Shneddick Ring +1",
+		body="Adamantite Armor",hands="Gleti's Gauntlets",ring1="Chirich Ring +1",ring2={ name="Murky Ring", augments={'Path: A',}},
 		back="Null Shawl",waist="Null Belt",legs="Gleti's Breeches",feet="Gleti's Boots"}
-		-- LINKTRI 2026-12-21: Adamantite + Gleti's regain idle. DT: Adamantite 20, Null Masque 10, Defending 10, Alabaster 5,
+		-- LINKTRI 2026-12-21: Adamantite + Gleti's regain idle. DT: Adamantite 20, Null Masque 10, Murky 10, Alabaster 5,
 		-- Telopanos Grip 4 (weapon set), Staunch 3 = 52%; Odnowa MDT-2 keeps magic at 50% on Naegling (no grip). Gleti's adds PDT-20 (physical 74%).
-		-- Regain: Null Masque 2 + Gleti's hands 2 / legs 3 / feet 2 = 9 TP per tick. Regen: Bathy 3 + Null Belt 3 + Null Masque 3.
-		-- Defending (ring1) instead of Murky: same DT-10%, and Murky's DRG side is ring2, which would push out Shneddick (movement speed).
+		-- Regain: Null Masque 2 + Gleti's hands 2 / legs 3 / feet 2 = 9 TP per tick. Regen: Bathy 3 + Null Belt 3 + Null Masque 3 + Chirich 2.
+		-- Murky (ring2) replaces Defending + Shneddick: Sel puts sets.Kiting (Shneddick) on automatically while you move idle; Alt+F10 locks it on.
 		-- previous: neck=Loricate Torque +1, body=Nyame Mail (Path B), hands=Pel. Vambraces +3, legs=Pelt. Cuissots +3, feet=Pelt. Schyn. +3
 		
 	sets.idle.Refresh = {ammo="Staunch Tathlum +1",
 		head="Null Masque",neck="Bathy Choker +1",ear1={ name="Alabaster Earring", augments={'Path: A',}},ear2={ name="Odnowa Earring +1", augments={'Path: A',}},
-		body="Adamantite Armor",hands="Gleti's Gauntlets",ring1="Defending Ring",ring2="Shneddick Ring +1",
+		body="Adamantite Armor",hands="Gleti's Gauntlets",ring1="Chirich Ring +1",ring2={ name="Murky Ring", augments={'Path: A',}},
 		back="Null Shawl",waist="Null Belt",legs="Gleti's Breeches",feet="Gleti's Boots"}
-		-- LINKTRI 2026-12-21: Adamantite + Gleti's regain idle. DT: Adamantite 20, Null Masque 10, Defending 10, Alabaster 5,
+		-- LINKTRI 2026-12-21: Adamantite + Gleti's regain idle. DT: Adamantite 20, Null Masque 10, Murky 10, Alabaster 5,
 		-- Telopanos Grip 4 (weapon set), Staunch 3 = 52%; Odnowa MDT-2 keeps magic at 50% on Naegling (no grip). Gleti's adds PDT-20 (physical 74%).
-		-- Regain: Null Masque 2 + Gleti's hands 2 / legs 3 / feet 2 = 9 TP per tick. Regen: Bathy 3 + Null Belt 3 + Null Masque 3.
-		-- Defending (ring1) instead of Murky: same DT-10%, and Murky's DRG side is ring2, which would push out Shneddick (movement speed).
+		-- Regain: Null Masque 2 + Gleti's hands 2 / legs 3 / feet 2 = 9 TP per tick. Regen: Bathy 3 + Null Belt 3 + Null Masque 3 + Chirich 2.
+		-- Murky (ring2) replaces Defending + Shneddick: Sel puts sets.Kiting (Shneddick) on automatically while you move idle; Alt+F10 locks it on.
 		-- previous: neck=Loricate Torque +1, body=Nyame Mail (Path B), hands=Pel. Vambraces +3, legs=Pelt. Cuissots +3, feet=Pelt. Schyn. +3
 
 	-- Twilight Helm/Mail are not owned; these sets fall back to the idle/defense gear until you get them
@@ -280,13 +295,14 @@ function init_gear_sets()
 		body={ name="Gleti's Cuirass", augments={'Path: A',}},hands={ name="Gleti's Gauntlets", augments={'Path: A',}},ring1="Chirich Ring +1",ring2="Chirich Ring +1",
 		back="Null Shawl",waist={ name="Sailfi Belt +1", augments={'Path: A',}},legs={ name="Gleti's Breeches", augments={'Path: A',}},feet={ name="Gleti's Boots", augments={'Path: A',}}}
 	sets.engaged.Acc = {ammo={ name="Coiste Bodhar", augments={'Path: A',}},
-		head={ name="Gleti's Mask", augments={'Path: A',}},neck="Shulmanu Collar",ear1="Mache Earring +1",ear2="Telos Earring",
+		head={ name="Gleti's Mask", augments={'Path: A',}},neck="Null Loop",ear1="Mache Earring +1",ear2="Telos Earring",
 		body={ name="Gleti's Cuirass", augments={'Path: A',}},hands={ name="Gleti's Gauntlets", augments={'Path: A',}},ring1="Chirich Ring +1",ring2="Chirich Ring +1",
 		back="Null Shawl",waist={ name="Sailfi Belt +1", augments={'Path: A',}},legs={ name="Gleti's Breeches", augments={'Path: A',}},feet={ name="Gleti's Boots", augments={'Path: A',}}}
     sets.engaged.FullAcc = {ammo={ name="Coiste Bodhar", augments={'Path: A',}},
-		head={ name="Gleti's Mask", augments={'Path: A',}},neck="Shulmanu Collar",ear1="Mache Earring +1",ear2="Telos Earring",
+		head={ name="Gleti's Mask", augments={'Path: A',}},neck="Null Loop",ear1="Mache Earring +1",ear2="Telos Earring",
 		body={ name="Gleti's Cuirass", augments={'Path: A',}},hands={ name="Gleti's Gauntlets", augments={'Path: A',}},ring1="Chirich Ring +1",ring2="Chirich Ring +1",
-		back="Null Shawl",waist={ name="Sailfi Belt +1", augments={'Path: A',}},legs={ name="Gleti's Breeches", augments={'Path: A',}},feet={ name="Gleti's Boots", augments={'Path: A',}}}
+		back="Null Shawl",waist="Null Belt",legs={ name="Gleti's Breeches", augments={'Path: A',}},feet={ name="Gleti's Boots", augments={'Path: A',}}}
+	-- LINKTRI 2026-12-21: Acc/FullAcc neck Null Loop (Acc+50, DT-5%, was Shulmanu Collar Acc+20); FullAcc waist Null Belt (Acc+30, was Sailfi Belt +1)
     sets.engaged.Fodder = {ammo={ name="Coiste Bodhar", augments={'Path: A',}},
 		head={ name="Gleti's Mask", augments={'Path: A',}},neck="Anu Torque",ear1="Sherida Earring",ear2="Telos Earring",
 		body={ name="Gleti's Cuirass", augments={'Path: A',}},hands={ name="Gleti's Gauntlets", augments={'Path: A',}},ring1="Chirich Ring +1",ring2="Chirich Ring +1",
@@ -307,8 +323,8 @@ function init_gear_sets()
 		body="Hjarrandi Breast.",hands="Pel. Vambraces +3",ring1="Defending Ring",ring2="Chirich Ring +1",
 		back="Null Shawl",waist={ name="Sailfi Belt +1", augments={'Path: A',}},legs="Pelt. Cuissots +3",feet="Pelt. Schyn. +3"}
     sets.engaged.SomeAcc.PDT = set_combine(sets.engaged.PDT, {})
-	sets.engaged.Acc.PDT = set_combine(sets.engaged.PDT, {neck="Shulmanu Collar"})
-    sets.engaged.FullAcc.PDT = set_combine(sets.engaged.PDT, {neck="Shulmanu Collar"})
+	sets.engaged.Acc.PDT = set_combine(sets.engaged.PDT, {neck="Null Loop"})  -- LINKTRI 2026-12-21: was Shulmanu Collar (Null Loop Acc+50 and DT-5%)
+    sets.engaged.FullAcc.PDT = set_combine(sets.engaged.PDT, {neck="Null Loop",waist="Null Belt"})  -- LINKTRI 2026-12-21: was neck Shulmanu Collar only
     sets.engaged.Fodder.PDT = set_combine(sets.engaged.PDT, {})
 	
     sets.engaged.AM.PDT = {}
