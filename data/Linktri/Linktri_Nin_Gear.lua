@@ -82,7 +82,7 @@ function init_gear_sets()
     }
 
     -- Precast sets to enhance JAs
-    -- LINKTRI MODIFICATION 2026-06-27: Full Mochizuki +3 and Hachiya +1 sets confirmed owned.
+    -- LINKTRI MODIFICATION 2026-06-27: Full Mochizuki +3 and Hachiya +1 sets confirmed owned (Tekko/Hakama/Kyahan now +2, 2026-12-21).
     -- Mijin Gakure: Mochi. Hakama +3 20x bonus enhances Mijin Gakure effect.
     sets.precast.JA["Mijin Gakure"] = {legs = "Mochi. Hakama +3"} --main="Nagi" if obtained
     sets.precast.JA["Futae"] = {hands = "Hattori Tekko +3"}
@@ -157,7 +157,7 @@ function init_gear_sets()
         ring1 = "Lebeche Ring",
         ring2 = "Kishar Ring",
         legs = "Rawhide Trousers",
-        feet = "Hachi. Kyahan +1"
+        feet = "Hachiya Kyahan +2"          -- LINKTRI 2026-12-21: was Hachi. Kyahan +1
     }
 
     -- LINKTRI: Mochi. Chainmail +3 ("Utsusemi" spellcasting time -14%) must be worn at PRECAST to shorten the cast.
@@ -620,7 +620,7 @@ function init_gear_sets()
     -- LINKTRI: Hachi. Kyahan +1 only gives movement speed dusk to dawn; NIN.lua uses sets.DuskKiting at night.
     --   original: sets.Kiting = {feet = "Hachi. Kyahan +1"}, sets.DuskKiting = {}
     sets.Kiting = {ring2 = "Shneddick Ring +1"}
-    sets.DuskKiting = {feet = "Hachi. Kyahan +1"}
+    sets.DuskKiting = {feet = "Hachiya Kyahan +2"}  -- LINKTRI 2026-12-21: was Hachi. Kyahan +1
     sets.DuskIdle = {}
     sets.DayIdle = {}
     sets.NightIdle = {}
