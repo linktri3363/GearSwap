@@ -165,23 +165,27 @@ function init_gear_sets()
 	
 	-- Resting sets
 	sets.resting = {}
-
+	-- Idle sets - Adamantite Armor + Gleti's regain (2026-12-21)
 	-- Idle sets - Updated with Nyame, Murky Ring, Alabaster Earring
 	sets.idle = {ammo="Staunch Tathlum +1",
-		head="Null Masque",neck={ name="Loricate Torque +1", augments={'Path: A',}},ear1={ name="Alabaster Earring", augments={'Path: A',}},ear2={ name="Odnowa Earring +1", augments={'Path: A',}},
-		body={ name="Nyame Mail", augments={'Path: B',}},hands="Pel. Vambraces +3",ring1="Defending Ring",ring2="Shneddick Ring +1",
-		back="Null Shawl",waist="Null Belt",legs="Pelt. Cuissots +3",feet="Pelt. Schyn. +3"}
-		-- DT-75% (cap is 50%): Null Masque 10, Loricate 6, Alabaster 5, Nyame Mail 9, Vambraces 11, Defending 10, Cuissots 13, Schyn. 11
-		-- Peltast's +3 hands/legs/feet are DT11/13/11 vs Nyame 7/8/7; the extra DT frees ring2 for Shneddick (movement speed, replaces Carmine Cuisses' role)
-		-- original: head=Nyame Helm, hands/legs/feet=Nyame (owned), ring2=Murky Ring (owned), ear2="Ethereal Earring", back="Moonlight Cape", waist="Flume Belt +1", legs="Carmine Cuisses +1" (not owned)
+		head="Null Masque",neck="Bathy Choker +1",ear1={ name="Alabaster Earring", augments={'Path: A',}},ear2={ name="Odnowa Earring +1", augments={'Path: A',}},
+		body="Adamantite Armor",hands="Gleti's Gauntlets",ring1="Defending Ring",ring2="Shneddick Ring +1",
+		back="Null Shawl",waist="Null Belt",legs="Gleti's Breeches",feet="Gleti's Boots"}
+		-- LINKTRI 2026-12-21: Adamantite + Gleti's regain idle. DT: Adamantite 20, Null Masque 10, Defending 10, Alabaster 5,
+		-- Telopanos Grip 4 (weapon set), Staunch 3 = 52%; Odnowa MDT-2 keeps magic at 50% on Naegling (no grip). Gleti's adds PDT-20 (physical 74%).
+		-- Regain: Null Masque 2 + Gleti's hands 2 / legs 3 / feet 2 = 9 TP per tick. Regen: Bathy 3 + Null Belt 3 + Null Masque 3.
+		-- Defending (ring1) instead of Murky: same DT-10%, and Murky's DRG side is ring2, which would push out Shneddick (movement speed).
+		-- previous: neck=Loricate Torque +1, body=Nyame Mail (Path B), hands=Pel. Vambraces +3, legs=Pelt. Cuissots +3, feet=Pelt. Schyn. +3
 		
 	sets.idle.Refresh = {ammo="Staunch Tathlum +1",
-		head="Null Masque",neck={ name="Loricate Torque +1", augments={'Path: A',}},ear1={ name="Alabaster Earring", augments={'Path: A',}},ear2={ name="Odnowa Earring +1", augments={'Path: A',}},
-		body={ name="Nyame Mail", augments={'Path: B',}},hands="Pel. Vambraces +3",ring1="Defending Ring",ring2="Shneddick Ring +1",
-		back="Null Shawl",waist="Null Belt",legs="Pelt. Cuissots +3",feet="Pelt. Schyn. +3"}
-		-- DT-75% (cap is 50%): Null Masque 10, Loricate 6, Alabaster 5, Nyame Mail 9, Vambraces 11, Defending 10, Cuissots 13, Schyn. 11
-		-- Peltast's +3 hands/legs/feet are DT11/13/11 vs Nyame 7/8/7; the extra DT frees ring2 for Shneddick (movement speed, replaces Carmine Cuisses' role)
-		-- original: head=Nyame Helm, hands/legs/feet=Nyame (owned), ring2=Murky Ring (owned), ear2="Ethereal Earring", back="Moonlight Cape", waist="Flume Belt +1", legs="Carmine Cuisses +1" (not owned)
+		head="Null Masque",neck="Bathy Choker +1",ear1={ name="Alabaster Earring", augments={'Path: A',}},ear2={ name="Odnowa Earring +1", augments={'Path: A',}},
+		body="Adamantite Armor",hands="Gleti's Gauntlets",ring1="Defending Ring",ring2="Shneddick Ring +1",
+		back="Null Shawl",waist="Null Belt",legs="Gleti's Breeches",feet="Gleti's Boots"}
+		-- LINKTRI 2026-12-21: Adamantite + Gleti's regain idle. DT: Adamantite 20, Null Masque 10, Defending 10, Alabaster 5,
+		-- Telopanos Grip 4 (weapon set), Staunch 3 = 52%; Odnowa MDT-2 keeps magic at 50% on Naegling (no grip). Gleti's adds PDT-20 (physical 74%).
+		-- Regain: Null Masque 2 + Gleti's hands 2 / legs 3 / feet 2 = 9 TP per tick. Regen: Bathy 3 + Null Belt 3 + Null Masque 3.
+		-- Defending (ring1) instead of Murky: same DT-10%, and Murky's DRG side is ring2, which would push out Shneddick (movement speed).
+		-- previous: neck=Loricate Torque +1, body=Nyame Mail (Path B), hands=Pel. Vambraces +3, legs=Pelt. Cuissots +3, feet=Pelt. Schyn. +3
 
 	-- Twilight Helm/Mail are not owned; these sets fall back to the idle/defense gear until you get them
 	-- LINKTRI: Weakness set commented out (2026-10-17). Without it, Sel uses your normal idle set while weakened.
