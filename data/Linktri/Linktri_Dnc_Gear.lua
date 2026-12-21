@@ -428,6 +428,26 @@ function init_gear_sets()
         feet = "Nyame Sollerets"
     }
 
+    -- LINKTRI 2026-12-20: fixed Ruthless Stroke set for MEVA hybrid mode (equipped in place of the set above while
+    -- HybridMode is MEVA). Full Nyame keeps WSD+Attack on the hit and gives DT-38% / Magic Evasion+674;
+    -- Murky Ring + Staunch Tathlum take DT to 51%. Moonshade/Macu. earrings, Etoile, WSD cape and Sailfi stay.
+    -- At 2750+ TP, ear1 becomes Sherida (Moonshade's TP Bonus would be wasted), same as the normal max-TP swap.
+    sets.precast.WS["Ruthless Stroke"].MEVA = {
+        ammo = "Staunch Tathlum +1",            -- DT-3%, resist all status +11
+        head = "Nyame Helm",                    -- DT-7%, MEva+123, WSD (R25 B)
+        neck = "Etoile Gorget +2",
+        ear1 = "Moonshade Earring",
+        ear2 = "Macu. Earring +1",
+        body = "Nyame Mail",                    -- DT-9%, MEva+139
+        hands = "Nyame Gauntlets",              -- DT-7%, MEva+112
+        ring1 = { name="Murky Ring", augments={'Path: A',}}, -- DT-10%
+        ring2 = "Gere Ring",
+        back = gear.wsd_jse_back,               -- WSD+10%, DEX+30
+        waist = "Sailfi Belt +1",
+        legs = "Nyame Flanchard",               -- DT-8%, MEva+150, WSD+11%
+        feet = "Nyame Sollerets"                -- DT-7%, MEva+150
+    }
+
     sets.precast.WS["Rudra's Storm"].SomeAcc = set_combine(sets.precast.WS["Rudra's Storm"], {
         ear2 = "Macu. Earring +1"
     })
@@ -1168,6 +1188,14 @@ function ws_dt_cap()
 end
 
 function extra_user_post_precast(spell, spellMap, eventArgs)
+    if spell.type == 'WeaponSkill' and state.HybridMode.value == 'MEVA'
+            and sets.precast.WS[spell.english] and rawget(sets.precast.WS[spell.english], 'MEVA') then
+        -- LINKTRI 2026-12-20: weapon skills with a fixed MEVA set use it as-is (Ruthless Stroke)
+        local meva_set = sets.precast.WS[spell.english].MEVA
+        if player.tp >= 2750 then meva_set = set_combine(meva_set, {ear1 = "Sherida Earring"}) end
+        equip(meva_set)
+        return
+    end
     if spell.type == 'WeaponSkill' and (state.HybridMode.value == 'DTFull' or state.HybridMode.value == 'MEVA') then
         ws_dt_cap()
     end
