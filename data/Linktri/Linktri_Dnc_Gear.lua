@@ -118,7 +118,7 @@ end)
 -- Setup vars that are user-dependent.  Can override this function in a sidecar file.
 function user_job_setup()
     state.OffenseMode:options("Normal", "SomeAcc", "Acc", "FullAcc", "Fodder")
-    state.HybridMode:options("Normal", "DTLite", "DTFull", "Aminon")
+    state.HybridMode:options("Normal", "DTLite", "DTFull", "MEVA", "Aminon")  -- LINKTRI 2026-12-20: added MEVA
     state.WeaponskillMode:options("Match", "Normal", "SomeAcc", "Acc", "FullAcc", "Fodder", "Proc")
     state.IdleMode:options("Normal", "Sphere")
     state.PhysicalDefenseMode:options("PDT")
@@ -862,6 +862,15 @@ function init_gear_sets()
 
     sets.engaged.DTFull.Fodder = set_combine(sets.engaged.DTFull, {})
 
+    -- LINKTRI 2026-12-20: MEVA hybrid mode (Ctrl+F9 cycle). Engaged in the MEVA set (DT-53% + MDT-3%, Magic Evasion ~769,
+    -- STP ~48, Haste 26%) while weapon skills, steps and waltzes keep their own sets (F12 would put MEVA on those too).
+    -- Weapon skills still get topped up to DT 50% by the DTFull weapon skill DT cap below.
+    sets.engaged.MEVA = set_combine(sets.defense.MEVA, {})
+    sets.engaged.MEVA.SomeAcc = set_combine(sets.engaged.MEVA, {neck = "Null Loop"})   -- Acc+50, DT-5% (was Loricate DT-6%): DT 52%
+    sets.engaged.MEVA.Acc = sets.engaged.MEVA.SomeAcc
+    sets.engaged.MEVA.FullAcc = sets.engaged.MEVA.SomeAcc
+    sets.engaged.MEVA.Fodder = sets.engaged.MEVA
+
     -- AMINON SORTIE MODE: Optimized for 4.9 yalm unengaged WS spam with Regal Gloves
     sets.engaged.Aminon = {
         ammo = "Staunch Tathlum +1",        -- DT -3%
@@ -1159,7 +1168,7 @@ function ws_dt_cap()
 end
 
 function extra_user_post_precast(spell, spellMap, eventArgs)
-    if spell.type == 'WeaponSkill' and state.HybridMode.value == 'DTFull' then
+    if spell.type == 'WeaponSkill' and (state.HybridMode.value == 'DTFull' or state.HybridMode.value == 'MEVA') then
         ws_dt_cap()
     end
 end
