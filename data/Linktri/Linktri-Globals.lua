@@ -319,6 +319,10 @@ include('Linktri-SmartTarget.lua')
 -- Does nothing until //eb gs install puts EB2-GearSwap.lua in GearSwap\libs. Comment out to roll back.
 if gearswap.pathsearch({'EB2-GearSwap.lua'}) then include('EB2-GearSwap.lua') end
 
+-- LINKTRI 2026-12-22: Crucible gear A/B tester (GearSwap part). Does nothing until you start a test in the
+-- Crucible addon (//cru). Never swaps weapons, never acts while a defense mode is on. Comment out to roll back.
+if gearswap.pathsearch({'Crucible-GearSwap.lua'}) then include('Crucible-GearSwap.lua') end
+
 -- LINKTRI 2026-12-01: in-game GearLint. Warns in chat a few seconds after a job loads if a set has a piece
 -- GearSwap would skip (typo, wrong job, wrong slot). //gs c gearlint, //gs c gearlint owned. Comment out to roll back.
 include('Linktri-GearLint.lua')
