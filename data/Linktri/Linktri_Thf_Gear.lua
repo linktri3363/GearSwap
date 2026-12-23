@@ -663,7 +663,7 @@ sets.weapons.RedProcStaff = {main = "Cobra Staff"}
         ring2 = "Epona's Ring", -- DA+5%, TA+3%
         back = "Null Shawl", -- DA+7%, STP+7, Acc+50; original: gear.da_jse_back (Toutatis STP/PDT, kept in DT sets)
         waist = "Reiki Yotai", -- DW+7, Acc+10, Atk+10
-        legs = {name = "Samnuha Tights", augments = {"STR+8", "DEX+9", '"Dbl.Atk."+3', '"Triple Atk."+2'}}, -- TA+2%, DA+3%
+        legs = "Duty Flanchard", -- DT-6%, DA+6%, Subtle Blow+6, Haste+6% (LINKTRI 2026-12-23: was Samnuha Tights, DA+3% TA+2%)
         feet = "Plun. Poulaines +4" -- TA+5%, TA dmg+11
     } -- TA+36%, DA+14%, Crit dmg+6% - Optimized for max multi-attack
 
@@ -680,7 +680,7 @@ sets.weapons.RedProcStaff = {main = "Cobra Staff"}
         ring2 = "Chirich Ring +1", -- STP+6, Acc+10, Subtle Blow+10
         back = "Null Shawl", -- DA+7%, STP+7, Acc+50; original: gear.da_jse_back (Toutatis STP/PDT, kept in DT sets)
         waist = "Reiki Yotai", -- DW+7, Acc+10
-        legs = {name = "Samnuha Tights", augments = {"STR+8", "DEX+9", '"Dbl.Atk."+3', '"Triple Atk."+2'}}, -- TA+2%, DA+3%
+        legs = "Duty Flanchard", -- DT-6%, DA+6%, Subtle Blow+6, Haste+6% (LINKTRI 2026-12-23: was Samnuha Tights, DA+3% TA+2%)
         feet = "Plun. Poulaines +4" -- TA+5%, TA dmg+11
     } -- STP+24 total, TA+28%, DA+17% - Excellent for TP generation with Subtle Blow+20
 
@@ -745,7 +745,7 @@ sets.weapons.RedProcStaff = {main = "Cobra Staff"}
         ring2 = "Epona's Ring", -- DA+5%, TA+3%
         back = "Null Shawl", -- DA+7%, STP+7, Acc+50; original: gear.da_jse_back (Toutatis STP/PDT, kept in DT sets)
         waist = {name = "Sailfi Belt +1", augments = {"Path: A"}}, -- Haste+10%
-        legs = {name = "Samnuha Tights", augments = {"STR+8", "DEX+9", '"Dbl.Atk."+3', '"Triple Atk."+2'}}, -- TA+2%, DA+3%
+        legs = "Duty Flanchard", -- DT-6%, DA+6%, Subtle Blow+6, Haste+6% (LINKTRI 2026-12-23: was Samnuha Tights, DA+3% TA+2%)
         feet = "Plun. Poulaines +4" -- TA+5%, TA dmg+11
     } -- TA+36%, DA+31%, Phys dmg limit+10% - Maximum offense for easy content
 
@@ -859,7 +859,7 @@ sets.weapons.RedProcStaff = {main = "Cobra Staff"}
         ring2 = "Epona's Ring",
         back = "Null Shawl", -- DA+7%, STP+7, Acc+50; original: gear.da_jse_back (Toutatis STP/PDT, kept in DT sets)
         waist = "Reiki Yotai", -- DW+7; LINKTRI 2026-12-01: was "Sailfi Belt +1" (Vajra + Gleti's Knife still dual wields)
-        legs = "Samnuha Tights",
+        legs = "Duty Flanchard", -- DT-6%, DA+6%, Subtle Blow+6, Haste+6% (LINKTRI 2026-12-23: was Samnuha Tights, DA+3% TA+2%)
         feet = "Plun. Poulaines +4"
     }
 
@@ -875,7 +875,7 @@ sets.weapons.RedProcStaff = {main = "Cobra Staff"}
         ring2 = "Chirich Ring +1", -- STP+6
         back = "Null Shawl", -- DA+7%, STP+7, Acc+50; original: gear.da_jse_back (Toutatis STP/PDT, kept in DT sets)
         waist = "Reiki Yotai", -- DW+7; LINKTRI 2026-12-01: was "Sailfi Belt +1" (Vajra + Gleti's Knife still dual wields)
-        legs = "Samnuha Tights",
+        legs = "Duty Flanchard", -- DT-6%, DA+6%, Subtle Blow+6, Haste+6% (LINKTRI 2026-12-23: was Samnuha Tights, DA+3% TA+2%)
         feet = "Plun. Poulaines +4"
     }
 
@@ -891,7 +891,7 @@ sets.weapons.RedProcStaff = {main = "Cobra Staff"}
         ring2 = "Epona's Ring",
         back = "Null Shawl", -- DA+7%, STP+7, Acc+50; original: gear.da_jse_back (Toutatis STP/PDT, kept in DT sets)
         waist = "Reiki Yotai", -- DW+7; LINKTRI 2026-12-01: was "Sailfi Belt +1" (Vajra + Gleti's Knife still dual wields)
-        legs = "Samnuha Tights",
+        legs = "Duty Flanchard", -- DT-6%, DA+6%, Subtle Blow+6, Haste+6% (LINKTRI 2026-12-23: was Samnuha Tights, DA+3% TA+2%)
         feet = "Malignance Boots"
     }
 

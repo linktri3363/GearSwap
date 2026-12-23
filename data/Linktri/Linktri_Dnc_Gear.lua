@@ -791,7 +791,7 @@ function init_gear_sets()
         ring2 = "Chirich Ring +1",             -- STP+4
         back = gear.stp_jse_back,              -- DT-5%, STP+10
         waist = "Sailfi Belt +1",
-        legs = "Malignance Tights",            -- Haste+9%, STP+10, DT-7% (LINKTRI: Horos WSD+12% does nothing at TP time; Saber Dance overlay still swaps Horos Tights +4 in)
+        legs = "Duty Flanchard",               -- DT-6%, DA+6%, Subtle Blow+6, Haste+6% (LINKTRI 2026-12-23: was Malignance Tights, DT-7% STP+10)
         feet = "Macu. Toe Sh. +3"              -- DT-10%, STP+12, Haste+5%
     }
 
@@ -809,7 +809,7 @@ function init_gear_sets()
         ring2 = "Chirich Ring +1",             -- STP+4
         back = gear.stp_jse_back,              -- DT-5%, STP+10
         waist = "Sailfi Belt +1",
-        legs = "Malignance Tights",            -- DT-7%, STP+10, Haste+9%
+        legs = "Duty Flanchard",               -- DT-6%, DA+6%, Subtle Blow+6, Haste+6% (LINKTRI 2026-12-23: was Malignance Tights, DT-7% STP+10)
         feet = "Macu. Toe Sh. +3"              -- DT-10%, STP+12, Haste+5%
     }
 
@@ -828,7 +828,7 @@ function init_gear_sets()
         ring2 = "Defending Ring",              -- DT-10%
         back = gear.stp_jse_back,              -- DT-5%, STP+10
         waist = "Sailfi Belt +1",
-        legs = "Malignance Tights",            -- DT-7%, STP+10, Haste+9%
+        legs = "Duty Flanchard",               -- DT-6%, DA+6%, Subtle Blow+6, Haste+6% (LINKTRI 2026-12-23: was Malignance Tights, DT-7% STP+10)
         feet = "Macu. Toe Sh. +3"              -- DT-10%, STP+12, Haste+5%
     }
 
@@ -1124,7 +1124,7 @@ local WS_DT_VALUES = {
     ["Nyame Helm"]={7,0,0}, ["Nyame Mail"]={9,0,0}, ["Nyame Gauntlets"]={7,0,0},
     ["Nyame Flanchard"]={8,0,0}, ["Nyame Sollerets"]={7,0,0},
     ["Gleti's Mask"]={0,6,0}, ["Gleti's Cuirass"]={0,9,0}, ["Gleti's Gauntlets"]={0,7,0},
-    ["Gleti's Breeches"]={0,8,0}, ["Gleti's Boots"]={0,5,0}, ["Horos Casaque +4"]={0,6,0}, ["Duty Cyclas"]={7,0,0},
+    ["Gleti's Breeches"]={0,8,0}, ["Gleti's Boots"]={0,5,0}, ["Horos Casaque +4"]={0,6,0}, ["Duty Cyclas"]={7,0,0}, ["Duty Flanchard"]={6,0,0},
     ["Macu. Casaque +3"]={14,0,0}, ["Macu. Bangles +3"]={11,0,0}, ["Maculele Bangles +3"]={11,0,0},
     ["Macu. Toe Sh. +3"]={10,0,0},
     ["Malignance Chapeau"]={6,0,0}, ["Malignance Tabard"]={9,0,0}, ["Malignance Gloves"]={5,0,0},
