@@ -785,7 +785,7 @@ function init_gear_sets()
         neck = "Etoile Gorget +2",
         ear1 = "Sherida Earring",              -- STP+5, DA+5%
         ear2 = "Macu. Earring +1",             -- Acc+15, STP+5, PDL+8% (LINKTRI 2026-12-16: was Telos Earring)
-        body = "Horos Casaque +4",             -- PDT-6%, Haste+4%, TA+4%, Attack+96
+        body = "Duty Cyclas",                  -- DT-7%, DA+7%, Subtle Blow+7, Haste+4%, Acc+46 (LINKTRI 2026-12-23: was Horos Casaque +4, PDT-6% TA+4%)
         hands = "Malignance Gloves",           -- DT-5%, STP+12, Haste+4%
         ring1 = "Chirich Ring +1",             -- STP+4
         ring2 = "Chirich Ring +1",             -- STP+4
@@ -803,7 +803,7 @@ function init_gear_sets()
         neck = "Etoile Gorget +2",
         ear1 = "Sherida Earring",              -- STP+5, DA+5%
         ear2 = "Alabaster Earring",            -- DT-5%, Haste+5% (LINKTRI: keeps DTLite defensively distinct now that Normal shares Malignance Tights; Acc variants still override to Macu. Earring +1)
-        body = "Horos Casaque +4",             -- PDT-6%, Haste+4%, TA+4%, Attack+96
+        body = "Duty Cyclas",                  -- DT-7%, DA+7%, Subtle Blow+7, Haste+4%, Acc+46 (LINKTRI 2026-12-23: was Horos Casaque +4, PDT-6% TA+4%)
         hands = "Malignance Gloves",           -- DT-5%, STP+12, Haste+4%
         ring1 = "Chirich Ring +1",             -- STP+4
         ring2 = "Chirich Ring +1",             -- STP+4
@@ -822,7 +822,7 @@ function init_gear_sets()
         neck = "Null Loop",                    -- DT-5%, Acc+50/MAcc+50 (LINKTRI: was Loricate Torque +1)
         ear1 = "Sherida Earring",              -- STP+5, DA+5%
         ear2 = "Macu. Earring +1",             -- Acc+15, STP+5, PDL+8% (LINKTRI 2026-12-16: was Telos Earring; DT unchanged, still capped)
-        body = "Horos Casaque +4",             -- PDT-6%, Haste+4%, TA+4%
+        body = "Duty Cyclas",                  -- DT-7%, DA+7%, Subtle Blow+7, Haste+4%, Acc+46 (LINKTRI 2026-12-23: was Horos Casaque +4, PDT-6% TA+4%)
         hands = "Malignance Gloves",           -- DT-5%, STP+12, Haste+4%
         ring1 = "Chirich Ring +1",             -- STP+4 (LINKTRI: sides swapped so Defending stays ring2)
         ring2 = "Defending Ring",              -- DT-10%
@@ -1124,7 +1124,7 @@ local WS_DT_VALUES = {
     ["Nyame Helm"]={7,0,0}, ["Nyame Mail"]={9,0,0}, ["Nyame Gauntlets"]={7,0,0},
     ["Nyame Flanchard"]={8,0,0}, ["Nyame Sollerets"]={7,0,0},
     ["Gleti's Mask"]={0,6,0}, ["Gleti's Cuirass"]={0,9,0}, ["Gleti's Gauntlets"]={0,7,0},
-    ["Gleti's Breeches"]={0,8,0}, ["Gleti's Boots"]={0,5,0}, ["Horos Casaque +4"]={0,6,0},
+    ["Gleti's Breeches"]={0,8,0}, ["Gleti's Boots"]={0,5,0}, ["Horos Casaque +4"]={0,6,0}, ["Duty Cyclas"]={7,0,0},
     ["Macu. Casaque +3"]={14,0,0}, ["Macu. Bangles +3"]={11,0,0}, ["Maculele Bangles +3"]={11,0,0},
     ["Macu. Toe Sh. +3"]={10,0,0},
     ["Malignance Chapeau"]={6,0,0}, ["Malignance Tabard"]={9,0,0}, ["Malignance Gloves"]={5,0,0},
