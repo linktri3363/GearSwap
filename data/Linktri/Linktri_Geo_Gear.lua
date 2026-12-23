@@ -896,10 +896,10 @@ function init_gear_sets()
     -- Engaged sets
     --------------------------------------
 
-    -- LINKTRI 2026-12-23: melee rebuild around Onca Suit (Double Attack+10%, Haste+16%, DT-10%, Acc+124; blocks the legs slot).
-    --   Gear haste: Azimuth Hood 6 + Onca 16 + Alabaster 5 + Azimuth Gloves 3 + Azimuth Gaiters 3 = 33 (cap 25)
-    --   DT: Hood 12 + Azimuth Gloves 12 + Azimuth Gaiters 11 + Onca 10 + Alabaster 5 + Null Loop 5 = 55% (capped)
-    --   so ring1 Murky is free for Hetairoi Ring (Triple Attack+2%). Multi-attack: Onca DA10 + Null Shawl DA7 + Hetairoi TA2.
+    -- LINKTRI 2026-12-23: melee rebuild (no Onca Suit, keeps the legs slot).
+    --   Gear haste: Azimuth Hood 6 + Alabaster 5 + Telchine Braconi 5 + Nyame Mail 3 + Azimuth Gloves 3 + Azimuth Gaiters 3 = 25 (capped)
+    --   DT: Hood 12 + Azimuth Gloves 12 + Azimuth Gaiters 11 + Nyame Mail 9 + Alabaster 5 + Null Loop 5 = 54% (capped)
+    --   so ring1 Murky is free for Hetairoi Ring (Triple Attack+2%). Multi-attack: Null Shawl DA7 + Telchine DA3 + Hetairoi TA2.
     -- previous: ammo none, body Azimuth Coat +3, hands Geo. Mitaines +4, ring1 Murky Ring, legs Azimuth Tights +3
     sets.engaged = {
         ammo="Amar Cluster",          -- Acc+10, Counter+2 (slot was empty)
@@ -907,13 +907,13 @@ function init_gear_sets()
         neck="Null Loop",
         ear1="Alabaster Earring",
         ear2="Telos Earring",
-        body="Onca Suit",
+        body={ name="Nyame Mail", augments={'Path: B',}},
         hands="Azimuth Gloves +3",
         ring1="Hetairoi Ring",
         ring2="Chirich Ring +1",
         back="Null Shawl", -- LINKTRI 2026-11-08: Acc+50, DA+7%, Store TP+7; original: "Nantosuelta's Cape"
         waist="Null Belt",
-        legs=empty,                   -- Onca Suit covers the legs slot
+        legs={ name="Telchine Braconi", augments={'Mag. Acc.+15','"Conserve MP"+5','Enh. Mag. eff. dur. +10',}},  -- Double Attack+3%, Haste+5%
         feet="Azimuth Gaiters +3"
     }
         
