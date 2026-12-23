@@ -898,3 +898,138 @@ function select_default_macro_book()
         set_macro_page(1, 13)
     end
 end
+
+-------------------------------------------------------------------------------------------------------------------
+-- LINKTRI 2026-12-22: Ninjutsu tier cascade + ninja tool auto-pull
+--   * One macro per spell line: macro the top tier (e.g. /ma "Utsusemi: San" <me>, /ma "Katon: San" <t>).
+--     If that tier isn't learned or is on recast, the next tier down that is ready is cast instead (San -> Ni -> Ichi).
+--   * If the ninja tool isn't in inventory, it is pulled from Satchel, Sack or Case and the spell is recast.
+--     Universal tools (Shikanofuda / Chonofuda / Inoshishinofuda) are pulled first on NIN main,
+--     then the spell-specific tool (Shihei, Uchitake, ...). Toolbags are still handled by Sel afterward.
+--   //gs c ninpull on|off toggles the auto-pull (default on).
+-------------------------------------------------------------------------------------------------------------------
+nin_tool_pull = true
+local nin_tool_bags = { {id = 5, api = 'satchel'}, {id = 6, api = 'sack'}, {id = 7, api = 'case'} }
+local nin_tier_order = { ': San', ': Ni', ': Ichi' }
+local nin_last_pull = {}
+
+-- Names from the given tier downward, e.g. "Katon: San" -> {"Katon: San","Katon: Ni","Katon: Ichi"}
+local function nin_tier_list(name)
+    local base, tier = name:match('^(.-)(: %a+)$')
+    if not base then return nil end
+    local list, found = {}, false
+    for _, t in ipairs(nin_tier_order) do
+        if t == tier then found = true end
+        if found then list[#list + 1] = base .. t end
+    end
+    if found then return list end
+end
+
+local function nin_usable(name)
+    return res.spells:with('en', name) ~= nil and silent_can_use(name, '/ma')
+end
+
+local function nin_ready(name)
+    local sp = res.spells:with('en', name)
+    if not sp or not silent_can_use(name, '/ma') then return false end
+    return (windower.ffxi.get_spell_recasts()[sp.recast_id] or 0) <= (spell_latency or 30)
+end
+
+-- First lower tier (below the requested one) that passes test()
+local function nin_next_tier(spell, test)
+    local list = nin_tier_list(spell.english)
+    if not list then return nil end
+    for i = 2, #list do
+        if test(list[i]) then return list[i] end
+    end
+end
+
+local function nin_cast(name, target)
+    windower.chat.input('/ma "' .. name .. '" ' .. (target or '<t>'))
+end
+
+-- Pull one stack of a tool from Satchel/Sack/Case into inventory. Returns true if a move was sent.
+local function nin_pull_tool(item)
+    if not item or not item.id then return false end
+    local inv = windower.ffxi.get_items(0)
+    if inv and inv.count and inv.max and inv.count >= inv.max then
+        add_to_chat(123, 'Ninja tools: inventory is full, cannot pull ' .. item.en .. '.')
+        return false
+    end
+    for _, bag in ipairs(nin_tool_bags) do
+        local contents = windower.ffxi.get_items(bag.id)
+        if contents and contents.enabled ~= false then
+            local best_index, best_count = nil, 0
+            for index, entry in ipairs(contents) do
+                if type(entry) == 'table' and entry.id == item.id and entry.count > best_count and entry.status == 0 then
+                    best_index, best_count = index, entry.count
+                end
+            end
+            if best_index then
+                windower.ffxi.get_item(bag.id, best_index, best_count)
+                add_to_chat(217, 'Ninja tools: pulled ' .. best_count .. ' ' .. item.en .. ' from ' .. bag.api .. '.')
+                return true
+            end
+        end
+    end
+    return false
+end
+
+function user_job_filter_pretarget(spell, spellMap, eventArgs)
+    if spell.type ~= 'Ninjutsu' then return end
+    -- Requested tier on recast: cascade to the next ready tier.
+    if not nin_ready(spell.english) then
+        local nxt = nin_next_tier(spell, nin_ready)
+        if nxt then
+            eventArgs.cancel = true
+            nin_cast(nxt, spell.target.raw)
+        end
+    end
+end
+
+function user_job_filtered_action(spell, eventArgs)
+    if spell.type ~= 'Ninjutsu' then return end
+
+    -- Tier not learned / no access (e.g. San without job points): cascade down.
+    if not nin_usable(spell.english) then
+        local nxt = nin_next_tier(spell, nin_ready) or nin_next_tier(spell, nin_usable)
+        if nxt then
+            eventArgs.cancel = true
+            nin_cast(nxt, spell.target.raw)
+        end
+        return
+    end
+
+    if not nin_tool_pull then return end
+
+    -- Missing tool: pull it from Satchel/Sack/Case, then recast.
+    local specific = data.tools.tool_map[spell.english]
+    local universal = player.main_job == 'NIN' and data.tools.universal_tool_map[spell.english] or nil
+    local candidates = {}
+    if universal then candidates[#candidates + 1] = universal end
+    if specific then candidates[#candidates + 1] = specific end
+
+    for _, item in ipairs(candidates) do
+        local last = nin_last_pull[item.id]
+        if not (last and os.clock() - last < 5) then   -- don't loop if a pull just failed
+            if nin_pull_tool(item) then
+                nin_last_pull[item.id] = os.clock()
+                eventArgs.cancel = true
+                windower.chat.input:schedule(1.5, '/ma "' .. spell.english .. '" ' .. spell.target.raw)
+                return
+            end
+        end
+    end
+    -- Nothing found in the bags: fall through to Sel (toolbags, then "no tool" message).
+end
+
+function user_job_self_command(commandArgs, eventArgs)
+    if commandArgs[1] and commandArgs[1]:lower() == 'ninpull' then
+        local arg = commandArgs[2] and commandArgs[2]:lower()
+        if arg == 'on' then nin_tool_pull = true
+        elseif arg == 'off' then nin_tool_pull = false
+        else nin_tool_pull = not nin_tool_pull end
+        add_to_chat(217, 'Ninja tool auto-pull: ' .. (nin_tool_pull and 'ON' or 'OFF'))
+        eventArgs.handled = true
+    end
+end
