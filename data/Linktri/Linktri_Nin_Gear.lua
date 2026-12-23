@@ -903,7 +903,8 @@ end
 -- LINKTRI 2026-12-22: Ninjutsu tier cascade + ninja tool auto-pull
 --   * One macro per spell line: macro the top tier (e.g. /ma "Utsusemi: San" <me>, /ma "Katon: San" <t>).
 --     If that tier isn't learned or is on recast, the next tier down that is ready is cast instead (San -> Ni -> Ichi).
---   * If the ninja tool isn't in inventory, it is pulled from Satchel, Sack or Case and the spell is recast.
+--   * If the ninja tool isn't in inventory, it is pulled from Satchel, Sack or Case and the spell is recast the moment
+--     it lands in inventory (checked every 0.05s, no fixed delay).
 --     Universal tools (Shikanofuda / Chonofuda / Inoshishinofuda) are pulled first on NIN main,
 --     then the spell-specific tool (Shihei, Uchitake, ...). Toolbags are still handled by Sel afterward.
 --   //gs c ninpull on|off toggles the auto-pull (default on).
