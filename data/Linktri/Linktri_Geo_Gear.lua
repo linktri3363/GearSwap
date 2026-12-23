@@ -896,25 +896,26 @@ function init_gear_sets()
     -- Engaged sets
     --------------------------------------
 
-    -- LINKTRI 2026-12-23: melee rebuild (no Onca Suit, keeps the legs slot).
-    --   Gear haste: Azimuth Hood 6 + Alabaster 5 + Telchine Braconi 5 + Nyame Mail 3 + Azimuth Gloves 3 + Azimuth Gaiters 3 = 25 (capped)
-    --   DT: Hood 12 + Azimuth Gloves 12 + Azimuth Gaiters 11 + Nyame Mail 9 + Alabaster 5 + Null Loop 5 = 54% (capped)
-    --   so ring1 Murky is free for Hetairoi Ring (Triple Attack+2%). Multi-attack: Null Shawl DA7 + Telchine DA3 + Hetairoi TA2.
-    -- previous: ammo none, body Azimuth Coat +3, hands Geo. Mitaines +4, ring1 Murky Ring, legs Azimuth Tights +3
+    -- LINKTRI 2026-12-23: melee rebuild in Nyame R25 Path B (head/hands/legs/feet each Double Attack+4%, plus Attack+30).
+    --   Gear haste: Nyame Helm 6 + Flanchard 5 + Alabaster 5 + Mail 3 + Gauntlets 3 + Sollerets 3 = 25 (capped)
+    --   DT: Nyame Mail 9 + Flanchard 8 + Helm 7 + Gauntlets 7 + Sollerets 7 + Alabaster 5 + Null Loop 5 + Crepuscular Pebble 3 = 51% (capped)
+    --   Multi-attack: Nyame DA 16 + Null Shawl DA 7 = Double Attack+23%, Hetairoi Triple Attack+2%.
+    -- previous: ammo none, head Azimuth Hood +3, body Azimuth Coat +3, hands Geo. Mitaines +4, ring1 Murky Ring,
+    --           legs Azimuth Tights +3, feet Azimuth Gaiters +3
     sets.engaged = {
-        ammo="Amar Cluster",          -- Acc+10, Counter+2 (slot was empty)
-        head="Azimuth Hood +3",
+        ammo="Crepuscular Pebble",    -- DT-3%, PDL+3% (slot was empty)
+        head={ name="Nyame Helm", augments={'Path: B',}},
         neck="Null Loop",
         ear1="Alabaster Earring",
         ear2="Telos Earring",
         body={ name="Nyame Mail", augments={'Path: B',}},
-        hands="Azimuth Gloves +3",
+        hands={ name="Nyame Gauntlets", augments={'Path: B',}},
         ring1="Hetairoi Ring",
         ring2="Chirich Ring +1",
         back="Null Shawl", -- LINKTRI 2026-11-08: Acc+50, DA+7%, Store TP+7; original: "Nantosuelta's Cape"
         waist="Null Belt",
-        legs={ name="Telchine Braconi", augments={'Mag. Acc.+15','"Conserve MP"+5','Enh. Mag. eff. dur. +10',}},  -- Double Attack+3%, Haste+5%
-        feet="Azimuth Gaiters +3"
+        legs={ name="Nyame Flanchard", augments={'Path: B',}},
+        feet={ name="Nyame Sollerets", augments={'Path: B',}}
     }
         
     -- LINKTRI 2026-11-08: dual wield (/NIN or /DNC) now uses the same gear as the normal engaged set.
