@@ -975,6 +975,27 @@ local function nin_pull_tool(item)
     return false
 end
 
+-- Recast as soon as the pulled tool shows up in inventory (checks every 0.05s, gives up after 2s)
+local function nin_in_inventory(item_id)
+    local inv = windower.ffxi.get_items(0)
+    if not inv then return false end
+    for _, entry in ipairs(inv) do
+        if type(entry) == 'table' and entry.id == item_id and entry.count > 0 then return true end
+    end
+    return false
+end
+
+function nin_recast_when_arrived(item_id, spell_name, target, waited)
+    waited = waited or 0
+    if nin_in_inventory(item_id) then
+        windower.chat.input('/ma "' .. spell_name .. '" ' .. target)
+    elseif waited < 2 then
+        nin_recast_when_arrived:schedule(0.05, item_id, spell_name, target, waited + 0.05)
+    else
+        add_to_chat(123, 'Ninja tools: item did not arrive in inventory, recast manually.')
+    end
+end
+
 function user_job_filter_pretarget(spell, spellMap, eventArgs)
     if spell.type ~= 'Ninjutsu' then return end
     -- Requested tier on recast: cascade to the next ready tier.
@@ -1015,7 +1036,7 @@ function user_job_filtered_action(spell, eventArgs)
             if nin_pull_tool(item) then
                 nin_last_pull[item.id] = os.clock()
                 eventArgs.cancel = true
-                windower.chat.input:schedule(1.5, '/ma "' .. spell.english .. '" ' .. spell.target.raw)
+                nin_recast_when_arrived(item.id, spell.english, spell.target.raw)
                 return
             end
         end
