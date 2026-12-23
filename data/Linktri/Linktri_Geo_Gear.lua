@@ -27,7 +27,7 @@ function user_job_setup()
     state.PhysicalDefenseMode:options('PDT', 'NukeLock', 'GeoLock', 'PetPDT')
     state.MagicalDefenseMode:options('MDT', 'NukeLock')
     state.ResistDefenseMode:options('MEVA')
-    state.Weapons:options('None','Maxentius','DualWeapons','Daybreak','Bunzi','PetDT','Skill','Ngai')
+    state.Weapons:options('None','Maxentius','DualWeapons','Makhila','Daybreak','Bunzi','PetDT','Skill','Ngai')
 
     -- Custom Capes
     gear.nuke_jse_back = {name="Nantosuelta's Cape",augments={'Mag. Acc+20 /Mag. Dmg.+20','Mag. Acc.+10','Pet: "Regen"+10','Pet: "Regen"+5'}}
@@ -961,6 +961,9 @@ function init_gear_sets()
     sets.weapons.Maxentius = {main='Maxentius',sub='Genmei Shield'}
     -- original: sets.weapons.DualWeapons = { main={ name="Malevolence", augments={'INT+10','Mag. Acc.+10','"Mag.Atk.Bns."+10','"Fast Cast"+5',}}, sub={ name="Malevolence", augments={'INT+7','"Mag.Atk.Bns."+5','"Fast Cast"+3',}} }  (only one Malevolence owned)
     sets.weapons.DualWeapons = {main="Idris", sub={ name="Bunzi's Rod", augments={'Path: A',}}}
+    -- LINKTRI 2026-12-23: Trial of the Magians club (Makhila) with the Nmd. Moogle Rod offhand. Dual wield, so it
+    -- needs /NIN or /DNC. Base for a TP dual-weapon set later; for now it's for working the Makhila trials.
+    sets.weapons.Makhila = {main="Makhila", sub="Nmd. Moogle Rod"}
     sets.weapons.Daybreak = {main='Daybreak',sub='Ammurapi Shield'}
     sets.weapons.Bunzi = {
         main={ name="Bunzi's Rod", augments={'Path: A',}},
