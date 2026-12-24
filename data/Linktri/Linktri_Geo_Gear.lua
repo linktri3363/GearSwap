@@ -970,7 +970,7 @@ function init_gear_sets()
     sets.weapons.DualWeapons = {main="Idris", sub={ name="Bunzi's Rod", augments={'Path: A',}}}
     -- LINKTRI 2026-12-23: Trial of the Magians club (Makhila) with the Nmd. Moogle Rod offhand. Dual wield, so it
     -- needs /NIN or /DNC. Base for a TP dual-weapon set later; for now it's for working the Makhila trials.
-    sets.weapons.Makhila = {main="Makhila", sub="Nmd. Moogle Rod"}
+    sets.weapons.Makhila = {main="Makhila +1", sub="Nmd. Moogle Rod"}  -- LINKTRI 2026-12-23: was Makhila
     sets.weapons.Daybreak = {main='Daybreak',sub='Ammurapi Shield'}
     sets.weapons.Bunzi = {
         main={ name="Bunzi's Rod", augments={'Path: A',}},
