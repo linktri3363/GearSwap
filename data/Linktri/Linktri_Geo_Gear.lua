@@ -27,7 +27,7 @@ function user_job_setup()
     state.PhysicalDefenseMode:options('PDT', 'NukeLock', 'GeoLock', 'PetPDT')
     state.MagicalDefenseMode:options('MDT', 'NukeLock')
     state.ResistDefenseMode:options('MEVA')
-    state.Weapons:options('None','Maxentius','DualWeapons','Makhila','Daybreak','Bunzi','PetDT','Skill','Ngai')
+    state.Weapons:options('None','Maxentius','DualWeapons','Ukaldi','Daybreak','Bunzi','PetDT','Skill','Ngai')  -- LINKTRI 2026-12-25: Makhila set became Ukaldi
 
     -- Custom Capes
     gear.nuke_jse_back = {name="Nantosuelta's Cape",augments={'Mag. Acc+20 /Mag. Dmg.+20','Mag. Acc.+10','Pet: "Regen"+10','Pet: "Regen"+5'}}
@@ -219,6 +219,11 @@ function init_gear_sets()
         legs={ name="Nyame Flanchard", augments={'Path: B',}},
         feet={ name="Nyame Sollerets", augments={'Path: B',}}
     }
+
+    -- LINKTRI 2026-12-25: Black Halo (STR 30% / MND 70%, fTP rises with TP) uses the base WS set with Moonshade.
+    -- With Ukaldi's TP Bonus +1000, GEO.lua swaps Moonshade for Telos once effective TP passes 3200 (nothing left to gain).
+    sets.MaxTP = {ear2="Telos Earring"}
+    sets.MaxTP['Black Halo'] = {ear2="Telos Earring"}
 
     sets.precast.WS['Realmrazer'] = set_combine(sets.precast.WS.Physical, {
         neck="Light Gorget",
@@ -968,9 +973,10 @@ function init_gear_sets()
     sets.weapons.Maxentius = {main='Maxentius',sub='Genmei Shield'}
     -- original: sets.weapons.DualWeapons = { main={ name="Malevolence", augments={'INT+10','Mag. Acc.+10','"Mag.Atk.Bns."+10','"Fast Cast"+5',}}, sub={ name="Malevolence", augments={'INT+7','"Mag.Atk.Bns."+5','"Fast Cast"+3',}} }  (only one Malevolence owned)
     sets.weapons.DualWeapons = {main="Idris", sub={ name="Bunzi's Rod", augments={'Path: A',}}}
-    -- LINKTRI 2026-12-23: Trial of the Magians club (Makhila) with the Nmd. Moogle Rod offhand. Dual wield, so it
-    -- needs /NIN or /DNC. Base for a TP dual-weapon set later; for now it's for working the Makhila trials.
-    sets.weapons.Makhila = {main="Makhila +2", sub="Nmd. Moogle Rod"}  -- LINKTRI 2026-12-24: was Makhila +1 (originally Makhila)
+    -- LINKTRI 2026-12-25: Makhila trials finished, it's now Ukaldi (TP Bonus +1000, works from the offhand).
+    -- Maxentius stays in the main hand for its Black Halo damage +50% (main hand only). Dual wield: needs /NIN or /DNC.
+    -- previous: sets.weapons.Makhila = {main="Makhila +2", sub="Nmd. Moogle Rod"}
+    sets.weapons.Ukaldi = {main="Maxentius", sub="Ukaldi"}
     sets.weapons.Daybreak = {main='Daybreak',sub='Ammurapi Shield'}
     sets.weapons.Bunzi = {
         main={ name="Bunzi's Rod", augments={'Path: A',}},

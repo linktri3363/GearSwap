@@ -107,7 +107,7 @@ function init_gear_sets()
     sets.weapons.Mjollnir = {main = "Mjollnir", sub = "Sors Shield"} -- LINKTRI 2026-12-01: relic set (Randgrith)
     sets.weapons.Yagrush = {main = {name="Yagrush", augments={'Path: A',}}, sub = "Sors Shield"} -- LINKTRI 2026-12-01: mythic set (Mystic Boon)
     sets.weapons.LorgMor = {main = "Lorg Mor", sub = "Sors Shield"} -- LINKTRI 2026-12-01
-    sets.weapons.DualWeapons = {main = "Maxentius", sub={ name="Yagrush", augments={'Path: A',}}}
+    sets.weapons.DualWeapons = {main = "Maxentius", sub = "Ukaldi"} -- LINKTRI 2026-12-25: Ukaldi TP Bonus +1000 for Black Halo (was sub Yagrush Path A)
 
     sets.buff.Sublimation = {waist = "Embla Sash"}
     sets.buff.DTSublimation = {waist = "Embla Sash"}
