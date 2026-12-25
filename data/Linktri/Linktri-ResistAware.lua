@@ -142,6 +142,18 @@ windower.raw_register_event('action', function(act)
     end
 end)
 
+-- Show these settings in the SelGearSwapUI window (Global tab), when it's installed
+if sgui_register then
+    sgui_register{name = 'ResistAware', label = 'Resist-aware enfeebling', type = 'boolean',
+        get = function() return RA.on end,
+        set = function(v) RA.on = v and true or false; save_settings() end}
+    local counts = {}
+    for i = 1, 10 do counts[i] = tostring(i) end
+    sgui_register{name = 'ResistAfter', label = 'Resists before switching', type = 'list', options = counts,
+        get = function() return tostring(RA.after) end,
+        set = function(v) local n = tonumber(v); if n and n >= 1 and n <= 10 then RA.after = math.floor(n); save_settings() end end}
+end
+
 register_unhandled_command(function(cmd, ...)
     if not cmd or cmd:lower() ~= 'resist' then return false end
     local word = ((...) or ''):lower()
