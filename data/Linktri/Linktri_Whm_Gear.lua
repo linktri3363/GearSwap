@@ -1654,7 +1654,7 @@ function user_job_lockstyle()
     windower.chat.input("/lockstyleset 003")
 end
 
-autows_list = {["DualWeapons"] = "Realmrazer", ["MeleeWeapons"] = "Realmrazer"}
+autows_list = {["DualWeapons"] = "Black Halo", ["MeleeWeapons"] = "Realmrazer"}  -- LINKTRI 2026-12-25: DualWeapons (Maxentius + Ukaldi) uses Black Halo for the TP Bonus +1000 (was Realmrazer)
 
 -- LINKTRI: removed the custom sleep handler (user_job_buff_change). It set Weapons to MeleeWeapons and then
 -- forced it back to None after 6s (dropping DualWeapons). Sleep-proofing now uses Sel's WakeUpWeapons:
