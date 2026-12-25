@@ -339,3 +339,27 @@ include('Linktri-CapacityGuard.lua')
 -- LINKTRI 2026-12-11: Soultrapper 2000 mode (soul plate pictures). //gs c soultrap, Ctrl+Alt+T to snap.
 -- Comment out to roll back.
 include('Linktri-Soultrapper.lua')
+
+-- LINKTRI 2026-12-25: dual wield detection fix. Sel's set_dual_wield() reads your job traits 5 seconds after a job
+-- change or GearSwap reload; at a Nomad/Mog House job change the trait list can still be the old one, so GEO or WHM
+-- could end up in a DualWeapons set on a subjob that can't dual wield (or miss it on /NIN or /DNC). This version
+-- only trusts the Dual Wield trait when your jobs can actually have it (NIN, DNC, THF or BLU main; /NIN or /DNC sub),
+-- and re-checks a few times if the trait hasn't shown up yet. Then it re-runs Sel's weapon initialize as before.
+-- Rollback: delete this block.
+function set_dual_wield(attempt)
+    attempt = tonumber(attempt) or 0
+    local traits = T(windower.ffxi.get_abilities().job_traits or {})
+    local has_trait = traits:any(function(v) return gearswap.res.job_traits[v] and gearswap.res.job_traits[v].english == 'Dual Wield' end)
+    local p = windower.ffxi.get_player() or {}
+    local main_dw = data.jobs.dual_wield_jobs:contains(p.main_job or '')
+    local sub_dw = (p.sub_job == 'NIN' or p.sub_job == 'DNC')
+    local possible = main_dw or sub_dw
+    can_dual_wield = has_trait and possible
+
+    -- Trait list not updated yet after a subjob change to /NIN or /DNC: look again shortly.
+    if possible and not has_trait and attempt < 3 then
+        set_dual_wield:schedule(5, attempt + 1)
+    end
+
+    send_command('gs c weapons initialize')
+end
