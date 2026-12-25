@@ -835,6 +835,35 @@ end
 
 -- LINKTRI 2026-12-08: drop the Ctrl+Alt+B pouch bind on job change (chains any earlier user_job_unload).
 local linktri_prev_job_unload = user_job_unload
+-- LINKTRI 2026-12-25: one macro per roll. Pressing the same /ja "<roll>" <me> again while Double-Up Chance is up
+-- (from that roll) uses Double-Up instead of re-rolling. A different roll still rolls normally.
+local du_last_roll = nil
+
+local function roll_double_up(spell, eventArgs)
+    if spell.type ~= 'CorsairRoll' then return false end
+    if buffactive['Double-Up Chance'] and du_last_roll == spell.english then
+        eventArgs.cancel = true
+        windower.chat.input('/ja "Double-Up" <me>')
+        return true
+    end
+    return false
+end
+
+function user_job_filter_pretarget(spell, spellMap, eventArgs)
+    roll_double_up(spell, eventArgs)
+end
+
+-- GearSwap may filter a roll that's on recast before pretarget runs; catch it here too.
+function user_job_filtered_action(spell, eventArgs)
+    roll_double_up(spell, eventArgs)
+end
+
+function user_job_aftercast(spell, spellMap, eventArgs)
+    if spell.type == 'CorsairRoll' and not spell.interrupted then
+        du_last_roll = spell.english
+    end
+end
+
 function user_job_unload()
     send_command('unbind ^!b')
     if linktri_prev_job_unload then linktri_prev_job_unload() end
