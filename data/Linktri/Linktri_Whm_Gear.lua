@@ -10,7 +10,7 @@ function user_job_setup()
     state.PhysicalDefenseMode:options("PDT")
     state.MagicalDefenseMode:options("MDT")
     state.ResistDefenseMode:options("MEVA")
-    state.Weapons:options("None", "DualWeapons", "MeleeWeapons", "Mjollnir", "Yagrush", "LorgMor") -- LINKTRI 2026-12-01: + Mjollnir, Yagrush, LorgMor
+    state.Weapons:options("None", "DualWeapons", "DualYagrush", "MeleeWeapons", "Mjollnir", "Yagrush", "LorgMor") -- LINKTRI 2026-12-01: + Mjollnir, Yagrush, LorgMor; 2026-12-25: + DualYagrush
     state.WeaponskillMode:options("Normal", "Fodder")
 
     gear.obi_cure_waist = "Austerity Belt +1" -- Austerity Belt +1 needed Second walk surged 5m AH
@@ -107,7 +107,11 @@ function init_gear_sets()
     sets.weapons.Mjollnir = {main = "Mjollnir", sub = "Sors Shield"} -- LINKTRI 2026-12-01: relic set (Randgrith)
     sets.weapons.Yagrush = {main = {name="Yagrush", augments={'Path: A',}}, sub = "Sors Shield"} -- LINKTRI 2026-12-01: mythic set (Mystic Boon)
     sets.weapons.LorgMor = {main = "Lorg Mor", sub = "Sors Shield"} -- LINKTRI 2026-12-01
-    sets.weapons.DualWeapons = {main = "Maxentius", sub = "Ukaldi"} -- LINKTRI 2026-12-25: Ukaldi TP Bonus +1000 for Black Halo (was sub Yagrush Path A)
+    sets.weapons.DualWeapons = {main = "Maxentius", sub = "Ukaldi"} -- LINKTRI 2026-12-25: Ukaldi TP Bonus +1000 for Black Halo (was sub Yagrush Path A). Pure DPS dual wield.
+    -- LINKTRI 2026-12-25: DPS + healer dual wield ("Dual" in the name lets Sel skip it when you can't dual wield). Yagrush in the main hand keeps its AoE -na (status removals hit the
+    -- party, and the auto Divine Seal logic skips itself since Yagrush is in hand); Ukaldi's TP Bonus +1000 carries Black Halo.
+    -- Loses Maxentius's Black Halo +50%, but at the usual ~1000-1500 TP the +1000 TP Bonus is worth more (fTP 3.0 -> 7.25 at 1000).
+    sets.weapons.DualYagrush = {main = {name="Yagrush", augments={'Path: A',}}, sub = "Ukaldi"}
 
     sets.buff.Sublimation = {waist = "Embla Sash"}
     sets.buff.DTSublimation = {waist = "Embla Sash"}
@@ -1654,7 +1658,7 @@ function user_job_lockstyle()
     windower.chat.input("/lockstyleset 003")
 end
 
-autows_list = {["DualWeapons"] = "Black Halo", ["MeleeWeapons"] = "Realmrazer"}  -- LINKTRI 2026-12-25: DualWeapons (Maxentius + Ukaldi) uses Black Halo for the TP Bonus +1000 (was Realmrazer)
+autows_list = {["DualWeapons"] = "Black Halo", ["DualYagrush"] = "Black Halo", ["MeleeWeapons"] = "Realmrazer"}  -- LINKTRI 2026-12-25: DualWeapons (Maxentius + Ukaldi) uses Black Halo for the TP Bonus +1000 (was Realmrazer)
 
 -- LINKTRI: removed the custom sleep handler (user_job_buff_change). It set Weapons to MeleeWeapons and then
 -- forced it back to None after 6s (dropping DualWeapons). Sleep-proofing now uses Sel's WakeUpWeapons:
