@@ -28,9 +28,9 @@ function init_gear_sets()
 	-- Precast Sets
 	-- Precast sets to enhance JAs
 	sets.precast.JA['Diabolic Eye'] = {hands="Fall. Fin. Gaunt. +3"} -- LINKTRI 2026-11-05: enhances Diabolic Eye
-	sets.precast.JA['Arcane Circle'] = {}
+	sets.precast.JA['Arcane Circle'] = {feet="Ig. Sollerets +2"}  -- LINKTRI 2026-12-27: "Arcane Circle"+1 (was empty)
 	sets.precast.JA['Souleater'] = {}
-	sets.precast.JA['Weapon Bash'] = {}
+	sets.precast.JA['Weapon Bash'] = {hands="Ig. Gauntlets +2"}  -- LINKTRI 2026-12-27: "Weapon Bash"+14 (was empty)
 	sets.precast.JA['Nether Void'] = {}
 	sets.precast.JA['Blood Weapon'] = {body="Fall. Cuirass +3"} -- LINKTRI 2026-11-06: enhances Blood Weapon
 	sets.precast.JA['Dark Seal'] = {}
