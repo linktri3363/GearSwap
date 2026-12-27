@@ -580,12 +580,14 @@ function init_gear_sets()
     -- LINKTRI: rebuilt around owned weapons. Naegling and Tauret ride in PorterPacker's COR list.
     -- Fomalhaut is the gun (Compensator comes in for rolls through CompensatorMode). Sel adds its TP Bonus+500
     -- to ranged WS for the Moonshade/MaxTP logic. Every range below was "Vanir Gun" before 2026-11-29.
-    sets.weapons.Savage = {main = "Naegling", sub = "Nusku Shield", range = "Fomalhaut"}
-    sets.weapons.DualSavage = {main = "Naegling", sub = "Gleti's Knife", range = "Fomalhaut"}
+    -- LINKTRI 2026-12-27: Ataktos (Magian, TP Bonus +1000 path) is the held gun for Savage Blade. Swapping the gun
+    -- resets TP, so it stays equipped while meleeing instead of being swapped in for the weapon skill.
+    sets.weapons.Savage = {main = "Naegling", sub = "Nusku Shield", range = "Ataktos"}
+    sets.weapons.DualSavage = {main = "Naegling", sub = "Gleti's Knife", range = "Ataktos"}
     sets.weapons.Ranged = {main = "Gleti's Knife", sub = "Nusku Shield", range = "Fomalhaut"} -- Nusku Shield: R.Acc/R.Atk+20
     sets.weapons.Leaden = {main = "Tauret", sub = "Nusku Shield", range = "Fomalhaut"}        -- Tauret: MAB+16, Magic Damage+217
     sets.weapons.DualLeaden = {main = "Tauret", sub = "Gleti's Knife", range = "Fomalhaut"}
-    -- original weapon sets (Rostam, Ataktos, Blurred Knife +1, Atoyac, Kustawi +1 are not owned):
+    -- original weapon sets (Rostam, Blurred Knife +1, Atoyac, Kustawi +1 are not owned; Ataktos now in Savage/DualSavage):
     -- sets.weapons.Default = {main = "Naegling", sub = "Nusku Shield", range = "Fomalhaut"}
     -- sets.weapons.Ranged = {main = "Rostam", sub = "Nusku Shield", range = "Fomalhaut"}
     -- sets.weapons.Evisceration = {main = "Tauret", sub = "Nusku Shield", range = "Ataktos"}
