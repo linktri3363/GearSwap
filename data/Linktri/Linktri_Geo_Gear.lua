@@ -1250,7 +1250,7 @@ end
 -- Cardinal Chant direction display overlay.
 --
 -- Shows which Cardinal Chant bonus is active based on your position relative to the current target, with blend
--- percentages for off-cardinal angles. Always-on mode keeps it visible without a target.
+-- percentages for off-cardinal angles. Hidden whenever no enemy is targeted (2026-12-29).
 --   Target East of you -> Mag. Atk. Bonus   | Target North -> Magic Crit Chance
 --   Target West of you -> Magic Burst Bonus | Target South -> Mag. Acc. Bonus
 -- FFXI coordinates (confirmed in-game): +X = East, +Y = North.
@@ -1259,7 +1259,7 @@ end
 -- Commands (//gs c cardinal <subcommand>):
 --   //gs c cardinal pos <x> <y>  -- Set and save display position
 --   //gs c cardinal show         -- Toggle display on/off (saves state)
---   //gs c cardinal always       -- Toggle always-on mode (saves state)
+--   //gs c cardinal always       -- Toggle always-on mode (saves state; no longer shows the HUD without a target)
 --   //gs c cardinal reset        -- Reset position to default (100, 100)
 -- Config persisted to: <windower>/addons/GearSwap/data/GEO_cardinal_pos.lua
 --   Format: return {x=<n>, y=<n>, visible=<bool>, always_on=<bool>}
@@ -1540,12 +1540,9 @@ windower.register_event('prerender', function()
 		return
 	end
 
+	-- LINKTRI 2026-12-29: no enemy targeted -> hide the HUD completely (no "(no target)" panel), even in always-on mode.
 	if not target then
-		if cardinal_cfg.always_on then
-			cardinal_render(nil, true)
-		else
-			cardinal_hide_all()
-		end
+		cardinal_hide_all()
 		return
 	end
 
