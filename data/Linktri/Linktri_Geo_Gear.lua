@@ -1610,3 +1610,19 @@ end
 
 -- LINKTRI MODIFICATION END (Cardinal Chant)
 -- =========================================================================
+
+-- LINKTRI 2026-12-29: clean up on unload (job change or //gs reload). The Cardinal Chant HUD's texts and images, and
+-- GEO.lua's luopan text, were never destroyed, so every reload left the old ones behind and created new ones on top.
+-- Leftover on-screen objects from a previous load are a known way to crash the game client on reload.
+function user_job_unload()
+	local function kill(o) if o and o.destroy then pcall(function() o:destroy() end) end end
+	kill(cardinal_display)
+	if cardinal_ui then
+		kill(cardinal_ui.note)
+		for _, row in pairs(cardinal_ui.rows or {}) do
+			for _, e in pairs(row) do kill(e) end
+		end
+	end
+	cardinal_display, cardinal_ui = nil, nil
+	if luopan then kill(luopan); luopan = nil end
+end
