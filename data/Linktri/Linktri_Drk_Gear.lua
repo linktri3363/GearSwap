@@ -1,6 +1,6 @@
 function user_job_setup()
 	-- Options: Override default values
-    state.OffenseMode:options('Normal','SomeAcc','Acc','FullAcc','Fodder')
+    state.OffenseMode:options('Normal','SomeAcc','Acc','FullAcc','Fodder','Enmity')  -- LINKTRI 2026-12-29: + Enmity (Schere Earring)
     state.WeaponskillMode:options('Match','Normal','SomeAcc','Acc','FullAcc','Fodder')
     state.HybridMode:options('Normal')
     state.PhysicalDefenseMode:options('PDT', 'PDTReraise')
@@ -352,7 +352,7 @@ function init_gear_sets()
 		ammo={ name="Coiste Bodhar", augments={'Path: A',}},
 		head={ name="Sakpata's Helm", augments={'Path: A',}},
 		neck="Combatant's Torque", -- LINKTRI 2026-12-01 (GearLint): Combat skill+15, Store TP+4; Anu Torque not DRK-usable
-		ear1="Schere Earring",
+		ear1="Brutal Earring", -- LINKTRI 2026-12-29: DA+5%, Store TP+1 (was Schere Earring: its 20 MP per swing moved to Enmity mode)
 		ear2="Heath. Earring +2",
 		body={ name="Sakpata's Plate", augments={'Path: A',}},
 		hands={ name="Sakpata's Gauntlets", augments={'Path: A',}},
@@ -368,7 +368,7 @@ function init_gear_sets()
 		ammo={ name="Coiste Bodhar", augments={'Path: A',}},
 		head={ name="Sakpata's Helm", augments={'Path: A',}},
 		neck="Null Loop",
-		ear1="Schere Earring",
+		ear1="Telos Earring", -- LINKTRI 2026-12-29: Acc+10, Attack+10, DA+1%, Store TP+5 (was Schere Earring)
 		ear2="Heath. Earring +2",
 		body={ name="Sakpata's Plate", augments={'Path: A',}},
 		hands={ name="Sakpata's Gauntlets", augments={'Path: A',}},
@@ -414,6 +414,10 @@ function init_gear_sets()
 
 	-- Fodder: Heath. Bur. +3 (DA+6%, PDL+10%) for easy targets.
     sets.engaged.Fodder = set_combine(sets.engaged, {head="Heath. Bur. +3"})
+
+	-- LINKTRI 2026-12-29: Enmity offense mode. Same as Normal, plus Schere Earring: DA+6%, Subtle Blow+3, and each melee hit
+	-- spends 20 MP to cut your enmity by 20. Use it when you're pulling hate off the tank; it stops working when you're out of MP.
+	sets.engaged.Enmity = set_combine(sets.engaged, {ear1="Schere Earring"})
 
 	--Extra Special Sets
 	sets.buff.Souleater = {}
