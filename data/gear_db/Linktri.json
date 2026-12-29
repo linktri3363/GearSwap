@@ -1,6 +1,6 @@
 {
-  "exported_at": "2026-12-27T20:12:31Z",
-  "bags": ["Satchel", "Sack", "Case", "Wardrobe", "Wardrobe 2", "Wardrobe 3", "Wardrobe 4", "Wardrobe 5", "Wardrobe 6", "Wardrobe 7", "Wardrobe 8", "Inventory"],
+  "exported_at": "2026-12-28T19:28:57Z",
+  "bags": ["Temporary", "Satchel", "Sack", "Case", "Wardrobe", "Wardrobe 2", "Wardrobe 3", "Wardrobe 4", "Wardrobe 5", "Wardrobe 6", "Wardrobe 7", "Wardrobe 8", "Inventory"],
   "character": "Linktri",
   "export_version": 1,
   "gearinfo_version": "1.7.2.10",
@@ -359,7 +359,6 @@
       "rare": true,
       "slots": ["Body"],
       "stack": 1,
-      "status": 5,
       "type": 5
     },
     {
@@ -1280,7 +1279,6 @@
       "rare": true,
       "slots": ["Left Ear", "Right Ear"],
       "stack": 1,
-      "status": 5,
       "type": 5
     },
     {
@@ -4516,11 +4514,16 @@
       "type": 5
     },
     {
-      "bag": "Storage Slip 30",
+      "bag": "Inventory",
+      "bag_slot": 29,
       "category": "Armor",
       "count": 1,
       "description": "DEF:158 HP+80 MP+97 STR+29\nDEX+34 VIT+34 AGI+34 INT+50\nMND+43 CHR+43\nAccuracy+64 Magic Accuracy+64\n\"Magic Atk. Bonus\"+59\nMagic Damage+34\nEvasion+88 Magic Evasion+141\n\"Magic Def. Bonus\"+11\nElemental magic skill +28\nHaste+3% Enmity-10\nMagic burst damage II +5\n\"Refresh\"+4\nSet: Occ. casts geomancy spells\nwithout using MP",
       "exclusive": true,
+      "extdata": {
+        "type": "Equipment",
+        "value": "000000000000000000000000"
+      },
       "flags": ["Equippable", "Exclusive", "No Auction", "No Delivery", "No NPC Sale", "No PC Trade", "Rare"],
       "gearinfo_stats": {
         "AGI": 34,
@@ -4550,7 +4553,6 @@
       "name": "Azimuth Coat +3",
       "races": ["Hume ♂", "Hume ♀", "Elvaan ♂", "Elvaan ♀", "Tarutaru ♂", "Tarutaru ♀", "Mithra", "Galka"],
       "rare": true,
-      "slip": 30,
       "slots": ["Body"],
       "stack": 1,
       "type": 5
@@ -4588,11 +4590,16 @@
       "type": 5
     },
     {
-      "bag": "Storage Slip 30",
+      "bag": "Inventory",
+      "bag_slot": 33,
       "category": "Armor",
       "count": 1,
       "description": "DEF:98 HP+59 MP+70 STR+18\nDEX+21 VIT+23 AGI+44 INT+34\nMND+32 CHR+47\nAccuracy+60 Magic Accuracy+60\n\"Magic Atk. Bonus\"+50\nMagic Damage+30\nEvasion+110 Magic Evasion+168\n\"Magic Def. Bonus\"+10\nHaste+3%\n\"Indicolure\" spell duration +30\nDamage taken-11%\nSet: Occ. casts geomancy spells\nwithout using MP",
       "exclusive": true,
+      "extdata": {
+        "type": "Equipment",
+        "value": "000000000000000000000000"
+      },
       "flags": ["Equippable", "Exclusive", "No Auction", "No Delivery", "No NPC Sale", "No PC Trade", "Rare"],
       "gearinfo_stats": {
         "AGI": 44,
@@ -4623,17 +4630,21 @@
       "name": "Azimuth Gaiters +3",
       "races": ["Hume ♂", "Hume ♀", "Elvaan ♂", "Elvaan ♀", "Tarutaru ♂", "Tarutaru ♀", "Mithra", "Galka"],
       "rare": true,
-      "slip": 30,
       "slots": ["Feet"],
       "stack": 1,
       "type": 5
     },
     {
-      "bag": "Storage Slip 30",
+      "bag": "Inventory",
+      "bag_slot": 30,
       "category": "Armor",
       "count": 1,
       "description": "DEF:115 HP+48 MP+80 STR+16\nDEX+40 VIT+38 AGI+20 INT+36\nMND+47 CHR+32\nAccuracy+62 Magic Accuracy+62\n\"Magic Atk. Bonus\"+52\nMagic Damage+32\nEvasion+69 Magic Evasion+98\n\"Magic Def. Bonus\"+7\nEnfeebling magic skill +28\nHaste+3% Enmity-13\nDamage taken-12%\nSet: Occ. casts geomancy spells\nwithout using MP",
       "exclusive": true,
+      "extdata": {
+        "type": "Equipment",
+        "value": "000000000000000000000000"
+      },
       "flags": ["Equippable", "Exclusive", "No Auction", "No Delivery", "No NPC Sale", "No PC Trade", "Rare"],
       "gearinfo_stats": {
         "AGI": 20,
@@ -4664,17 +4675,21 @@
       "name": "Azimuth Gloves +3",
       "races": ["Hume ♂", "Hume ♀", "Elvaan ♂", "Elvaan ♀", "Tarutaru ♂", "Tarutaru ♀", "Mithra", "Galka"],
       "rare": true,
-      "slip": 30,
       "slots": ["Hands"],
       "stack": 1,
       "type": 5
     },
     {
-      "bag": "Storage Slip 30",
+      "bag": "Inventory",
+      "bag_slot": 28,
       "category": "Armor",
       "count": 1,
       "description": "DEF:128 HP+61 MP+86 STR+24\nDEX+24 VIT+24 AGI+16 INT+39\nMND+32 CHR+32\nAccuracy+61 Magic Accuracy+61\n\"Magic Atk. Bonus\"+51\nMagic Damage+31\nEvasion+83 Magic Evasion+136\n\"Magic Def. Bonus\"+10\nGeomancy skill +25\nHaste+6% \"Full Circle\"+4\nDamage taken-12%\nLuopan: \"Regen\"+5\nSet: Occ. casts geomancy spells\nwithout using MP",
       "exclusive": true,
+      "extdata": {
+        "type": "Equipment",
+        "value": "000000000000000000000000"
+      },
       "flags": ["Equippable", "Exclusive", "No Auction", "No Delivery", "No NPC Sale", "No PC Trade", "Rare"],
       "gearinfo_stats": {
         "AGI": 16,
@@ -4706,17 +4721,21 @@
       "name": "Azimuth Hood +3",
       "races": ["Hume ♂", "Hume ♀", "Elvaan ♂", "Elvaan ♀", "Tarutaru ♂", "Tarutaru ♀", "Mithra", "Galka"],
       "rare": true,
-      "slip": 30,
       "slots": ["Head"],
       "stack": 1,
       "type": 5
     },
     {
-      "bag": "Storage Slip 30",
+      "bag": "Inventory",
+      "bag_slot": 32,
       "category": "Armor",
       "count": 1,
       "description": "DEF:138 HP+68 MP+74\nSTR+31 VIT+23 AGI+31\nINT+55 MND+38 CHR+32\nAccuracy+63 Magic Accuracy+63\n\"Magic Atk. Bonus\"+58\nMagic Damage+33\nEvasion+74 Magic Evasion+168\n\"Magic Def. Bonus\"+10\nDark magic skill +30\nHaste+5%\nMagic burst damage +15\nSet: Occ. casts geomancy spells\nwithout using MP",
       "exclusive": true,
+      "extdata": {
+        "type": "Equipment",
+        "value": "000000000000000000000000"
+      },
       "flags": ["Equippable", "Exclusive", "No Auction", "No Delivery", "No NPC Sale", "No PC Trade", "Rare"],
       "gearinfo_stats": {
         "AGI": 31,
@@ -4745,7 +4764,6 @@
       "name": "Azimuth Tights +3",
       "races": ["Hume ♂", "Hume ♀", "Elvaan ♂", "Elvaan ♀", "Tarutaru ♂", "Tarutaru ♀", "Mithra", "Galka"],
       "rare": true,
-      "slip": 30,
       "slots": ["Legs"],
       "stack": 1,
       "type": 5
@@ -4812,11 +4830,20 @@
       "type": 5
     },
     {
-      "bag": "Storage Slip 33",
+      "augments": ["Enhances \"Primeval Zeal\" effect"],
+      "bag": "Inventory",
+      "bag_slot": 46,
       "category": "Armor",
       "count": 1,
       "description": "DEF:123 HP+101 MP+62 STR+27 DEX+24\nVIT+29 AGI+24 INT+34 MND+29 CHR+29\nAccuracy+42 Magic Accuracy+51\n\"Magic Atk. Bonus\"+52\nEvasion+81 Magic Evasion+135\n\"Magic Def. Bonus\"+8\nHaste+6%\nAugments \"Concentric Pulse\"\n\"Drain\" and \"Aspir\" potency +35\nLuopan: HP+600",
       "exclusive": true,
+      "extdata": {
+        "augment_system": 1,
+        "augments": ["Enhances \"Primeval Zeal\" effect"],
+        "trial_complete": true,
+        "trial_number": 5580,
+        "type": "Augmented Equipment"
+      },
       "flags": ["Equippable", "Exclusive", "No Auction", "No Delivery", "No NPC Sale", "No PC Trade", "Rare"],
       "gearinfo_stats": {
         "AGI": 24,
@@ -4846,17 +4873,25 @@
       "name": "Bagua Galero +4",
       "races": ["Hume ♂", "Hume ♀", "Elvaan ♂", "Elvaan ♀", "Tarutaru ♂", "Tarutaru ♀", "Mithra", "Galka"],
       "rare": true,
-      "slip": 33,
       "slots": ["Head"],
       "stack": 1,
       "type": 5
     },
     {
-      "bag": "Storage Slip 33",
+      "augments": ["Enhances \"Curative Recantation\" effect"],
+      "bag": "Inventory",
+      "bag_slot": 53,
       "category": "Armor",
       "count": 1,
       "description": "DEF:109 HP+52 MP+44 STR+19 DEX+38\nVIT+40 AGI+15 INT+34 MND+43 CHR+29\nAccuracy+43 Magic Accuracy+43\n\"Magic Atk. Bonus\"+53\nEvasion+67 Magic Evasion+97\n\"Magic Def. Bonus\"+6\nHaste+3% Enmity-8\nMagic burst damage +12\n\"Refresh\"+2\nElemental magic casting time -14%",
       "exclusive": true,
+      "extdata": {
+        "augment_system": 1,
+        "augments": ["Enhances \"Curative Recantation\" effect"],
+        "trial_complete": true,
+        "trial_number": 5624,
+        "type": "Augmented Equipment"
+      },
       "flags": ["Equippable", "Exclusive", "No Auction", "No Delivery", "No NPC Sale", "No PC Trade", "Rare"],
       "gearinfo_stats": {
         "AGI": 15,
@@ -4886,17 +4921,25 @@
       "name": "Bagua Mitaines +4",
       "races": ["Hume ♂", "Hume ♀", "Elvaan ♂", "Elvaan ♀", "Tarutaru ♂", "Tarutaru ♀", "Mithra", "Galka"],
       "rare": true,
-      "slip": 33,
       "slots": ["Hands"],
       "stack": 1,
       "type": 5
     },
     {
-      "bag": "Storage Slip 33",
+      "augments": ["Enhances \"Mending Halation\" effect"],
+      "bag": "Inventory",
+      "bag_slot": 65,
       "category": "Armor",
       "count": 1,
       "description": "DEF:133 HP+128 MP+59 STR+38 VIT+27\nAGI+30 INT+52 MND+37 CHR+29\nAccuracy+44 Magic Accuracy+44\n\"Magic Atk. Bonus\"+54\nEvasion+85 Magic Evasion+167\n\"Magic Def. Bonus\"+9\nHaste+5% \"Indicolure\" duration +21",
       "exclusive": true,
+      "extdata": {
+        "augment_system": 1,
+        "augments": ["Enhances \"Mending Halation\" effect"],
+        "trial_complete": true,
+        "trial_number": 5646,
+        "type": "Augmented Equipment"
+      },
       "flags": ["Equippable", "Exclusive", "No Auction", "No Delivery", "No NPC Sale", "No PC Trade", "Rare"],
       "gearinfo_stats": {
         "AGI": 30,
@@ -4925,17 +4968,25 @@
       "name": "Bagua Pants +4",
       "races": ["Hume ♂", "Hume ♀", "Elvaan ♂", "Elvaan ♀", "Tarutaru ♂", "Tarutaru ♀", "Mithra", "Galka"],
       "rare": true,
-      "slip": 33,
       "slots": ["Legs"],
       "stack": 1,
       "type": 5
     },
     {
-      "bag": "Storage Slip 33",
+      "augments": ["Enhances \"Radial Arcana\" effect"],
+      "bag": "Inventory",
+      "bag_slot": 68,
       "category": "Armor",
       "count": 1,
       "description": "DEF:92 HP+73 MP+44 STR+23 DEX+21\nVIT+28 AGI+43 INT+35 MND+32 CHR+44\nAccuracy+41 Magic Accuracy+41\n\"Magic Atk. Bonus\"+51\nEvasion+100 Magic Evasion+167\n\"Magic Def. Bonus\"+8\nEnfeebling magic skill +22\nHaste+3%\nLuopan: \"Regen\"+5",
       "exclusive": true,
+      "extdata": {
+        "augment_system": 1,
+        "augments": ["Enhances \"Radial Arcana\" effect"],
+        "trial_complete": true,
+        "trial_number": 5668,
+        "type": "Augmented Equipment"
+      },
       "flags": ["Equippable", "Exclusive", "No Auction", "No Delivery", "No NPC Sale", "No PC Trade", "Rare"],
       "gearinfo_stats": {
         "AGI": 43,
@@ -4965,17 +5016,25 @@
       "name": "Bagua Sandals +4",
       "races": ["Hume ♂", "Hume ♀", "Elvaan ♂", "Elvaan ♀", "Tarutaru ♂", "Tarutaru ♀", "Mithra", "Galka"],
       "rare": true,
-      "slip": 33,
       "slots": ["Feet"],
       "stack": 1,
       "type": 5
     },
     {
-      "bag": "Storage Slip 33",
+      "augments": ["Enhances \"Bolster\" effect"],
+      "bag": "Inventory",
+      "bag_slot": 47,
       "category": "Armor",
       "count": 1,
       "description": "DEF:154 HP+124 MP+129 STR+34\nDEX+31 VIT+36 AGI+31 INT+44 MND+39 CHR+39\nAccuracy+45 Magic Accuracy+45\n\"Magic Atk. Bonus\"+66\nEvasion+86 Magic Evasion+140\n\"Magic Def. Bonus\"+9\nGeomancy skill +17 Haste+3%",
       "exclusive": true,
+      "extdata": {
+        "augment_system": 1,
+        "augments": ["Enhances \"Bolster\" effect"],
+        "trial_complete": true,
+        "trial_number": 5602,
+        "type": "Augmented Equipment"
+      },
       "flags": ["Equippable", "Exclusive", "No Auction", "No Delivery", "No NPC Sale", "No PC Trade", "Rare"],
       "gearinfo_stats": {
         "AGI": 31,
@@ -5006,7 +5065,6 @@
       "name": "Bagua Tunic +4",
       "races": ["Hume ♂", "Hume ♀", "Elvaan ♂", "Elvaan ♀", "Tarutaru ♂", "Tarutaru ♀", "Mithra", "Galka"],
       "rare": true,
-      "slip": 33,
       "slots": ["Body"],
       "stack": 1,
       "type": 5
@@ -5205,7 +5263,6 @@
       "rare": true,
       "slots": ["Neck"],
       "stack": 1,
-      "status": 5,
       "type": 5
     },
     {
@@ -8172,16 +8229,11 @@
       "type": 5
     },
     {
-      "bag": "Inventory",
-      "bag_slot": 39,
+      "bag": "Storage Slip 30",
       "category": "Armor",
       "count": 1,
       "description": "DEF:143 HP+75 MP+68 STR+45\nDEX+20 VIT+27 AGI+43 INT+43\nMND+31 CHR+20\nAccuracy+63 Ranged Accuracy+63\nRanged Attack+63\nMagic Accuracy+63\nEvasion+91 Magic Evasion+125\n\"Magic Def. Bonus\"+9\nHaste+6% \"Snapshot\"+9\n\"Store TP\"+12\nEnhances \"Caster's Roll\" effect\nDamage taken-12%\nSet: Augments \"Quick Draw\"",
       "exclusive": true,
-      "extdata": {
-        "type": "Equipment",
-        "value": "000000000000000000000000"
-      },
       "flags": ["Equippable", "Exclusive", "No Auction", "No Delivery", "No NPC Sale", "No PC Trade", "Rare"],
       "gearinfo_stats": {
         "AGI": 43,
@@ -8214,9 +8266,9 @@
       "name": "Chas. Culottes +3",
       "races": ["Hume ♂", "Hume ♀", "Elvaan ♂", "Elvaan ♀", "Tarutaru ♂", "Tarutaru ♀", "Mithra", "Galka"],
       "rare": true,
+      "slip": 30,
       "slots": ["Legs"],
       "stack": 1,
-      "status": 5,
       "type": 5
     },
     {
@@ -8253,16 +8305,11 @@
       "type": 5
     },
     {
-      "bag": "Inventory",
-      "bag_slot": 41,
+      "bag": "Storage Slip 30",
       "category": "Armor",
       "count": 1,
       "description": "DEF:99 HP+41 STR+29 DEX+38\nVIT+19 AGI+56 MND+26 CHR+38\nAccuracy+60 Ranged Accuracy+60\nRanged Attack+60\nMagic Accuracy+60\n\"Magic Atk. Bonus\"+50\nEvasion+124 Magic Evasion+125\n\"Magic Def. Bonus\"+9\nHaste+4% \"Quick Draw\"+31\nEnhances \"Courser's Roll\" effect\nSet: Augments \"Quick Draw\"",
       "exclusive": true,
-      "extdata": {
-        "type": "Equipment",
-        "value": "000000000000000000000000"
-      },
       "flags": ["Equippable", "Exclusive", "No Auction", "No Delivery", "No NPC Sale", "No PC Trade", "Rare"],
       "gearinfo_stats": {
         "AGI": 56,
@@ -8292,21 +8339,17 @@
       "name": "Chass. Bottes +3",
       "races": ["Hume ♂", "Hume ♀", "Elvaan ♂", "Elvaan ♀", "Tarutaru ♂", "Tarutaru ♀", "Mithra", "Galka"],
       "rare": true,
+      "slip": 30,
       "slots": ["Feet"],
       "stack": 1,
       "type": 5
     },
     {
-      "bag": "Inventory",
-      "bag_slot": 35,
+      "bag": "Storage Slip 30",
       "category": "Armor",
       "count": 1,
       "description": "DEF:130 HP+64 STR+31\nDEX+33 VIT+23 AGI+40\nINT+27 MND+27 CHR+22\nAccuracy+61 Ranged Accuracy+61\nRanged Attack+61\nMagic Accuracy+61\nEvasion+97 Magic Evasion+109\n\"Magic Def. Bonus\"+7\nHaste+8% \"Rapid Shot\"+18\nDamage taken-10%\nEnhances \"Blitzer's Roll\" effect\nSet: Augments \"Quick Draw\"",
       "exclusive": true,
-      "extdata": {
-        "type": "Equipment",
-        "value": "000000000000000000000000"
-      },
       "flags": ["Equippable", "Exclusive", "No Auction", "No Delivery", "No NPC Sale", "No PC Trade", "Rare"],
       "gearinfo_stats": {
         "AGI": 40,
@@ -8337,21 +8380,17 @@
       "name": "Chass. Tricorne +3",
       "races": ["Hume ♂", "Hume ♀", "Elvaan ♂", "Elvaan ♀", "Tarutaru ♂", "Tarutaru ♀", "Mithra", "Galka"],
       "rare": true,
+      "slip": 30,
       "slots": ["Head"],
       "stack": 1,
       "type": 5
     },
     {
-      "bag": "Inventory",
-      "bag_slot": 36,
+      "bag": "Storage Slip 30",
       "category": "Armor",
       "count": 1,
       "description": "DEF:161 HP+87 MP+89 STR+40\nDEX+43 VIT+33 AGI+49 INT+34\nMND+34 CHR+29\nAccuracy+64 Ranged Accuracy+64\nRanged Attack+74\nMagic Accuracy+64\nEvasion+102 Magic Evasion+119\n\"Magic Def. Bonus\"+10\nHaste+4% \"Triple Shot\"+14%\nEnhances \"Tactician's Roll\" effect\nDamage taken-13%\nSet: Augments \"Quick Draw\"",
       "exclusive": true,
-      "extdata": {
-        "type": "Equipment",
-        "value": "000000000000000000000000"
-      },
       "flags": ["Equippable", "Exclusive", "No Auction", "No Delivery", "No NPC Sale", "No PC Trade", "Rare"],
       "gearinfo_stats": {
         "AGI": 49,
@@ -8383,21 +8422,17 @@
       "name": "Chasseur's Frac +3",
       "races": ["Hume ♂", "Hume ♀", "Elvaan ♂", "Elvaan ♀", "Tarutaru ♂", "Tarutaru ♀", "Mithra", "Galka"],
       "rare": true,
+      "slip": 30,
       "slots": ["Body"],
       "stack": 1,
       "type": 5
     },
     {
-      "bag": "Inventory",
-      "bag_slot": 37,
+      "bag": "Storage Slip 30",
       "category": "Armor",
       "count": 1,
       "description": "DEF:120 HP+52 STR+28\nDEX+49 VIT+38 AGI+26\nINT+23 MND+44 CHR+26\nAcc.+62 Rng. Acc.+62\nRng. Atk.+62\nMag. Acc.+62\nEva.+77 Mag. Eva.+93\n\"M. Def. B.\"+6\nHaste+5%\n\"Phantom Roll\" effect duration +60\nEnhances \"Allies' Roll\" effect\nCritical hit rate+8%\nWeapon skill damage +12%\nSet: Augments \"Quick Draw\"",
       "exclusive": true,
-      "extdata": {
-        "type": "Equipment",
-        "value": "000000000000000000000000"
-      },
       "flags": ["Equippable", "Exclusive", "No Auction", "No Delivery", "No NPC Sale", "No PC Trade", "Rare"],
       "gearinfo_stats": {
         "AGI": 26,
@@ -8428,6 +8463,7 @@
       "name": "Chasseur's Gants +3",
       "races": ["Hume ♂", "Hume ♀", "Elvaan ♂", "Elvaan ♀", "Tarutaru ♂", "Tarutaru ♀", "Mithra", "Galka"],
       "rare": true,
+      "slip": 30,
       "slots": ["Hands"],
       "stack": 1,
       "type": 5
@@ -8733,7 +8769,6 @@
       "rare": false,
       "slots": ["Left Ring", "Right Ring"],
       "stack": 1,
-      "status": 5,
       "type": 5
     },
     {
@@ -9001,7 +9036,7 @@
       "extdata": {
         "activation_time": 1009792800,
         "charges_remaining": 1,
-        "next_use_time": 1798386310,
+        "next_use_time": 1798391963,
         "type": "Enchanted Equipment",
         "usable": false
       },
@@ -9019,10 +9054,10 @@
       "type": 5
     },
     {
-      "bag": "Inventory",
-      "bag_slot": 53,
+      "bag": "Satchel",
+      "bag_slot": 52,
       "category": "Weapon",
-      "count": 71,
+      "count": 99,
       "damage": 300,
       "delay": 240,
       "description": "DMG:300 Delay:240\nRanged Accuracy+20\nRanged Attack+20",
@@ -9050,14 +9085,47 @@
       "skill": "Marksmanship",
       "slots": ["Ammo"],
       "stack": 99,
-      "status": 5,
       "type": 4
     },
     {
-      "bag": "Inventory",
-      "bag_slot": 65,
+      "bag": "Satchel",
+      "bag_slot": 78,
       "category": "Weapon",
-      "count": 42,
+      "count": 99,
+      "damage": 300,
+      "delay": 240,
+      "description": "DMG:300 Delay:240\nRanged Accuracy+20\nRanged Attack+20",
+      "exclusive": true,
+      "extdata": {
+        "type": "Equipment",
+        "value": "000000000000000000000000"
+      },
+      "flags": ["Equippable", "Exclusive", "No Auction", "No Delivery", "No NPC Sale", "No PC Trade"],
+      "gearinfo_stats": {
+        "Ranged Accuracy": 20,
+        "Ranged Attack": 20,
+        "damage": 300,
+        "delay": 240
+      },
+      "has_rank_table": false,
+      "id": 21296,
+      "item_level": 119,
+      "jobs": ["RNG", "COR"],
+      "level": 99,
+      "long_name": "chrono bullet",
+      "name": "Chrono Bullet",
+      "races": ["Hume ♂", "Hume ♀", "Elvaan ♂", "Elvaan ♀", "Tarutaru ♂", "Tarutaru ♀", "Mithra", "Galka"],
+      "rare": false,
+      "skill": "Marksmanship",
+      "slots": ["Ammo"],
+      "stack": 99,
+      "type": 4
+    },
+    {
+      "bag": "Satchel",
+      "bag_slot": 79,
+      "category": "Weapon",
+      "count": 14,
       "damage": 300,
       "delay": 240,
       "description": "DMG:300 Delay:240\nRanged Accuracy+20\nRanged Attack+20",
@@ -12254,13 +12322,13 @@
         "augment_system": 4,
         "augments": ["Path: A"],
         "path": "A",
-        "rank": 4,
+        "rank": 7,
         "type": "Augmented Equipment"
       },
       "flags": ["Equippable", "Exclusive", "No Auction", "No Delivery", "No NPC Sale", "No PC Trade", "Rare"],
       "gearinfo_rank_stats": {
-        "Accuracy": 4,
-        "Magic Accuracy": 4
+        "Accuracy": 7,
+        "Magic Accuracy": 7
       },
       "gearinfo_stats": {
         "AGI": 33,
@@ -12290,7 +12358,7 @@
       "name": "Duty Cyclas",
       "path": "A",
       "races": ["Hume ♂", "Hume ♀", "Elvaan ♂", "Elvaan ♀", "Tarutaru ♂", "Tarutaru ♀", "Mithra", "Galka"],
-      "rank": 4,
+      "rank": 7,
       "rare": true,
       "slots": ["Body"],
       "stack": 1,
@@ -16491,11 +16559,16 @@
       "type": 5
     },
     {
-      "bag": "Storage Slip 32",
+      "bag": "Inventory",
+      "bag_slot": 35,
       "category": "Armor",
       "count": 1,
       "description": "DEF:122 HP+74 MP+89 STR+26 DEX+29\nVIT+26 AGI+31 INT+36 MND+41 CHR+31\nAccuracy+57 Magic Accuracy+57\nEvasion+96 Magic Evasion+120\n\"Magic Def. Bonus\"+7\nElemental magic skill +20 Haste+6%\n\"Cardinal Chant\"+4\nSet: Accuracy+ Ranged Accuracy+ Magic Accuracy+",
       "exclusive": true,
+      "extdata": {
+        "type": "Equipment",
+        "value": "000000000000000000000000"
+      },
       "flags": ["Equippable", "Exclusive", "No Auction", "No Delivery", "No NPC Sale", "No PC Trade", "Rare"],
       "gearinfo_stats": {
         "AGI": 31,
@@ -16524,17 +16597,21 @@
       "name": "Geo. Galero +4",
       "races": ["Hume ♂", "Hume ♀", "Elvaan ♂", "Elvaan ♀", "Tarutaru ♂", "Tarutaru ♀", "Mithra", "Galka"],
       "rare": true,
-      "slip": 32,
       "slots": ["Head"],
       "stack": 1,
       "type": 5
     },
     {
-      "bag": "Storage Slip 32",
+      "bag": "Inventory",
+      "bag_slot": 37,
       "category": "Armor",
       "count": 1,
       "description": "DEF:110 HP+90 MP+78 STR+16 DEX+41\nVIT+35 AGI+20 INT+29 MND+48 CHR+29\nAccuracy+58 Magic Accuracy+58\nEvasion+82 Magic Evasion+82\n\"Magic Def. Bonus\"+5\nGeomancy skill +20 Haste+3%\nPhysical Damage taken-3%\nLuopan: Damage taken-13%\nSet: Accuracy+ Ranged Accuracy+ Magic Accuracy+",
       "exclusive": true,
+      "extdata": {
+        "type": "Equipment",
+        "value": "000000000000000000000000"
+      },
       "flags": ["Equippable", "Exclusive", "No Auction", "No Delivery", "No NPC Sale", "No PC Trade", "Rare"],
       "gearinfo_stats": {
         "AGI": 20,
@@ -16565,17 +16642,21 @@
       "name": "Geo. Mitaines +4",
       "races": ["Hume ♂", "Hume ♀", "Elvaan ♂", "Elvaan ♀", "Tarutaru ♂", "Tarutaru ♀", "Mithra", "Galka"],
       "rare": true,
-      "slip": 32,
       "slots": ["Hands"],
       "stack": 1,
       "type": 5
     },
     {
-      "bag": "Storage Slip 32",
+      "bag": "Inventory",
+      "bag_slot": 39,
       "category": "Armor",
       "count": 1,
       "description": "DEF:134 HP+137 MP+116 STR+35 VIT+22\nAGI+32 INT+44 MND+39 CHR+29\nAccuracy+59 Magic Accuracy+59\nEvasion+87 Magic Evasion+152\n\"Magic Def. Bonus\"+8\nHaste+5% \"Fast Cast\"+15%\nSpell interruption rate down 24%\nSet: Accuracy+ Ranged Accuracy+ Magic Accuracy+",
       "exclusive": true,
+      "extdata": {
+        "type": "Equipment",
+        "value": "000000000000000000000000"
+      },
       "flags": ["Equippable", "Exclusive", "No Auction", "No Delivery", "No NPC Sale", "No PC Trade", "Rare"],
       "gearinfo_stats": {
         "AGI": 32,
@@ -16605,17 +16686,21 @@
       "name": "Geo. Pants +4",
       "races": ["Hume ♂", "Hume ♀", "Elvaan ♂", "Elvaan ♀", "Tarutaru ♂", "Tarutaru ♀", "Mithra", "Galka"],
       "rare": true,
-      "slip": 32,
       "slots": ["Legs"],
       "stack": 1,
       "type": 5
     },
     {
-      "bag": "Storage Slip 32",
+      "bag": "Inventory",
+      "bag_slot": 42,
       "category": "Armor",
       "count": 1,
       "description": "DEF:92 HP+39 MP+93 STR+20 DEX+24\nVIT+20 AGI+48 INT+27 MND+34 CHR+44\nAccuracy+56 Magic Accuracy+56\nEvasion+115 Magic Evasion+152\n\"Magic Def. Bonus\"+7\nHaste+3% Movement speed +18%\nSet: Accuracy+ Ranged Accuracy+ Magic Accuracy+",
       "exclusive": true,
+      "extdata": {
+        "type": "Equipment",
+        "value": "000000000000000000000000"
+      },
       "flags": ["Equippable", "Exclusive", "No Auction", "No Delivery", "No NPC Sale", "No PC Trade", "Rare"],
       "gearinfo_stats": {
         "AGI": 48,
@@ -16644,17 +16729,21 @@
       "name": "Geo. Sandals +4",
       "races": ["Hume ♂", "Hume ♀", "Elvaan ♂", "Elvaan ♀", "Tarutaru ♂", "Tarutaru ♀", "Mithra", "Galka"],
       "rare": true,
-      "slip": 32,
       "slots": ["Feet"],
       "stack": 1,
       "type": 5
     },
     {
-      "bag": "Storage Slip 32",
+      "bag": "Inventory",
+      "bag_slot": 36,
       "category": "Armor",
       "count": 1,
       "description": "DEF:152 HP+101 MP+147 STR+31\nDEX+34 VIT+31 AGI+36 INT+39 MND+44 CHR+39\nAccuracy+60 Magic Accuracy+60\nEvasion+101 Magic Evasion+125\n\"Magic Def. Bonus\"+8\nDark magic skill +22\nHaste+3% \"Life Cycle\"+14 \"Refresh\"+3\nSet: Accuracy+ Ranged Accuracy+ Magic Accuracy+",
       "exclusive": true,
+      "extdata": {
+        "type": "Equipment",
+        "value": "000000000000000000000000"
+      },
       "flags": ["Equippable", "Exclusive", "No Auction", "No Delivery", "No NPC Sale", "No PC Trade", "Rare"],
       "gearinfo_stats": {
         "AGI": 36,
@@ -16683,7 +16772,6 @@
       "name": "Geo. Tunic +4",
       "races": ["Hume ♂", "Hume ♀", "Elvaan ♂", "Elvaan ♀", "Tarutaru ♂", "Tarutaru ♀", "Mithra", "Galka"],
       "rare": true,
-      "slip": 32,
       "slots": ["Body"],
       "stack": 1,
       "type": 5
@@ -17137,7 +17225,6 @@
       "skill": "Dagger",
       "slots": ["Main", "Sub"],
       "stack": 1,
-      "status": 5,
       "type": 4
     },
     {
@@ -20451,9 +20538,9 @@
       "extdata": {
         "activation_time": 1009792800,
         "charges_remaining": 1,
-        "next_use_time": 1797814895,
+        "next_use_time": 1798414197,
         "type": "Enchanted Equipment",
-        "usable": false
+        "usable": true
       },
       "flags": ["Equippable", "NPC Tradeable", "Obtainable from Goblin Box", "Rare"],
       "has_rank_table": false,
@@ -21022,16 +21109,16 @@
         "augment_system": 4,
         "augments": ["Path: A"],
         "path": "A",
-        "rank": 28,
+        "rank": 30,
         "type": "Augmented Equipment"
       },
       "flags": ["Equippable", "Exclusive", "No Auction", "No Delivery", "No PC Trade", "Rare"],
       "gearinfo_rank_stats": {
-        "Magic Accuracy": 13,
-        "Ranged Accuracy": 13,
-        "Ranged Attack": 28,
-        "Recycle": 8,
-        "Subtle Blow": 14
+        "Magic Accuracy": 15,
+        "Ranged Accuracy": 15,
+        "Ranged Attack": 30,
+        "Recycle": 10,
+        "Subtle Blow": 15
       },
       "gearinfo_stats": {
         "AGI": 19,
@@ -21060,7 +21147,7 @@
       "name": "Ikenga's Gloves",
       "path": "A",
       "races": ["Hume ♂", "Hume ♀", "Elvaan ♂", "Elvaan ♀", "Tarutaru ♂", "Tarutaru ♀", "Mithra", "Galka"],
-      "rank": 28,
+      "rank": 30,
       "rare": true,
       "slots": ["Hands"],
       "stack": 1,
@@ -21134,13 +21221,15 @@
         "augment_system": 4,
         "augments": ["Path: A"],
         "path": "A",
-        "rank": 15,
+        "rank": 20,
         "type": "Augmented Equipment"
       },
       "flags": ["Equippable", "Exclusive", "No Auction", "No Delivery", "No PC Trade", "Rare"],
       "gearinfo_rank_stats": {
-        "DT": -5,
-        "Ranged Attack": 15
+        "DT": -7,
+        "Magic Accuracy": 5,
+        "Ranged Accuracy": 5,
+        "Ranged Attack": 20
       },
       "gearinfo_stats": {
         "AGI": 40,
@@ -21168,7 +21257,7 @@
       "name": "Ikenga's Trousers",
       "path": "A",
       "races": ["Hume ♂", "Hume ♀", "Elvaan ♂", "Elvaan ♀", "Tarutaru ♂", "Tarutaru ♀", "Mithra", "Galka"],
-      "rank": 15,
+      "rank": 20,
       "rare": true,
       "slots": ["Legs"],
       "stack": 1,
@@ -21501,42 +21590,6 @@
       "slots": ["Feet"],
       "stack": 1,
       "type": 5
-    },
-    {
-      "bag": "Inventory",
-      "bag_slot": 8,
-      "category": "Weapon",
-      "count": 1,
-      "damage": 275,
-      "delay": 504,
-      "description": "DMG:275 Delay:504 Attack+15\nGreat Axe skill +242\nParrying skill +242\nMagic Accuracy skill +188\n\"Store TP\"+6\n\"Berserk\" duration +20\n\"Aggressor\" duration +20",
-      "exclusive": true,
-      "extdata": {
-        "type": "Equipment",
-        "value": "000000000000000000000000"
-      },
-      "flags": ["Can Send POL", "Equippable", "Exclusive", "No Auction", "No Delivery", "No NPC Sale", "No PC Trade", "Obtainable from Goblin Box", "Wall-mounted"],
-      "gearinfo_stats": {
-        "Attack": 15,
-        "Great Axe skill": 242,
-        "Parrying skill": 242,
-        "Store TP": 6,
-        "damage": 275,
-        "delay": 504
-      },
-      "has_rank_table": false,
-      "id": 20845,
-      "item_level": 119,
-      "jobs": ["WAR"],
-      "level": 99,
-      "long_name": "instigator",
-      "name": "Instigator",
-      "races": ["Hume ♂", "Hume ♀", "Elvaan ♂", "Elvaan ♀", "Tarutaru ♂", "Tarutaru ♀", "Mithra", "Galka"],
-      "rare": false,
-      "skill": "Great Axe",
-      "slots": ["Main"],
-      "stack": 1,
-      "type": 4
     },
     {
       "bag": "Storage Slip 23",
@@ -21944,11 +21997,16 @@
       "type": 5
     },
     {
-      "bag": "Storage Slip 23",
+      "bag": "Inventory",
+      "bag_slot": 14,
       "category": "Armor",
       "count": 1,
       "description": "DEF:90 STR+31 DEX+27 VIT+7\nAGI+1 INT+36 MND+21 CHR+20\nAccuracy+44 Attack+44\nMagic Accuracy+44\nEvasion+24 Magic Evasion+37\n\"Magic Atk. Bonus\"+41\n\"Magic Def. Bonus\"+2\nHaste+3% \"Skillchain Bonus\"+7\nSet: Enhances \"Fast Cast\"",
       "exclusive": true,
+      "extdata": {
+        "type": "Equipment",
+        "value": "000000000000000000000000"
+      },
       "flags": ["Equippable", "Exclusive", "No Auction", "No Delivery", "No NPC Sale", "No PC Trade", "Rare"],
       "gearinfo_stats": {
         "AGI": 1,
@@ -21978,17 +22036,21 @@
       "races": ["Hume ♂", "Hume ♀", "Elvaan ♂", "Elvaan ♀", "Tarutaru ♂", "Tarutaru ♀", "Mithra", "Galka"],
       "rare": true,
       "set_id": 138,
-      "slip": 23,
       "slots": ["Head"],
       "stack": 1,
       "type": 5
     },
     {
-      "bag": "Storage Slip 23",
+      "bag": "Inventory",
+      "bag_slot": 16,
       "category": "Armor",
       "count": 1,
       "description": "DEF:79 STR+18 DEX+41 VIT+17\nAGI+2 INT+36 MND+35 CHR+20\nAccuracy+43 Attack+43\nMagic Accuracy+43\nEvasion+13 Magic Evasion+32\n\"Magic Atk. Bonus\"+40\n\"Magic Def. Bonus\"+1\nWeapon skill damage +7%\nSet: Enhances \"Fast Cast\"",
       "exclusive": true,
+      "extdata": {
+        "type": "Equipment",
+        "value": "000000000000000000000000"
+      },
       "flags": ["Equippable", "Exclusive", "No Auction", "No Delivery", "No NPC Sale", "No PC Trade", "Rare"],
       "gearinfo_stats": {
         "AGI": 2,
@@ -22017,17 +22079,21 @@
       "races": ["Hume ♂", "Hume ♀", "Elvaan ♂", "Elvaan ♀", "Tarutaru ♂", "Tarutaru ♀", "Mithra", "Galka"],
       "rare": true,
       "set_id": 138,
-      "slip": 23,
       "slots": ["Hands"],
       "stack": 1,
       "type": 5
     },
     {
-      "bag": "Storage Slip 23",
+      "bag": "Inventory",
+      "bag_slot": 17,
       "category": "Armor",
       "count": 1,
       "description": "DEF:62 STR+25 DEX+28 VIT+3\nAGI+26 INT+33 MND+21 CHR+34\nAccuracy+42 Attack+42\nMagic Accuracy+42\nEvasion+41 Magic Evasion+69\n\"Magic Atk. Bonus\"+39\n\"Magic Def. Bonus\"+4\nMagic burst damage +7\nSet: Enhances \"Fast Cast\"",
       "exclusive": true,
+      "extdata": {
+        "type": "Equipment",
+        "value": "000000000000000000000000"
+      },
       "flags": ["Equippable", "Exclusive", "No Auction", "No Delivery", "No NPC Sale", "No PC Trade", "Rare"],
       "gearinfo_stats": {
         "AGI": 26,
@@ -22056,7 +22122,6 @@
       "races": ["Hume ♂", "Hume ♀", "Elvaan ♂", "Elvaan ♀", "Tarutaru ♂", "Tarutaru ♀", "Mithra", "Galka"],
       "rare": true,
       "set_id": 138,
-      "slip": 23,
       "slots": ["Feet"],
       "stack": 1,
       "type": 5
@@ -22090,11 +22155,16 @@
       "type": 5
     },
     {
-      "bag": "Storage Slip 23",
+      "bag": "Inventory",
+      "bag_slot": 15,
       "category": "Armor",
       "count": 1,
       "description": "DEF:119 STR+37 DEX+33 VIT+14\nAGI+16 INT+50 MND+32 CHR+30\nAccuracy+46 Attack+46\nMagic Accuracy+46\nEvasion+33 Magic Evasion+53\n\"Magic Atk. Bonus\"+43\n\"Magic Def. Bonus\"+5\nHaste+1% \"Refresh\"+4\nSet: Enhances \"Fast Cast\"",
       "exclusive": true,
+      "extdata": {
+        "type": "Equipment",
+        "value": "000000000000000000000000"
+      },
       "flags": ["Equippable", "Exclusive", "No Auction", "No Delivery", "No NPC Sale", "No PC Trade", "Rare"],
       "gearinfo_stats": {
         "AGI": 16,
@@ -22124,7 +22194,6 @@
       "races": ["Hume ♂", "Hume ♀", "Elvaan ♂", "Elvaan ♀", "Tarutaru ♂", "Tarutaru ♀", "Mithra", "Galka"],
       "rare": true,
       "set_id": 138,
-      "slip": 23,
       "slots": ["Body"],
       "stack": 1,
       "type": 5
@@ -23738,16 +23807,11 @@
       "type": 4
     },
     {
-      "bag": "Inventory",
-      "bag_slot": 25,
+      "bag": "Storage Slip 25",
       "category": "Armor",
       "count": 1,
       "description": "DEF:90 HP+74 STR+22 DEX+34\nVIT+20 AGI+49 MND+22 CHR+40\nRanged Accuracy+33\nMagic Accuracy+52\nEvasion+92 Magic Evasion+89\n\"Magic Def. Bonus\"+6\nHaste+4% \"Quick Draw\"+20\nSet: Increases Accuracy,\nRanged Accuracy, and Magic Accuracy",
       "exclusive": true,
-      "extdata": {
-        "type": "Equipment",
-        "value": "000000000000000000000000"
-      },
       "flags": ["Equippable", "Exclusive", "No Auction", "No Delivery", "No NPC Sale", "No PC Trade", "Rare"],
       "gearinfo_stats": {
         "AGI": 49,
@@ -23775,21 +23839,17 @@
       "races": ["Hume ♂", "Hume ♀", "Elvaan ♂", "Elvaan ♀", "Tarutaru ♂", "Tarutaru ♀", "Mithra", "Galka"],
       "rare": true,
       "set_id": 92,
+      "slip": 25,
       "slots": ["Feet"],
       "stack": 1,
       "type": 5
     },
     {
-      "bag": "Inventory",
-      "bag_slot": 20,
+      "bag": "Storage Slip 25",
       "category": "Armor",
       "count": 1,
       "description": "DEF:150 HP+98 MP+54 STR+39\nDEX+39 VIT+31 AGI+45\nINT+33 MND+33 CHR+33\nRanged Accuracy+57\nRanged Attack+35\nEvasion+69 Magic Evasion+84\n\"Magic Def. Bonus\"+7\nHaste+4% \"Rapid Shot\"+20\n\"Recycle\"+19\nWeapon skill damage +10%\nSet: Increases Accuracy,\nRanged Accuracy, and Magic Accuracy",
       "exclusive": true,
-      "extdata": {
-        "type": "Equipment",
-        "value": "000000000000000000000000"
-      },
       "flags": ["Equippable", "Exclusive", "No Auction", "No Delivery", "No NPC Sale", "No PC Trade", "Rare"],
       "gearinfo_stats": {
         "AGI": 45,
@@ -23819,21 +23879,17 @@
       "races": ["Hume ♂", "Hume ♀", "Elvaan ♂", "Elvaan ♀", "Tarutaru ♂", "Tarutaru ♀", "Mithra", "Galka"],
       "rare": true,
       "set_id": 92,
+      "slip": 25,
       "slots": ["Body"],
       "stack": 1,
       "type": 5
     },
     {
-      "bag": "Inventory",
-      "bag_slot": 23,
+      "bag": "Storage Slip 25",
       "category": "Armor",
       "count": 1,
       "description": "DEF:108 HP+47 MP+35 STR+21\nDEX+45 VIT+39 AGI+17\nINT+22 MND+40 CHR+27\nAccuracy+30 Magic Accuracy+53\nEvasion+44 Magic Evasion+57\n\"Magic Def. Bonus\"+3\nParrying skill +14 Haste+5%\nEnmity-8 \"Subtle Blow\"+10\nSet: Increases Accuracy,\nRanged Accuracy, and Magic Accuracy",
       "exclusive": true,
-      "extdata": {
-        "type": "Equipment",
-        "value": "000000000000000000000000"
-      },
       "flags": ["Equippable", "Exclusive", "No Auction", "No Delivery", "No NPC Sale", "No PC Trade", "Rare"],
       "gearinfo_stats": {
         "AGI": 17,
@@ -23864,21 +23920,17 @@
       "races": ["Hume ♂", "Hume ♀", "Elvaan ♂", "Elvaan ♀", "Tarutaru ♂", "Tarutaru ♀", "Mithra", "Galka"],
       "rare": true,
       "set_id": 92,
+      "slip": 25,
       "slots": ["Hands"],
       "stack": 1,
       "type": 5
     },
     {
-      "bag": "Inventory",
-      "bag_slot": 24,
+      "bag": "Storage Slip 25",
       "category": "Armor",
       "count": 1,
       "description": "DEF:132 HP+140 MP+73\nSTR+39 VIT+24 AGI+33\nINT+40 MND+27 CHR+21\nAttack+35 Ranged Accuracy+49\nEvasion+58 Magic Evasion+89\n\"Magic Atk. Bonus\"+25\n\"Magic Def. Bonus\"+6\nHaste+6% Enmity-8\n\"Snapshot\"+15\nSet: Increases Accuracy,\nRanged Accuracy, and Magic Accuracy",
       "exclusive": true,
-      "extdata": {
-        "type": "Equipment",
-        "value": "000000000000000000000000"
-      },
       "flags": ["Equippable", "Exclusive", "No Auction", "No Delivery", "No NPC Sale", "No PC Trade", "Rare"],
       "gearinfo_stats": {
         "AGI": 33,
@@ -23908,21 +23960,17 @@
       "races": ["Hume ♂", "Hume ♀", "Elvaan ♂", "Elvaan ♀", "Tarutaru ♂", "Tarutaru ♀", "Mithra", "Galka"],
       "rare": true,
       "set_id": 92,
+      "slip": 25,
       "slots": ["Legs"],
       "stack": 1,
       "type": 5
     },
     {
-      "bag": "Inventory",
-      "bag_slot": 18,
+      "bag": "Storage Slip 25",
       "category": "Armor",
       "count": 1,
       "description": "DEF:120 HP+64 STR+33\nDEX+34 VIT+27 AGI+39\nINT+30 MND+30 CHR+31\nRanged Accuracy+38\nMagic Accuracy+56\nEvasion+64 Magic Evasion+73\n\"Magic Def. Bonus\"+3\nHaste+8% \"Quick Draw\"+20\nSet: Increases Accuracy,\nRanged Accuracy, and Magic Accuracy",
       "exclusive": true,
-      "extdata": {
-        "type": "Equipment",
-        "value": "000000000000000000000000"
-      },
       "flags": ["Equippable", "Exclusive", "No Auction", "No Delivery", "No NPC Sale", "No PC Trade", "Rare"],
       "gearinfo_stats": {
         "AGI": 39,
@@ -23951,6 +23999,7 @@
       "races": ["Hume ♂", "Hume ♀", "Elvaan ♂", "Elvaan ♀", "Tarutaru ♂", "Tarutaru ♀", "Mithra", "Galka"],
       "rare": true,
       "set_id": 92,
+      "slip": 25,
       "slots": ["Head"],
       "stack": 1,
       "type": 5
@@ -24047,20 +24096,11 @@
       "type": 5
     },
     {
-      "augments": ["Enhances \"Wild Card\" effect"],
-      "bag": "Inventory",
-      "bag_slot": 32,
+      "bag": "Storage Slip 27",
       "category": "Armor",
       "count": 1,
       "description": "DEF:88 HP+58 STR+22\nDEX+34 VIT+20 AGI+49\nINT+19 MND+22 CHR+40\nAccuracy+43 Ranged Attack+61\nMagic Accuracy+36\nEvasion+92 Magic Evasion+89\n\"Magic Atk. Bonus\"+55\n\"Magic Def. Bonus\"+7 Haste+4%\nWeapon skill damage +10%\nPhysical Damage taken-6%",
       "exclusive": true,
-      "extdata": {
-        "augment_system": 1,
-        "augments": ["Enhances \"Wild Card\" effect"],
-        "trial_complete": true,
-        "trial_number": 5554,
-        "type": "Augmented Equipment"
-      },
       "flags": ["Equippable", "Exclusive", "No Auction", "No Delivery", "No NPC Sale", "No PC Trade", "Rare"],
       "gearinfo_stats": {
         "AGI": 49,
@@ -24091,25 +24131,17 @@
       "name": "Lanun Bottes +3",
       "races": ["Hume ♂", "Hume ♀", "Elvaan ♂", "Elvaan ♀", "Tarutaru ♂", "Tarutaru ♀", "Mithra", "Galka"],
       "rare": true,
+      "slip": 27,
       "slots": ["Feet"],
       "stack": 1,
       "type": 5
     },
     {
-      "augments": ["Enhances \"Loaded Deck\" effect"],
-      "bag": "Inventory",
-      "bag_slot": 28,
+      "bag": "Storage Slip 27",
       "category": "Armor",
       "count": 1,
       "description": "DEF:151 HP+79 MP+64 STR+37\nDEX+39 VIT+31 AGI+43\nINT+36 MND+33 CHR+33\nAccuracy+49 Ranged Attack+83\nMagic Accuracy+40\nEvasion+69 Magic Evasion+84\n\"Magic Atk. Bonus\"+61\n\"Magic Def. Bonus\"+8\n\"Random Deal\" effect +50\nPhysical Damage taken-6%\nHaste+4%",
       "exclusive": true,
-      "extdata": {
-        "augment_system": 1,
-        "augments": ["Enhances \"Loaded Deck\" effect"],
-        "trial_complete": true,
-        "trial_number": 5488,
-        "type": "Augmented Equipment"
-      },
       "flags": ["Equippable", "Exclusive", "No Auction", "No Delivery", "No NPC Sale", "No PC Trade", "Rare"],
       "gearinfo_stats": {
         "AGI": 43,
@@ -24141,25 +24173,17 @@
       "name": "Lanun Frac +3",
       "races": ["Hume ♂", "Hume ♀", "Elvaan ♂", "Elvaan ♀", "Tarutaru ♂", "Tarutaru ♀", "Mithra", "Galka"],
       "rare": true,
+      "slip": 27,
       "slots": ["Body"],
       "stack": 1,
       "type": 5
     },
     {
-      "augments": ["Enhances \"Fold\" effect"],
-      "bag": "Inventory",
-      "bag_slot": 29,
+      "bag": "Storage Slip 27",
       "category": "Armor",
       "count": 1,
       "description": "DEF:109 HP+65 STR+26\nDEX+45 VIT+39 AGI+22\nINT+22 MND+40 CHR+27\nRanged Accuracy+44\nRanged Attack+76\nMagic Accuracy+38\nEvasion+44 Magic Evasion+57\n\"Magic Def. Bonus\"+4\nHaste+5% \"Snapshot\"+13\n\"Triple Shot\": Occasionally\nbecomes \"Quad Shot\"",
       "exclusive": true,
-      "extdata": {
-        "augment_system": 1,
-        "augments": ["Enhances \"Fold\" effect"],
-        "trial_complete": true,
-        "trial_number": 5510,
-        "type": "Augmented Equipment"
-      },
       "flags": ["Equippable", "Exclusive", "No Auction", "No Delivery", "No NPC Sale", "No PC Trade", "Rare"],
       "gearinfo_stats": {
         "AGI": 22,
@@ -24188,25 +24212,17 @@
       "name": "Lanun Gants +3",
       "races": ["Hume ♂", "Hume ♀", "Elvaan ♂", "Elvaan ♀", "Tarutaru ♂", "Tarutaru ♀", "Mithra", "Galka"],
       "rare": true,
+      "slip": 27,
       "slots": ["Hands"],
       "stack": 1,
       "type": 5
     },
     {
-      "augments": ["Enhances \"Snake Eye\" effect"],
-      "bag": "Inventory",
-      "bag_slot": 30,
+      "bag": "Storage Slip 27",
       "category": "Armor",
       "count": 1,
       "description": "DEF:132 HP+90 MP+43\nSTR+42 VIT+24 AGI+36\nINT+40 MND+27 CHR+21\nAttack+78\nRanged Accuracy+46\nRanged Attack+78\nMagic Accuracy+39\nEvasion+72 Magic Evasion+89\n\"Magic Def. Bonus\"+7\nHaste+6% \"Snapshot\"+10",
       "exclusive": true,
-      "extdata": {
-        "augment_system": 1,
-        "augments": ["Enhances \"Snake Eye\" effect"],
-        "trial_complete": true,
-        "trial_number": 5532,
-        "type": "Augmented Equipment"
-      },
       "flags": ["Equippable", "Exclusive", "No Auction", "No Delivery", "No NPC Sale", "No PC Trade", "Rare"],
       "gearinfo_stats": {
         "AGI": 36,
@@ -24236,25 +24252,17 @@
       "name": "Lanun Trews +3",
       "races": ["Hume ♂", "Hume ♀", "Elvaan ♂", "Elvaan ♀", "Tarutaru ♂", "Tarutaru ♀", "Mithra", "Galka"],
       "rare": true,
+      "slip": 27,
       "slots": ["Legs"],
       "stack": 1,
       "type": 5
     },
     {
-      "augments": ["Enhances \"Winning Streak\" effect"],
-      "bag": "Inventory",
-      "bag_slot": 27,
+      "bag": "Storage Slip 27",
       "category": "Armor",
       "count": 1,
       "description": "DEF:120 HP+80 STR+35\nDEX+29 VIT+22 AGI+41\nINT+25 MND+25 CHR+26\nRanged Accuracy+37\nRanged Attack+87\nMagic Accuracy+37\nEvasion+64 Magic Evasion+73\n\"Magic Def. Bonus\"+4\nHaste+8%\n\"Phantom Roll\" effects +50",
       "exclusive": true,
-      "extdata": {
-        "augment_system": 1,
-        "augments": ["Enhances \"Winning Streak\" effect"],
-        "trial_complete": true,
-        "trial_number": 5466,
-        "type": "Augmented Equipment"
-      },
       "flags": ["Equippable", "Exclusive", "No Auction", "No Delivery", "No NPC Sale", "No PC Trade", "Rare"],
       "gearinfo_stats": {
         "AGI": 41,
@@ -24283,6 +24291,7 @@
       "name": "Lanun Tricorne +3",
       "races": ["Hume ♂", "Hume ♀", "Elvaan ♂", "Elvaan ♀", "Tarutaru ♂", "Tarutaru ♀", "Mithra", "Galka"],
       "rare": true,
+      "slip": 27,
       "slots": ["Head"],
       "stack": 1,
       "type": 5
@@ -24897,16 +24906,11 @@
       "type": 5
     },
     {
-      "bag": "Inventory",
-      "bag_slot": 11,
+      "bag": "Storage Slip 02",
       "category": "Armor",
       "count": 1,
       "description": "MP+30 Enhances \"Fast Cast\" effect",
       "exclusive": true,
-      "extdata": {
-        "type": "Equipment",
-        "value": "000000000000000000000000"
-      },
       "flags": ["Can Send POL", "Equippable", "Exclusive", "No Auction", "No Delivery", "No NPC Sale", "No PC Trade", "Obtainable from Goblin Box", "Rare"],
       "gearinfo_stats": {
         "MP": 30
@@ -24919,6 +24923,7 @@
       "name": "Loquac. Earring",
       "races": ["Hume ♂", "Hume ♀", "Elvaan ♂", "Elvaan ♀", "Tarutaru ♂", "Tarutaru ♀", "Mithra", "Galka"],
       "rare": true,
+      "slip": 2,
       "slots": ["Left Ear", "Right Ear"],
       "stack": 1,
       "type": 5
@@ -26309,11 +26314,16 @@
       "type": 5
     },
     {
-      "bag": "Storage Slip 23",
+      "bag": "Inventory",
+      "bag_slot": 18,
       "category": "Armor",
       "count": 1,
       "description": "DEF:101 HP+36 MP+29 STR+10\nDEX+10 VIT+23 AGI+1\nINT+40 MND+23 CHR+21\nMagic Accuracy+44 Magic Damage+52\nEvasion+33 Magic Evasion+53\n\"Magic Atk. Bonus\"+15\n\"Magic Def. Bonus\"+6\nHaste+4% \"Occult Acumen\"+11\nElemental magic casting time -6%\nSet: Increases Vitality,\nIntelligence, and Mind",
       "exclusive": true,
+      "extdata": {
+        "type": "Equipment",
+        "value": "000000000000000000000000"
+      },
       "flags": ["Equippable", "Exclusive", "No Auction", "No Delivery", "No NPC Sale", "No PC Trade", "Rare"],
       "gearinfo_stats": {
         "AGI": 1,
@@ -26343,17 +26353,21 @@
       "races": ["Hume ♂", "Hume ♀", "Elvaan ♂", "Elvaan ♀", "Tarutaru ♂", "Tarutaru ♀", "Mithra", "Galka"],
       "rare": true,
       "set_id": 15,
-      "slip": 23,
       "slots": ["Head"],
       "stack": 1,
       "type": 5
     },
     {
-      "bag": "Storage Slip 23",
+      "bag": "Inventory",
+      "bag_slot": 24,
       "category": "Armor",
       "count": 1,
       "description": "DEF:70 HP+20 MP+20 STR+6\nDEX+6 VIT+19 AGI+26\nINT+37 MND+23 CHR+35\nMagic Accuracy+42 Magic Damage+46\nEvasion+60 Magic Evasion+86\n\"Magic Atk. Bonus\"+15\n\"Magic Def. Bonus\"+6 Haste+2%\nElemental magic casting time -6%\nConverts 11% of damage taken to MP\nSet: Increases Vitality,\nIntelligence, and Mind",
       "exclusive": true,
+      "extdata": {
+        "type": "Equipment",
+        "value": "000000000000000000000000"
+      },
       "flags": ["Equippable", "Exclusive", "No Auction", "No Delivery", "No NPC Sale", "No PC Trade", "Rare"],
       "gearinfo_stats": {
         "AGI": 26,
@@ -26383,17 +26397,21 @@
       "races": ["Hume ♂", "Hume ♀", "Elvaan ♂", "Elvaan ♀", "Tarutaru ♂", "Tarutaru ♀", "Mithra", "Galka"],
       "rare": true,
       "set_id": 15,
-      "slip": 23,
       "slots": ["Feet"],
       "stack": 1,
       "type": 5
     },
     {
-      "bag": "Storage Slip 23",
+      "bag": "Inventory",
+      "bag_slot": 23,
       "category": "Armor",
       "count": 1,
       "description": "DEF:88 HP+27 MP+26 STR+3\nDEX+23 VIT+34 AGI+2\nINT+40 MND+37 CHR+21\nMagic Accuracy+43 Magic Damage+49\nEvasion+19 Magic Evasion+48\n\"Magic Atk. Bonus\"+15\n\"Magic Def. Bonus\"+3\nHaste+4% Enmity-9\nElemental magic casting time -6%\nSet: Increases Vitality,\nIntelligence, and Mind",
       "exclusive": true,
+      "extdata": {
+        "type": "Equipment",
+        "value": "000000000000000000000000"
+      },
       "flags": ["Equippable", "Exclusive", "No Auction", "No Delivery", "No NPC Sale", "No PC Trade", "Rare"],
       "gearinfo_stats": {
         "AGI": 2,
@@ -26423,17 +26441,21 @@
       "races": ["Hume ♂", "Hume ♀", "Elvaan ♂", "Elvaan ♀", "Tarutaru ♂", "Tarutaru ♀", "Mithra", "Galka"],
       "rare": true,
       "set_id": 15,
-      "slip": 23,
       "slots": ["Hands"],
       "stack": 1,
       "type": 5
     },
     {
-      "bag": "Storage Slip 23",
+      "bag": "Inventory",
+      "bag_slot": 25,
       "category": "Armor",
       "count": 1,
       "description": "DEF:6 Magic Accuracy+6\nMagic Damage+12\nElemental magic casting time -3%\nSet: Increases Vitality,\nIntelligence, and Mind",
       "exclusive": true,
+      "extdata": {
+        "type": "Equipment",
+        "value": "000000000000000000000000"
+      },
       "flags": ["Equippable", "Exclusive", "No Auction", "No Delivery", "No NPC Sale", "No PC Trade", "Rare"],
       "gearinfo_stats": {
         "DEF": 6,
@@ -26448,17 +26470,21 @@
       "races": ["Hume ♂", "Hume ♀", "Elvaan ♂", "Elvaan ♀", "Tarutaru ♂", "Tarutaru ♀", "Mithra", "Galka"],
       "rare": true,
       "set_id": 15,
-      "slip": 23,
       "slots": ["Left Ring", "Right Ring"],
       "stack": 1,
       "type": 5
     },
     {
-      "bag": "Storage Slip 23",
+      "bag": "Inventory",
+      "bag_slot": 20,
       "category": "Armor",
       "count": 1,
       "description": "DEF:129 HP+68 MP+53 STR+16\nDEX+19 VIT+30 AGI+16\nINT+54 MND+33 CHR+32\nMagic Accuracy+46 Magic Damage+58\nEvasion+38 Magic Evasion+69\n\"Magic Atk. Bonus\"+15\n\"Magic Def. Bonus\"+7\nHaste+2%\nElemental magic casting time -9%\nDamage taken-8%\nSet: Increases Vitality,\nIntelligence, and Mind",
       "exclusive": true,
+      "extdata": {
+        "type": "Equipment",
+        "value": "000000000000000000000000"
+      },
       "flags": ["Equippable", "Exclusive", "No Auction", "No Delivery", "No NPC Sale", "No PC Trade", "Rare"],
       "gearinfo_stats": {
         "AGI": 16,
@@ -26489,7 +26515,6 @@
       "races": ["Hume ♂", "Hume ♀", "Elvaan ♂", "Elvaan ♀", "Tarutaru ♂", "Tarutaru ♀", "Mithra", "Galka"],
       "rare": true,
       "set_id": 15,
-      "slip": 23,
       "slots": ["Body"],
       "stack": 1,
       "type": 5
@@ -26887,13 +26912,18 @@
       "type": 5
     },
     {
-      "bag": "Storage Slip 28",
+      "bag": "Inventory",
+      "bag_slot": 27,
       "category": "Weapon",
       "count": 1,
       "damage": 200,
       "delay": 288,
       "description": "DMG:200 Delay:288\nINT+15 MND+15 CHR+15\nAccuracy+40 Magic Accuracy+40\n\"Magic Atk. Bonus\"+21\nMagic Damage+232\nClub skill +250\nParrying skill +250\nMagic Accuracy skill +250\nMain hand: \"Black Halo\"\n\"Black Halo\" damage +50%\nIncreases magic burst damage\nbased on skillchain length",
       "exclusive": true,
+      "extdata": {
+        "type": "Equipment",
+        "value": "000000000000000000000000"
+      },
       "flags": ["Equippable", "Exclusive", "No Auction", "No Delivery", "No NPC Sale", "No PC Trade", "Rare"],
       "gearinfo_stats": {
         "Accuracy": 40,
@@ -26917,7 +26947,6 @@
       "races": ["Hume ♂", "Hume ♀", "Elvaan ♂", "Elvaan ♀", "Tarutaru ♂", "Tarutaru ♀", "Mithra", "Galka"],
       "rare": true,
       "skill": "Club",
-      "slip": 28,
       "slots": ["Main", "Sub"],
       "stack": 1,
       "type": 4
@@ -29000,16 +29029,11 @@
       "type": 5
     },
     {
-      "bag": "Inventory",
-      "bag_slot": 13,
+      "bag": "Storage Slip 23",
       "category": "Armor",
       "count": 1,
       "description": "DEF:115 HP+37 MP+20 STR+20\nDEX+39 VIT+16 AGI+34\nINT+15 MND+14 CHR+17\nAccuracy+44 Ranged Accuracy+44\nMagic Accuracy+44\nEvasion+63 Magic Evasion+75\n\"Magic Def. Bonus\"+3 Haste+8%\nPotency of \"Waltz\" effects\nreceived +9%\nCritical hit rate+5%\nSet: Increases Dexterity,\nAgility, and Charisma",
       "exclusive": true,
-      "extdata": {
-        "type": "Equipment",
-        "value": "000000000000000000000000"
-      },
       "flags": ["Equippable", "Exclusive", "No Auction", "No Delivery", "No NPC Sale", "No PC Trade", "Rare"],
       "gearinfo_stats": {
         "AGI": 34,
@@ -29041,21 +29065,17 @@
       "races": ["Hume ♂", "Hume ♀", "Elvaan ♂", "Elvaan ♀", "Tarutaru ♂", "Tarutaru ♀", "Mithra", "Galka"],
       "rare": true,
       "set_id": 477,
+      "slip": 23,
       "slots": ["Head"],
       "stack": 1,
       "type": 5
     },
     {
-      "bag": "Inventory",
-      "bag_slot": 17,
+      "bag": "Storage Slip 23",
       "category": "Armor",
       "count": 1,
       "description": "DEF:85 HP+30 MP+10\nSTR+16 DEX+37 VIT+10\nAGI+57 MND+11 CHR+29\nAccuracy+42 Ranged Accuracy+42\nMagic Accuracy+42\nEvasion+88 Magic Evasion+107\n\"Magic Def. Bonus\"+5\nHaste+4% \"Subtle Blow\"+9\nCritical hit rate+5%\nSet: Increases Dexterity,\nAgility, and Charisma",
       "exclusive": true,
-      "extdata": {
-        "type": "Equipment",
-        "value": "000000000000000000000000"
-      },
       "flags": ["Equippable", "Exclusive", "No Auction", "No Delivery", "No NPC Sale", "No PC Trade", "Rare"],
       "gearinfo_stats": {
         "AGI": 57,
@@ -29086,21 +29106,17 @@
       "races": ["Hume ♂", "Hume ♀", "Elvaan ♂", "Elvaan ♀", "Tarutaru ♂", "Tarutaru ♀", "Mithra", "Galka"],
       "rare": true,
       "set_id": 477,
+      "slip": 23,
       "slots": ["Feet"],
       "stack": 1,
       "type": 5
     },
     {
-      "bag": "Inventory",
-      "bag_slot": 14,
+      "bag": "Storage Slip 23",
       "category": "Armor",
       "count": 1,
       "description": "DEF:141 HP+60 MP+35 STR+28\nDEX+48 VIT+24 AGI+44\nINT+21 MND+20 CHR+24\nAccuracy+46 Ranged Accuracy+46\nMagic Accuracy+46\nEvasion+69 Magic Evasion+80\n\"Magic Def. Bonus\"+6\nHaste+4% \"Store TP\"+6\nCritical hit rate+9%\nSet: Increases Dexterity,\nAgility, and Charisma",
       "exclusive": true,
-      "extdata": {
-        "type": "Equipment",
-        "value": "000000000000000000000000"
-      },
       "flags": ["Equippable", "Exclusive", "No Auction", "No Delivery", "No NPC Sale", "No PC Trade", "Rare"],
       "gearinfo_stats": {
         "AGI": 44,
@@ -29133,21 +29149,17 @@
       "races": ["Hume ♂", "Hume ♀", "Elvaan ♂", "Elvaan ♀", "Tarutaru ♂", "Tarutaru ♀", "Mithra", "Galka"],
       "rare": true,
       "set_id": 477,
+      "slip": 23,
       "slots": ["Body"],
       "stack": 1,
       "type": 5
     },
     {
-      "bag": "Inventory",
-      "bag_slot": 16,
+      "bag": "Storage Slip 23",
       "category": "Armor",
       "count": 1,
       "description": "DEF:123 HP+52 MP+25 STR+33\nDEX+11 VIT+16 AGI+45\nINT+29 MND+15 CHR+12\nAccuracy+45 Ranged Accuracy+45\nMagic Accuracy+45\nEvasion+55 Magic Evasion+107\n\"Magic Def. Bonus\"+5 Haste+6%\nCritical hit rate+7%\nDamage taken-5%\nSet: Increases Dexterity,\nAgility, and Charisma",
       "exclusive": true,
-      "extdata": {
-        "type": "Equipment",
-        "value": "000000000000000000000000"
-      },
       "flags": ["Equippable", "Exclusive", "No Auction", "No Delivery", "No NPC Sale", "No PC Trade", "Rare"],
       "gearinfo_stats": {
         "AGI": 45,
@@ -29180,6 +29192,7 @@
       "races": ["Hume ♂", "Hume ♀", "Elvaan ♂", "Elvaan ♀", "Tarutaru ♂", "Tarutaru ♀", "Mithra", "Galka"],
       "rare": true,
       "set_id": 477,
+      "slip": 23,
       "slots": ["Legs"],
       "stack": 1,
       "type": 5
@@ -29213,16 +29226,11 @@
       "type": 5
     },
     {
-      "bag": "Inventory",
-      "bag_slot": 15,
+      "bag": "Storage Slip 23",
       "category": "Armor",
       "count": 1,
       "description": "DEF:106 HP+45 MP+15 STR+16\nDEX+53 VIT+30 AGI+22\nINT+14 MND+26 CHR+21\nAccuracy+43 Ranged Accuracy+43\nMagic Accuracy+43\nEvasion+49 Magic Evasion+43\n\"Magic Def. Bonus\"+2 Haste+5%\n\"Double Attack\"+6%\nCritical hit rate+6%\nSet: Increases Dexterity,\nAgility, and Charisma",
       "exclusive": true,
-      "extdata": {
-        "type": "Equipment",
-        "value": "000000000000000000000000"
-      },
       "flags": ["Equippable", "Exclusive", "No Auction", "No Delivery", "No NPC Sale", "No PC Trade", "Rare"],
       "gearinfo_stats": {
         "AGI": 22,
@@ -29254,6 +29262,7 @@
       "races": ["Hume ♂", "Hume ♀", "Elvaan ♂", "Elvaan ♀", "Tarutaru ♂", "Tarutaru ♀", "Mithra", "Galka"],
       "rare": true,
       "set_id": 477,
+      "slip": 23,
       "slots": ["Hands"],
       "stack": 1,
       "type": 5
@@ -29340,7 +29349,6 @@
       "skill": "Sword",
       "slots": ["Main", "Sub"],
       "stack": 1,
-      "status": 5,
       "type": 4
     },
     {
@@ -30418,7 +30426,6 @@
       "rare": true,
       "slots": ["Waist"],
       "stack": 1,
-      "status": 5,
       "type": 5
     },
     {
@@ -30495,7 +30502,6 @@
       "rare": true,
       "slots": ["Head"],
       "stack": 1,
-      "status": 5,
       "type": 5
     },
     {
@@ -30528,7 +30534,6 @@
       "rare": true,
       "slots": ["Back"],
       "stack": 1,
-      "status": 5,
       "type": 5
     },
     {
@@ -30720,7 +30725,6 @@
       "rare": true,
       "slots": ["Hands"],
       "stack": 1,
-      "status": 5,
       "type": 5
     },
     {
@@ -30907,7 +30911,6 @@
       "rare": true,
       "slots": ["Feet"],
       "stack": 1,
-      "status": 5,
       "type": 5
     },
     {
@@ -31008,7 +31011,6 @@
       "rare": true,
       "slots": ["Left Ear", "Right Ear"],
       "stack": 1,
-      "status": 5,
       "type": 5
     },
     {
@@ -37819,7 +37821,6 @@
       "rare": true,
       "slots": ["Left Ring", "Right Ring"],
       "stack": 1,
-      "status": 5,
       "type": 5
     },
     {
@@ -37940,11 +37941,16 @@
       "type": 5
     },
     {
-      "bag": "Storage Slip 03",
+      "bag": "Inventory",
+      "bag_slot": 13,
       "category": "Armor",
       "count": 1,
       "description": "INT+10\n\"Magic Atk. Bonus\"+10\nCitizen of Windurst: \"Refresh\"+1",
       "exclusive": true,
+      "extdata": {
+        "type": "Equipment",
+        "value": "000000000000000000000000"
+      },
       "flags": ["Equippable", "Exclusive", "No Auction", "No Delivery", "No NPC Sale", "No PC Trade", "Rare"],
       "gearinfo_stats": {
         "INT": 10,
@@ -37958,7 +37964,6 @@
       "name": "Sibyl Scarf",
       "races": ["Hume ♂", "Hume ♀", "Elvaan ♂", "Elvaan ♀", "Tarutaru ♂", "Tarutaru ♀", "Mithra", "Galka"],
       "rare": true,
-      "slip": 3,
       "slots": ["Neck"],
       "stack": 1,
       "type": 5
@@ -40194,18 +40199,13 @@
       "type": 5
     },
     {
-      "bag": "Inventory",
-      "bag_slot": 33,
+      "bag": "Storage Slip 28",
       "category": "Weapon",
       "count": 1,
       "damage": 125,
       "delay": 180,
       "description": "DMG:125 Delay:180\nDEX+15 INT+15 MND+15\nAccuracy+40 Attack+30\nMagic Accuracy+40\n\"Magic Atk. Bonus\"+16\nMagic Damage+217\nDagger skill +250\nParrying skill +250\nMagic Accuracy skill +250\nMain hand: \"Evisceration\"\n\"Evisceration\" damage +50%\nIncreases critical hit rate based\non lower TP.",
       "exclusive": true,
-      "extdata": {
-        "type": "Equipment",
-        "value": "000000000000000000000000"
-      },
       "flags": ["Equippable", "Exclusive", "No Auction", "No Delivery", "No NPC Sale", "No PC Trade", "Rare"],
       "gearinfo_stats": {
         "Accuracy": 40,
@@ -40230,6 +40230,7 @@
       "races": ["Hume ♂", "Hume ♀", "Elvaan ♂", "Elvaan ♀", "Tarutaru ♂", "Tarutaru ♀", "Mithra", "Galka"],
       "rare": true,
       "skill": "Dagger",
+      "slip": 28,
       "slots": ["Main", "Sub"],
       "stack": 1,
       "type": 4
@@ -40506,13 +40507,13 @@
         "augment_system": 4,
         "augments": ["Path: A"],
         "path": "A",
-        "rank": 13,
+        "rank": 14,
         "type": "Augmented Equipment"
       },
       "flags": ["Equippable", "Exclusive", "No Auction", "No Delivery", "No NPC Sale", "No PC Trade", "Rare"],
       "gearinfo_rank_stats": {
-        "Attack": 13,
-        "HP": 52,
+        "Attack": 14,
+        "HP": 56,
         "Magic Damage": 12
       },
       "gearinfo_stats": {
@@ -40530,7 +40531,7 @@
       "name": "Telopanos Grip",
       "path": "A",
       "races": ["Hume ♂", "Hume ♀", "Elvaan ♂", "Elvaan ♀", "Tarutaru ♂", "Tarutaru ♀", "Mithra", "Galka"],
-      "rank": 13,
+      "rank": 14,
       "rare": true,
       "skill": "(N/A)",
       "slots": ["Sub"],
@@ -41909,11 +41910,16 @@
       "type": 4
     },
     {
-      "bag": "Storage Slip 03",
+      "bag": "Inventory",
+      "bag_slot": 12,
       "category": "Armor",
       "count": 1,
       "description": "DEF:7 HP+25 MP+25\nSame elemental magic as weather/day:\nEnhances bonus",
       "exclusive": true,
+      "extdata": {
+        "type": "Equipment",
+        "value": "000000000000000000000000"
+      },
       "flags": ["Can Send POL", "Equippable", "Exclusive", "No Auction", "No Delivery", "No NPC Sale", "No PC Trade", "Obtainable from Goblin Box", "Rare"],
       "gearinfo_stats": {
         "DEF": 7,
@@ -41928,17 +41934,21 @@
       "name": "Twilight Cape",
       "races": ["Hume ♂", "Hume ♀", "Elvaan ♂", "Elvaan ♀", "Tarutaru ♂", "Tarutaru ♀", "Mithra", "Galka"],
       "rare": true,
-      "slip": 3,
       "slots": ["Back"],
       "stack": 1,
       "type": 5
     },
     {
-      "bag": "Storage Slip 03",
+      "bag": "Inventory",
+      "bag_slot": 11,
       "category": "Armor",
       "count": 1,
       "description": "Cannot Equip Headgear DEF:51\nMP+75 \"Magic Atk. Bonus\"+15\nEnmity-15 Able to cast \"Impact\"",
       "exclusive": true,
+      "extdata": {
+        "type": "Equipment",
+        "value": "000000000000000000000000"
+      },
       "flags": ["Can Send POL", "Equippable", "Exclusive", "No Auction", "No Delivery", "No NPC Sale", "No PC Trade", "Obtainable from Goblin Box", "Rare"],
       "gearinfo_stats": {
         "DEF": 51,
@@ -41953,7 +41963,6 @@
       "name": "Twilight Cloak",
       "races": ["Hume ♂", "Hume ♀", "Elvaan ♂", "Elvaan ♀", "Tarutaru ♂", "Tarutaru ♀", "Mithra", "Galka"],
       "rare": true,
-      "slip": 3,
       "slots": ["Body"],
       "stack": 1,
       "type": 5
@@ -45937,10 +45946,10 @@
       "type": 4
     }
   ],
-  "main_job": "COR",
+  "main_job": "GEO",
   "main_job_level": 99,
-  "slip_item_count": 575,
+  "slip_item_count": 569,
   "slips_read": true,
-  "sub_job": "DNC",
-  "sub_job_level": 55
+  "sub_job": "WHM",
+  "sub_job_level": 59
 }
