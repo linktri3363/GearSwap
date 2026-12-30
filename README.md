@@ -1,47 +1,62 @@
-PLEASE DO NOT MESSAGE ME ABOUT ANYTHING THIRD PARTY IN GAME
+> [!CAUTION]
+> # 🛑 DO NOT CONTACT ME IN GAME ABOUT THIRD-PARTY CONTENT OR ADD-ONS 🛑
+> **This means no tells, no party chat, no linkshell chat. Do not bring it up in game at all.**
 
-PLEASE DO NOT MESSAGE ME ABOUT ANYTHING THIRD PARTY IN GAME
+# GearSwap (Linktri's setup)
 
-PLEASE DO NOT MESSAGE ME ABOUT ANYTHING THIRD PARTY IN GAME
+Linktri's GearSwap for Final Fantasy XI: the GearSwap addon, [Selindrile's libraries and job files](https://github.com/Selindrile/GearSwap), and Linktri's own gear sets and extras for all 22 jobs.
 
-You will be either ignored or blacklisted if you message multiple times.
+GearSwap is by Byrth. The Sel-Include libraries and job files are by Selindrile. This repo is Linktri's changed copy.
 
-Feel free to send me a way to contact you outside of game,and I'm happy to help, my preferred way of being contacted is Discord, my support discord is here: https://discord.gg/ug6xtvQ
+## What's in here
 
-Setting up my Gearswaps and Github updating:
+| Where | What it is |
+|---|---|
+| `data/*.lua` | Selindrile's job files (one per job) |
+| `data/Linktri/` | Linktri's gear sets, one file per job, plus the shared extras below |
+| `data/Mytha/`, `data/Selindrile/` | Example gear files to copy for your own character |
+| `data/User/` | `Cheat Sheet.txt` (commands and keybinds) and `Instructions.txt` |
+| `libs/` | The Sel and Mote libraries, plus the GearSwap parts of [Crucible](https://github.com/linktri3363/Crucible) and [SelGearSwapUI](https://github.com/linktri3363/SelGearSwapUI) |
+| `tools/gearlint/` | [GearLint](tools/gearlint/README.md), which finds gear GearSwap would silently skip |
+| `init.txt` | An example Windower startup script |
 
-0.) DO NOT MESSAGE ME ABOUT ANYTHING THIRD PARTY IN GAME.
+### Shared extras in `data/Linktri/`
 
-1.) Create a Github account if you don't already have one: https://github.com/join
+| File | What it does |
+|---|---|
+| `Linktri-Globals.lua` | Settings and functions for every job. Loads most of the files below |
+| `Linktri-Items.lua` | Sets that several jobs share |
+| `Linktri-SmartTarget.lua` | While engaged, lets a macro's `<t>` pick a different target |
+| `Linktri-ResistAware.lua` | Switches to your Resistant set after a monster resists your enfeebles |
+| `Linktri-MBWindow.lua` | Finds magic burst windows from your own party's and alliance's skillchains |
+| `Linktri-DivineVeil.lua` | Counts who needs a status removal, for Divine Seal and Divine Caress |
+| `Linktri-CapacityGuard.lua` | Keeps Capacity mode off on jobs that have finished their job points |
+| `Linktri-Soultrapper.lua` | Soultrapper 2000 mode |
+| `Linktri-GearLint.lua` | GearLint's in-game check when a job loads |
 
-2.) Download Github Desktop if you don't already have it : https://desktop.github.com/
+The comments at the top of each file explain its commands and settings.
 
-3.) If you don't have Gearswap installed, do so from Windower addons.
+## Setting it up
 
-4.) Take your existing Gearswap folder from inside Windower\Addons and move it to your desktop. https://www.dropbox.com/s/ib1vvdv5x8g1jql/Move.png?dl=0
+You need [Windower 4](https://www.windower.net/) and [GitHub Desktop](https://desktop.github.com/).
 
-5.) If you're transitioning to my gearswaps from other gearswaps remove the Gearswap\Data folder from the old folder, and place it somewhere you can find to help you edit my gearswaps later, https://www.dropbox.com/s/wquioii9r16oho2/MoveData.png?dl=0 if you're setting up gearswap for the first time you can delete the old Gearswap\Data folder
+1. If you already have a `GearSwap` folder in `Windower\addons`, move it somewhere safe. Your old job files are in its `data` folder.
+2. Open GitHub Desktop. Run it as administrator if Windower is under Program Files.
+3. Choose **File > Clone repository**, open the **URL** tab and enter `linktri3363/GearSwap`. For the local path, use your addons folder, e.g. `C:\Program Files (x86)\Windower\addons\GearSwap`.
+4. In the `data` folder, copy the `Mytha` folder and rename the copy to your character's name.
+5. Rename the files inside it the same way (`Mytha_War_Gear.lua` becomes `YourName_War_Gear.lua`). `Rename.bat` in that folder does them all at once: enter `Mytha`, then your name.
+6. Put your own gear in those files. Your old job files can help here.
+7. Turn on the **Shortcuts**, **Cancel** and **Itemizer** addons and the **Timers** and **Run** plugins in the Windower launcher. Some features need them.
+8. In game: `//lua load gearswap`, or `//gs reload` if it's already loaded.
 
-6.) Open Github Desktop and login. (As Admin if your Gearswap Folder is located in Program Files) https://www.dropbox.com/s/ietq7dpe0obqcor/Github%20As%20Admin.png?dl=0
+`data/Linktri/` is built around gear Linktri owns. GearSwap skips anything you don't have without telling you, so use it for ideas rather than as it is.
 
-7.) Click File, Clone Repository, click the URL tab, in the Repository box put: Selindrile/GearSwap in the Local Path box put the location your Gearswap directory was, for example C:\Program Files\Windower\Addons\Gearswap then click Clone.
+**Optional:** `init.txt` goes in `Windower\scripts`. Keep a copy of your own first, because it replaces yours.
 
-8.) Move your old Gearswap folder on the desktop to the same directory as the new one to merge them. https://www.dropbox.com/s/vd5tqw7mw6t9xa6/Merge%201.png?dl=0 https://www.dropbox.com/s/i602azszzv2fl25/Merge%202.png?dl=0 Yes here. https://www.dropbox.com/s/gtt59xw556l04kd/Merge%203.png?dl=0 Yes for all. https://www.dropbox.com/s/n1myd584muntey3/Merge%204.png?dl=0 Skip these files. Make sure not to overwrite any files, choose skip or "do not replace" for any common files.
+## Updating
 
-9.) Inside your Gearswap\Data\ folder, first copy, then rename the "Mytha" folder once for each of your characters' names. https://www.dropbox.com/s/wquioii9r16oho2/MoveData.png?dl=0 Rename all the files inside that folder as well, you can use Rename.bat (If it doesn't work you will have to rename these files manually. https://www.dropbox.com/s/lpz3t8va77mvh17/Charactername.png?dl=0
+In GitHub Desktop, click **Fetch origin**, then **Pull origin**. Then `//gs reload` in game.
 
-10.) For full functionality my gearswap and init files do depend on a few other addons that can be found in your launcher, I'll list them here: Addons: Shortcuts, Cancel, Itemizer. Plugins: Timers, Run
+## Learning the commands
 
-11.) To update my gearswaps in the future open up Github Desktop and click the third button (Fetch Origin, then push the same button again. https://www.dropbox.com/s/zroxiy1e6r3y3cb/Fetch.png?dl=0
-
-12.) Optional: If you're new to editing files like this I highly reccomend Notepad++, https://notepad-plus-plus.org/ and using File: Open Folder as Workspace, and adding your Gearswap\Data folder there.
-
-13.) Optional: Obtain Init file (Goes in Windower\Script folder) from: this repo and place it in your Windower\Scripts folder (Rename and keep your original just in case you want to revert.)
-
-14.) Read the Cheat Sheet in your Data Folder, feel free to contact me if there's anything you don't understand but again:
-
-PLEASE DO NOT MESSAGE ME ABOUT ANYTHING THIRD PARTY IN GAME
-
-PLEASE DO NOT MESSAGE ME ABOUT ANYTHING THIRD PARTY IN GAME
-
-PLEASE DO NOT MESSAGE ME ABOUT ANYTHING THIRD PARTY IN GAME
+Read `data/User/Cheat Sheet.txt`. For every mode in one window with its keybind, use [SelGearSwapUI](https://github.com/linktri3363/SelGearSwapUI).
