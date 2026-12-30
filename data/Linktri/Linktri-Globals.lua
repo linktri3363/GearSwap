@@ -367,3 +367,33 @@ function set_dual_wield(attempt)
 
     send_command('gs c weapons initialize')
 end
+
+-- LINKTRI 2026-12-30: fix for "sel-utility.lua:1723: attempt to index a nil value" spam when using an item
+-- (//gs c useitem ...). Sel's item_available() counts the Sack and Case, but get_usable_item() only searched
+-- inventory, wardrobes and satchel, so an item sitting in the Sack or Case returned nil and errored every tick.
+-- This version searches the same bags first; if the item is only in the Sack or Case it moves it to your inventory
+-- and tells you to use the command again. It never returns nil, so the error loop can't happen.
+-- Rollback: delete this block.
+function get_usable_item(name)
+    local lname = name and name:lower() or ''
+    for _, n in pairs({"inventory","wardrobe","wardrobe2","wardrobe3","wardrobe4","wardrobe5","wardrobe6","wardrobe7","wardrobe8","satchel"}) do
+        for _, v in pairs(gearswap.items[n] or {}) do
+            if type(v) == "table" and v.id and v.id ~= 0 and res.items[v.id] and res.items[v.id].english:lower() == lname then
+                return extdata.decode(v)
+            end
+        end
+    end
+    for _, bag in ipairs({{id = 6, name = 'Sack'}, {id = 7, name = 'Case'}}) do
+        local contents = windower.ffxi.get_items(bag.id)
+        if type(contents) == 'table' then
+            for index, v in ipairs(contents) do
+                if type(v) == 'table' and v.id and v.id ~= 0 and res.items[v.id] and res.items[v.id].english:lower() == lname then
+                    windower.ffxi.get_item(bag.id, index, v.count or 1)
+                    add_to_chat(217, name .. ' was in your ' .. bag.name .. '; moved it to your inventory. Use the command again in a moment.')
+                    return {usable = false, next_use_time = math.huge}
+                end
+            end
+        end
+    end
+    return {usable = false, next_use_time = math.huge}
+end
