@@ -32,16 +32,17 @@ function init_gear_sets()
 	-- Precast sets to enhance JAs
 	sets.precast.JA.Angon = {ammo="Angon",hands="Ptero. Fin. G. +3"} -- LINKTRI: Ptero. +3 hands owned (enhances Angon). Angon ammo is the consumable, equips if carried
 	-- LINKTRI 2026-12-30: Vishap Mail +2 in all Jump sets (All Jumps TP Bonus +37, Store TP+4; was +1, TP Bonus +35)
+	-- LINKTRI 2026-12-31: Vishap F. G. +2 (All Jumps TP Bonus +32) replaces the +1 in Jump, High Jump and Soul Jump
 	sets.precast.JA.Jump = {ammo={ name="Coiste Bodhar", augments={'Path: A',}},
 		head="Peltast's Mezail +3",neck="Anu Torque",ear1="Sherida Earring",ear2={ name="Pel. Earring +1", augments={'System: 1 ID: 1676 Val: 0','Accuracy+14','Mag. Acc.+14','Crit.hit rate+5',}},
-		body="Vishap Mail +2",hands="Vishap F. G. +1",ring1="Hetairoi Ring",ring2="Chirich Ring +1",
+		body="Vishap Mail +2",hands="Vishap F. G. +2",ring1="Hetairoi Ring",ring2="Chirich Ring +1",
 		back="Null Shawl",waist={ name="Sailfi Belt +1", augments={'Path: A',}},legs={ name="Gleti's Breeches", augments={'Path: A',}},feet="Vishap Greaves +1"}
 		-- original: head="Peltast's Mezail +2", body/hands/feet=Gleti's (owned, swapped for Jump TP+35/TP+30/Attack+22%), ring2="Niqmaddu Ring" (not owned), back="Brigantia's Mantle" (not owned), legs="Pelt. Cuissots +2"
-	sets.precast.JA['Ancient Circle'] = {legs="Vishap Brais +1"} -- original: legs="Pelt. Cuissots +2" (Vishap Brais +1 is the Ancient Circle+1 piece)
+	sets.precast.JA['Ancient Circle'] = {legs="Vishap Brais +2"} -- LINKTRI 2026-12-31: was Vishap Brais +1; original: legs="Pelt. Cuissots +2"
 	sets.precast.JA['High Jump'] = {ammo={ name="Coiste Bodhar", augments={'Path: A',}},
 		-- LINKTRI 2026-12-21: legs Gleti's Breeches (crit rate +7%, PDL+8%); was Pelt. Cuissots +3, whose +19% attack only applies to Spirit/Soul Jump
 		head="Peltast's Mezail +3",neck="Anu Torque",ear1="Sherida Earring",ear2={ name="Pel. Earring +1", augments={'System: 1 ID: 1676 Val: 0','Accuracy+14','Mag. Acc.+14','Crit.hit rate+5',}},
-		body="Vishap Mail +2",hands="Vishap F. G. +1",ring1="Hetairoi Ring",ring2="Chirich Ring +1",
+		body="Vishap Mail +2",hands="Vishap F. G. +2",ring1="Hetairoi Ring",ring2="Chirich Ring +1",
 		back="Null Shawl",waist={ name="Sailfi Belt +1", augments={'Path: A',}},legs={ name="Gleti's Breeches", augments={'Path: A',}},feet="Vishap Greaves +1"}
 		-- original: head="Peltast's Mezail +2", body/hands/feet=Gleti's (owned, swapped for Jump TP+35/TP+30/Attack+22%), ring2="Niqmaddu Ring" (not owned), back="Brigantia's Mantle" (not owned), legs="Pelt. Cuissots +2"
 	sets.precast.JA['Soul Jump'] = {ammo={ name="Coiste Bodhar", augments={'Path: A',}},
@@ -52,7 +53,7 @@ function init_gear_sets()
 		-- original: head="Peltast's Mezail +2", body="Pelt. Plackart +2", hands="Pel. Vambraces +2", ring2="Niqmaddu Ring" (not owned), back="Brigantia's Mantle" (not owned), legs="Pelt. Cuissots +2", feet="Pelt. Schyn. +2"
 	sets.precast.JA['Spirit Jump'] = {ammo={ name="Coiste Bodhar", augments={'Path: A',}},
 		head="Peltast's Mezail +3",neck="Anu Torque",ear1="Sherida Earring",ear2={ name="Pel. Earring +1", augments={'System: 1 ID: 1676 Val: 0','Accuracy+14','Mag. Acc.+14','Crit.hit rate+5',}},
-		body="Vishap Mail +2",hands="Vishap F. G. +1",ring1="Hetairoi Ring",ring2="Chirich Ring +1",
+		body="Vishap Mail +2",hands="Vishap F. G. +2",ring1="Hetairoi Ring",ring2="Chirich Ring +1",
 		back="Null Shawl",waist={ name="Sailfi Belt +1", augments={'Path: A',}},legs="Pelt. Cuissots +3",feet="Pelt. Schyn. +3"}
 		-- original: head="Peltast's Mezail +2", body/hands=Gleti's (owned, swapped for Jump TP+35/TP+30), ring2="Niqmaddu Ring" (not owned), back="Brigantia's Mantle" (not owned), legs="Pelt. Cuissots +2", feet="Pelt. Schyn. +2"
 	sets.precast.JA['Super Jump'] = {}
