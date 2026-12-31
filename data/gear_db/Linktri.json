@@ -1,10 +1,10 @@
 {
-  "exported_at": "2026-12-29T17:34:54Z",
-  "bags": ["Temporary", "Satchel", "Sack", "Case", "Wardrobe", "Wardrobe 2", "Wardrobe 3", "Wardrobe 4", "Wardrobe 5", "Wardrobe 6", "Wardrobe 7", "Wardrobe 8", "Inventory"],
+  "exported_at": "2026-12-30T22:04:11Z",
+  "bags": ["Satchel", "Sack", "Case", "Wardrobe", "Wardrobe 2", "Wardrobe 3", "Wardrobe 4", "Wardrobe 5", "Wardrobe 6", "Wardrobe 7", "Wardrobe 8", "Inventory"],
   "character": "Linktri",
   "export_version": 1,
   "gearinfo_version": "1.7.2.10",
-  "item_count": 1291,
+  "item_count": 1292,
   "items": [
     {
       "bag": "Storage Slip 06",
@@ -4515,7 +4515,7 @@
     },
     {
       "bag": "Inventory",
-      "bag_slot": 24,
+      "bag_slot": 25,
       "category": "Armor",
       "count": 1,
       "description": "DEF:158 HP+80 MP+97 STR+29\nDEX+34 VIT+34 AGI+34 INT+50\nMND+43 CHR+43\nAccuracy+64 Magic Accuracy+64\n\"Magic Atk. Bonus\"+59\nMagic Damage+34\nEvasion+88 Magic Evasion+141\n\"Magic Def. Bonus\"+11\nElemental magic skill +28\nHaste+3% Enmity-10\nMagic burst damage II +5\n\"Refresh\"+4\nSet: Occ. casts geomancy spells\nwithout using MP",
@@ -4591,7 +4591,7 @@
     },
     {
       "bag": "Inventory",
-      "bag_slot": 28,
+      "bag_slot": 29,
       "category": "Armor",
       "count": 1,
       "description": "DEF:98 HP+59 MP+70 STR+18\nDEX+21 VIT+23 AGI+44 INT+34\nMND+32 CHR+47\nAccuracy+60 Magic Accuracy+60\n\"Magic Atk. Bonus\"+50\nMagic Damage+30\nEvasion+110 Magic Evasion+168\n\"Magic Def. Bonus\"+10\nHaste+3%\n\"Indicolure\" spell duration +30\nDamage taken-11%\nSet: Occ. casts geomancy spells\nwithout using MP",
@@ -4636,7 +4636,7 @@
     },
     {
       "bag": "Inventory",
-      "bag_slot": 25,
+      "bag_slot": 27,
       "category": "Armor",
       "count": 1,
       "description": "DEF:115 HP+48 MP+80 STR+16\nDEX+40 VIT+38 AGI+20 INT+36\nMND+47 CHR+32\nAccuracy+62 Magic Accuracy+62\n\"Magic Atk. Bonus\"+52\nMagic Damage+32\nEvasion+69 Magic Evasion+98\n\"Magic Def. Bonus\"+7\nEnfeebling magic skill +28\nHaste+3% Enmity-13\nDamage taken-12%\nSet: Occ. casts geomancy spells\nwithout using MP",
@@ -4681,7 +4681,7 @@
     },
     {
       "bag": "Inventory",
-      "bag_slot": 23,
+      "bag_slot": 24,
       "category": "Armor",
       "count": 1,
       "description": "DEF:128 HP+61 MP+86 STR+24\nDEX+24 VIT+24 AGI+16 INT+39\nMND+32 CHR+32\nAccuracy+61 Magic Accuracy+61\n\"Magic Atk. Bonus\"+51\nMagic Damage+31\nEvasion+83 Magic Evasion+136\n\"Magic Def. Bonus\"+10\nGeomancy skill +25\nHaste+6% \"Full Circle\"+4\nDamage taken-12%\nLuopan: \"Regen\"+5\nSet: Occ. casts geomancy spells\nwithout using MP",
@@ -4727,7 +4727,7 @@
     },
     {
       "bag": "Inventory",
-      "bag_slot": 27,
+      "bag_slot": 28,
       "category": "Armor",
       "count": 1,
       "description": "DEF:138 HP+68 MP+74\nSTR+31 VIT+23 AGI+31\nINT+55 MND+38 CHR+32\nAccuracy+63 Magic Accuracy+63\n\"Magic Atk. Bonus\"+58\nMagic Damage+33\nEvasion+74 Magic Evasion+168\n\"Magic Def. Bonus\"+10\nDark magic skill +30\nHaste+5%\nMagic burst damage +15\nSet: Occ. casts geomancy spells\nwithout using MP",
@@ -4832,7 +4832,7 @@
     {
       "augments": ["Enhances \"Primeval Zeal\" effect"],
       "bag": "Inventory",
-      "bag_slot": 37,
+      "bag_slot": 41,
       "category": "Armor",
       "count": 1,
       "description": "DEF:123 HP+101 MP+62 STR+27 DEX+24\nVIT+29 AGI+24 INT+34 MND+29 CHR+29\nAccuracy+42 Magic Accuracy+51\n\"Magic Atk. Bonus\"+52\nEvasion+81 Magic Evasion+135\n\"Magic Def. Bonus\"+8\nHaste+6%\nAugments \"Concentric Pulse\"\n\"Drain\" and \"Aspir\" potency +35\nLuopan: HP+600",
@@ -4880,7 +4880,7 @@
     {
       "augments": ["Enhances \"Curative Recantation\" effect"],
       "bag": "Inventory",
-      "bag_slot": 41,
+      "bag_slot": 45,
       "category": "Armor",
       "count": 1,
       "description": "DEF:109 HP+52 MP+44 STR+19 DEX+38\nVIT+40 AGI+15 INT+34 MND+43 CHR+29\nAccuracy+43 Magic Accuracy+43\n\"Magic Atk. Bonus\"+53\nEvasion+67 Magic Evasion+97\n\"Magic Def. Bonus\"+6\nHaste+3% Enmity-8\nMagic burst damage +12\n\"Refresh\"+2\nElemental magic casting time -14%",
@@ -4928,7 +4928,7 @@
     {
       "augments": ["Enhances \"Mending Halation\" effect"],
       "bag": "Inventory",
-      "bag_slot": 44,
+      "bag_slot": 46,
       "category": "Armor",
       "count": 1,
       "description": "DEF:133 HP+128 MP+59 STR+38 VIT+27\nAGI+30 INT+52 MND+37 CHR+29\nAccuracy+44 Magic Accuracy+44\n\"Magic Atk. Bonus\"+54\nEvasion+85 Magic Evasion+167\n\"Magic Def. Bonus\"+9\nHaste+5% \"Indicolure\" duration +21",
@@ -4975,7 +4975,7 @@
     {
       "augments": ["Enhances \"Radial Arcana\" effect"],
       "bag": "Inventory",
-      "bag_slot": 46,
+      "bag_slot": 47,
       "category": "Armor",
       "count": 1,
       "description": "DEF:92 HP+73 MP+44 STR+23 DEX+21\nVIT+28 AGI+43 INT+35 MND+32 CHR+44\nAccuracy+41 Magic Accuracy+41\n\"Magic Atk. Bonus\"+51\nEvasion+100 Magic Evasion+167\n\"Magic Def. Bonus\"+8\nEnfeebling magic skill +22\nHaste+3%\nLuopan: \"Regen\"+5",
@@ -5023,7 +5023,7 @@
     {
       "augments": ["Enhances \"Bolster\" effect"],
       "bag": "Inventory",
-      "bag_slot": 39,
+      "bag_slot": 44,
       "category": "Armor",
       "count": 1,
       "description": "DEF:154 HP+124 MP+129 STR+34\nDEX+31 VIT+36 AGI+31 INT+44 MND+39 CHR+39\nAccuracy+45 Magic Accuracy+45\n\"Magic Atk. Bonus\"+66\nEvasion+86 Magic Evasion+140\n\"Magic Def. Bonus\"+9\nGeomancy skill +17 Haste+3%",
@@ -11723,7 +11723,7 @@
       "extdata": {
         "activation_time": 1009792800,
         "charges_remaining": 1,
-        "next_use_time": 1798497721,
+        "next_use_time": 1798631560,
         "type": "Enchanted Equipment",
         "usable": false
       },
@@ -12339,8 +12339,8 @@
     },
     {
       "augments": ["Path: A"],
-      "bag": "Inventory",
-      "bag_slot": 56,
+      "bag": "Wardrobe 5",
+      "bag_slot": 66,
       "category": "Armor",
       "count": 1,
       "description": "DEF:174 HP+141 STR+42\nDEX+45 VIT+44 AGI+33\nINT+29 MND+35 CHR+35\nAccuracy+42 Attack+42\nMagic Accuracy+42\nEvasion+95 Magic Evasion+126\n\"Magic Def. Bonus\"+9\nHaste+4% \"Double Attack\"+7%\n\"Subtle Blow\"+7\nDamage taken-7%\nPet: Accuracy+42\nRanged Accuracy+42\nMagic Accuracy+42\nDamage dealt+8%",
@@ -12349,13 +12349,13 @@
         "augment_system": 4,
         "augments": ["Path: A"],
         "path": "A",
-        "rank": 7,
+        "rank": 9,
         "type": "Augmented Equipment"
       },
       "flags": ["Equippable", "Exclusive", "No Auction", "No Delivery", "No NPC Sale", "No PC Trade", "Rare"],
       "gearinfo_rank_stats": {
-        "Accuracy": 7,
-        "Magic Accuracy": 7
+        "Accuracy": 9,
+        "Magic Accuracy": 9
       },
       "gearinfo_stats": {
         "AGI": 33,
@@ -12385,7 +12385,7 @@
       "name": "Duty Cyclas",
       "path": "A",
       "races": ["Hume ♂", "Hume ♀", "Elvaan ♂", "Elvaan ♀", "Tarutaru ♂", "Tarutaru ♀", "Mithra", "Galka"],
-      "rank": 7,
+      "rank": 9,
       "rare": true,
       "slots": ["Body"],
       "stack": 1,
@@ -12842,8 +12842,8 @@
       "type": 5
     },
     {
-      "bag": "Inventory",
-      "bag_slot": 55,
+      "bag": "Satchel",
+      "bag_slot": 74,
       "category": "Weapon",
       "count": 99,
       "damage": 238,
@@ -16587,7 +16587,7 @@
     },
     {
       "bag": "Inventory",
-      "bag_slot": 29,
+      "bag_slot": 30,
       "category": "Armor",
       "count": 1,
       "description": "DEF:122 HP+74 MP+89 STR+26 DEX+29\nVIT+26 AGI+31 INT+36 MND+41 CHR+31\nAccuracy+57 Magic Accuracy+57\nEvasion+96 Magic Evasion+120\n\"Magic Def. Bonus\"+7\nElemental magic skill +20 Haste+6%\n\"Cardinal Chant\"+4\nSet: Accuracy+ Ranged Accuracy+ Magic Accuracy+",
@@ -16630,7 +16630,7 @@
     },
     {
       "bag": "Inventory",
-      "bag_slot": 32,
+      "bag_slot": 33,
       "category": "Armor",
       "count": 1,
       "description": "DEF:110 HP+90 MP+78 STR+16 DEX+41\nVIT+35 AGI+20 INT+29 MND+48 CHR+29\nAccuracy+58 Magic Accuracy+58\nEvasion+82 Magic Evasion+82\n\"Magic Def. Bonus\"+5\nGeomancy skill +20 Haste+3%\nPhysical Damage taken-3%\nLuopan: Damage taken-13%\nSet: Accuracy+ Ranged Accuracy+ Magic Accuracy+",
@@ -16675,7 +16675,7 @@
     },
     {
       "bag": "Inventory",
-      "bag_slot": 33,
+      "bag_slot": 35,
       "category": "Armor",
       "count": 1,
       "description": "DEF:134 HP+137 MP+116 STR+35 VIT+22\nAGI+32 INT+44 MND+39 CHR+29\nAccuracy+59 Magic Accuracy+59\nEvasion+87 Magic Evasion+152\n\"Magic Def. Bonus\"+8\nHaste+5% \"Fast Cast\"+15%\nSpell interruption rate down 24%\nSet: Accuracy+ Ranged Accuracy+ Magic Accuracy+",
@@ -16719,7 +16719,7 @@
     },
     {
       "bag": "Inventory",
-      "bag_slot": 34,
+      "bag_slot": 39,
       "category": "Armor",
       "count": 1,
       "description": "DEF:92 HP+39 MP+93 STR+20 DEX+24\nVIT+20 AGI+48 INT+27 MND+34 CHR+44\nAccuracy+56 Magic Accuracy+56\nEvasion+115 Magic Evasion+152\n\"Magic Def. Bonus\"+7\nHaste+3% Movement speed +18%\nSet: Accuracy+ Ranged Accuracy+ Magic Accuracy+",
@@ -16762,7 +16762,7 @@
     },
     {
       "bag": "Inventory",
-      "bag_slot": 30,
+      "bag_slot": 32,
       "category": "Armor",
       "count": 1,
       "description": "DEF:152 HP+101 MP+147 STR+31\nDEX+34 VIT+31 AGI+36 INT+39 MND+44 CHR+39\nAccuracy+60 Magic Accuracy+60\nEvasion+101 Magic Evasion+125\n\"Magic Def. Bonus\"+8\nDark magic skill +22\nHaste+3% \"Life Cycle\"+14 \"Refresh\"+3\nSet: Accuracy+ Ranged Accuracy+ Magic Accuracy+",
@@ -20868,6 +20868,46 @@
       "bag": "Storage Slip 24",
       "category": "Armor",
       "count": 1,
+      "description": "DEF:138 HP+78 STR+45 DEX+10\nVIT+26 AGI+21 INT+35 MND+17\nCHR+15 Accuracy+39 Attack+35\nEvasion+37 Magic Evasion+74\n\"Magic Def. Bonus\"+3\nParrying skill +19\nHaste+5% \"Double Attack\"+5%\nSet: Increases Accuracy,\nRanged Accuracy, and Magic Accuracy",
+      "exclusive": true,
+      "flags": ["Equippable", "Exclusive", "No Auction", "No Delivery", "No NPC Sale", "No PC Trade", "Rare"],
+      "gearinfo_stats": {
+        "AGI": 21,
+        "Accuracy": 39,
+        "Attack": 35,
+        "CHR": 15,
+        "DEF": 138,
+        "DEX": 10,
+        "Evasion": 37,
+        "HP": 78,
+        "Haste": 5,
+        "INT": 35,
+        "MND": 17,
+        "Magic Def. Bonus": 3,
+        "Magic Evasion": 74,
+        "Parrying skill": 19,
+        "STR": 45,
+        "VIT": 26
+      },
+      "has_rank_table": false,
+      "id": 23248,
+      "item_level": 119,
+      "jobs": ["DRK"],
+      "level": 99,
+      "long_name": "ignominy flanchard +2",
+      "name": "Ig. Flanchard +2",
+      "races": ["Hume ♂", "Hume ♀", "Elvaan ♂", "Elvaan ♀", "Tarutaru ♂", "Tarutaru ♀", "Mithra", "Galka"],
+      "rare": true,
+      "set_id": 6,
+      "slip": 24,
+      "slots": ["Legs"],
+      "stack": 1,
+      "type": 5
+    },
+    {
+      "bag": "Storage Slip 24",
+      "category": "Armor",
+      "count": 1,
       "description": "DEF:114 HP+66 MP+22 STR+20\nDEX+39 VIT+38 INT+13 MND+30\nCHR+24 Accuracy+44 Attack+23\nEvasion+32 Magic Evasion+36\n\"Magic Def. Bonus\"+1\nHaste+4% \"Skillchain Bonus\"+5\n\"Weapon Bash\"+14\nAugments \"Weapon Bash\"\nSet: Increases Accuracy,\nRanged Accuracy, and Magic Accuracy",
       "exclusive": true,
       "flags": ["Equippable", "Exclusive", "No Auction", "No Delivery", "No NPC Sale", "No PC Trade", "Rare"],
@@ -20940,44 +20980,6 @@
       "set_id": 6,
       "slip": 24,
       "slots": ["Feet"],
-      "stack": 1,
-      "type": 5
-    },
-    {
-      "bag": "Storage Slip 16",
-      "category": "Armor",
-      "count": 1,
-      "description": "DEF:128 HP+52 STR+40 DEX+5\nVIT+21 AGI+16 INT+30 MND+12 CHR+10\nAttack+25 Evasion+27\nMagic Evasion+64\n\"Magic Def. Bonus\"+3\nParrying skill +17\nHaste+5%",
-      "exclusive": true,
-      "flags": ["Equippable", "Exclusive", "No Auction", "No Delivery", "No NPC Sale", "No PC Trade", "Rare"],
-      "gearinfo_stats": {
-        "AGI": 16,
-        "Attack": 25,
-        "CHR": 10,
-        "DEF": 128,
-        "DEX": 5,
-        "Evasion": 27,
-        "HP": 52,
-        "Haste": 5,
-        "INT": 30,
-        "MND": 12,
-        "Magic Def. Bonus": 3,
-        "Magic Evasion": 64,
-        "Parrying skill": 17,
-        "STR": 40,
-        "VIT": 21
-      },
-      "has_rank_table": false,
-      "id": 28118,
-      "item_level": 119,
-      "jobs": ["DRK"],
-      "level": 99,
-      "long_name": "ignominy flanchard +1",
-      "name": "Igno. Flan. +1",
-      "races": ["Hume ♂", "Hume ♀", "Elvaan ♂", "Elvaan ♀", "Tarutaru ♂", "Tarutaru ♀", "Mithra", "Galka"],
-      "rare": true,
-      "slip": 16,
-      "slots": ["Legs"],
       "stack": 1,
       "type": 5
     },
@@ -21240,8 +21242,8 @@
     },
     {
       "augments": ["Path: A"],
-      "bag": "Inventory",
-      "bag_slot": 50,
+      "bag": "Wardrobe 6",
+      "bag_slot": 71,
       "category": "Armor",
       "count": 1,
       "description": "DEF:146 HP+68 STR+38\nVIT+20 AGI+40 INT+32\nMND+20 CHR+15\nRanged Accuracy+40\nRanged Attack+40\nMagic Accuracy+40\nEvasion+72 Magic Evasion+123\n\"Magic Def. Bonus\"+7\nEnmity-9 \"Snapshot\"+8\n\"Store TP\"+10\nPhysical damage limit+6%",
@@ -22072,7 +22074,7 @@
     },
     {
       "bag": "Inventory",
-      "bag_slot": 13,
+      "bag_slot": 14,
       "category": "Armor",
       "count": 1,
       "description": "DEF:79 STR+18 DEX+41 VIT+17\nAGI+2 INT+36 MND+35 CHR+20\nAccuracy+43 Attack+43\nMagic Accuracy+43\nEvasion+13 Magic Evasion+32\n\"Magic Atk. Bonus\"+40\n\"Magic Def. Bonus\"+1\nWeapon skill damage +7%\nSet: Enhances \"Fast Cast\"",
@@ -22115,7 +22117,7 @@
     },
     {
       "bag": "Inventory",
-      "bag_slot": 14,
+      "bag_slot": 15,
       "category": "Armor",
       "count": 1,
       "description": "DEF:62 STR+25 DEX+28 VIT+3\nAGI+26 INT+33 MND+21 CHR+34\nAccuracy+42 Attack+42\nMagic Accuracy+42\nEvasion+41 Magic Evasion+69\n\"Magic Atk. Bonus\"+39\n\"Magic Def. Bonus\"+4\nMagic burst damage +7\nSet: Enhances \"Fast Cast\"",
@@ -22186,7 +22188,7 @@
     },
     {
       "bag": "Inventory",
-      "bag_slot": 12,
+      "bag_slot": 13,
       "category": "Armor",
       "count": 1,
       "description": "DEF:119 STR+37 DEX+33 VIT+14\nAGI+16 INT+50 MND+32 CHR+30\nAccuracy+46 Attack+46\nMagic Accuracy+46\nEvasion+33 Magic Evasion+53\n\"Magic Atk. Bonus\"+43\n\"Magic Def. Bonus\"+5\nHaste+1% \"Refresh\"+4\nSet: Enhances \"Fast Cast\"",
@@ -23363,7 +23365,7 @@
         "augment_system": 4,
         "augments": ["Path: A"],
         "path": "A",
-        "rank": 2,
+        "rank": 3,
         "type": "Augmented Equipment"
       },
       "flags": ["Equippable", "Exclusive", "No Auction", "No Delivery", "No NPC Sale", "No PC Trade", "Rare"],
@@ -23382,7 +23384,7 @@
       "name": "Kenkonken",
       "path": "A",
       "races": ["Hume ♂", "Hume ♀", "Elvaan ♂", "Elvaan ♀", "Tarutaru ♂", "Tarutaru ♀", "Mithra", "Galka"],
-      "rank": 2,
+      "rank": 3,
       "rare": true,
       "skill": "Hand-to-Hand",
       "slots": ["Main"],
@@ -26345,7 +26347,7 @@
     },
     {
       "bag": "Inventory",
-      "bag_slot": 15,
+      "bag_slot": 16,
       "category": "Armor",
       "count": 1,
       "description": "DEF:101 HP+36 MP+29 STR+10\nDEX+10 VIT+23 AGI+1\nINT+40 MND+23 CHR+21\nMagic Accuracy+44 Magic Damage+52\nEvasion+33 Magic Evasion+53\n\"Magic Atk. Bonus\"+15\n\"Magic Def. Bonus\"+6\nHaste+4% \"Occult Acumen\"+11\nElemental magic casting time -6%\nSet: Increases Vitality,\nIntelligence, and Mind",
@@ -26389,7 +26391,7 @@
     },
     {
       "bag": "Inventory",
-      "bag_slot": 18,
+      "bag_slot": 20,
       "category": "Armor",
       "count": 1,
       "description": "DEF:70 HP+20 MP+20 STR+6\nDEX+6 VIT+19 AGI+26\nINT+37 MND+23 CHR+35\nMagic Accuracy+42 Magic Damage+46\nEvasion+60 Magic Evasion+86\n\"Magic Atk. Bonus\"+15\n\"Magic Def. Bonus\"+6 Haste+2%\nElemental magic casting time -6%\nConverts 11% of damage taken to MP\nSet: Increases Vitality,\nIntelligence, and Mind",
@@ -26433,7 +26435,7 @@
     },
     {
       "bag": "Inventory",
-      "bag_slot": 17,
+      "bag_slot": 18,
       "category": "Armor",
       "count": 1,
       "description": "DEF:88 HP+27 MP+26 STR+3\nDEX+23 VIT+34 AGI+2\nINT+40 MND+37 CHR+21\nMagic Accuracy+43 Magic Damage+49\nEvasion+19 Magic Evasion+48\n\"Magic Atk. Bonus\"+15\n\"Magic Def. Bonus\"+3\nHaste+4% Enmity-9\nElemental magic casting time -6%\nSet: Increases Vitality,\nIntelligence, and Mind",
@@ -26477,7 +26479,7 @@
     },
     {
       "bag": "Inventory",
-      "bag_slot": 20,
+      "bag_slot": 22,
       "category": "Armor",
       "count": 1,
       "description": "DEF:6 Magic Accuracy+6\nMagic Damage+12\nElemental magic casting time -3%\nSet: Increases Vitality,\nIntelligence, and Mind",
@@ -26506,7 +26508,7 @@
     },
     {
       "bag": "Inventory",
-      "bag_slot": 16,
+      "bag_slot": 17,
       "category": "Armor",
       "count": 1,
       "description": "DEF:129 HP+68 MP+53 STR+16\nDEX+19 VIT+30 AGI+16\nINT+54 MND+33 CHR+32\nMagic Accuracy+46 Magic Damage+58\nEvasion+38 Magic Evasion+69\n\"Magic Atk. Bonus\"+15\n\"Magic Def. Bonus\"+7\nHaste+2%\nElemental magic casting time -9%\nDamage taken-8%\nSet: Increases Vitality,\nIntelligence, and Mind",
@@ -26943,7 +26945,7 @@
     },
     {
       "bag": "Inventory",
-      "bag_slot": 22,
+      "bag_slot": 23,
       "category": "Weapon",
       "count": 1,
       "damage": 200,
@@ -40521,8 +40523,8 @@
     },
     {
       "augments": ["Path: A"],
-      "bag": "Inventory",
-      "bag_slot": 4,
+      "bag": "Wardrobe",
+      "bag_slot": 77,
       "category": "Weapon",
       "count": 1,
       "damage": 0,
@@ -42238,8 +42240,8 @@
     },
     {
       "augments": ["TP Bonus +1000"],
-      "bag": "Inventory",
-      "bag_slot": 6,
+      "bag": "Wardrobe",
+      "bag_slot": 44,
       "category": "Weapon",
       "count": 1,
       "damage": 65,
@@ -43211,6 +43213,33 @@
       "slots": ["Left Ring", "Right Ring"],
       "stack": 1,
       "type": 5
+    },
+    {
+      "bag": "Inventory",
+      "bag_slot": 73,
+      "category": "Weapon",
+      "count": 11,
+      "damage": 4643,
+      "delay": 2261,
+      "description": "Calls Flowerpot Merle.",
+      "exclusive": false,
+      "extdata": {
+        "type": "Equipment",
+        "value": "000000000000000000000000"
+      },
+      "flags": ["Equippable", "Obtainable from Goblin Box"],
+      "has_rank_table": false,
+      "id": 17894,
+      "jobs": ["BST"],
+      "level": 76,
+      "long_name": "jug of vermihumus",
+      "name": "Vermihumus",
+      "races": ["Hume ♂", "Hume ♀", "Elvaan ♂", "Elvaan ♀", "Tarutaru ♂", "Tarutaru ♀", "Mithra", "Galka"],
+      "rare": false,
+      "skill": "(N/A)",
+      "slots": ["Ammo"],
+      "stack": 12,
+      "type": 4
     },
     {
       "bag": "Sack",
@@ -44448,7 +44477,7 @@
       "extdata": {
         "activation_time": 1009792800,
         "charges_remaining": 1,
-        "next_use_time": 1798497036,
+        "next_use_time": 1798650723,
         "type": "Enchanted Equipment",
         "usable": false
       },
