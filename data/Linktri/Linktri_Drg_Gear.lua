@@ -36,20 +36,20 @@ function init_gear_sets()
 	sets.precast.JA.Jump = {ammo={ name="Coiste Bodhar", augments={'Path: A',}},
 		head="Peltast's Mezail +3",neck="Anu Torque",ear1="Sherida Earring",ear2={ name="Pel. Earring +1", augments={'System: 1 ID: 1676 Val: 0','Accuracy+14','Mag. Acc.+14','Crit.hit rate+5',}},
 		body="Vishap Mail +2",hands="Vis. Fng. Gaunt. +2",ring1="Hetairoi Ring",ring2="Chirich Ring +1",
-		back="Null Shawl",waist={ name="Sailfi Belt +1", augments={'Path: A',}},legs={ name="Gleti's Breeches", augments={'Path: A',}},feet="Vishap Greaves +1"}
+		back="Null Shawl",waist={ name="Sailfi Belt +1", augments={'Path: A',}},legs={ name="Gleti's Breeches", augments={'Path: A',}},feet="Vishap Greaves +2"} -- LINKTRI 2027-01-02: was Vishap Greaves +1 (+2: all Jumps Acc+20/Atk+24)
 		-- original: head="Peltast's Mezail +2", body/hands/feet=Gleti's (owned, swapped for Jump TP+35/TP+30/Attack+22%), ring2="Niqmaddu Ring" (not owned), back="Brigantia's Mantle" (not owned), legs="Pelt. Cuissots +2"
 	sets.precast.JA['Ancient Circle'] = {legs="Vishap Brais +2"} -- LINKTRI 2026-12-31: was Vishap Brais +1; original: legs="Pelt. Cuissots +2"
 	sets.precast.JA['High Jump'] = {ammo={ name="Coiste Bodhar", augments={'Path: A',}},
 		-- LINKTRI 2026-12-21: legs Gleti's Breeches (crit rate +7%, PDL+8%); was Pelt. Cuissots +3, whose +19% attack only applies to Spirit/Soul Jump
 		head="Peltast's Mezail +3",neck="Anu Torque",ear1="Sherida Earring",ear2={ name="Pel. Earring +1", augments={'System: 1 ID: 1676 Val: 0','Accuracy+14','Mag. Acc.+14','Crit.hit rate+5',}},
 		body="Vishap Mail +2",hands="Vis. Fng. Gaunt. +2",ring1="Hetairoi Ring",ring2="Chirich Ring +1",
-		back="Null Shawl",waist={ name="Sailfi Belt +1", augments={'Path: A',}},legs={ name="Gleti's Breeches", augments={'Path: A',}},feet="Vishap Greaves +1"}
+		back="Null Shawl",waist={ name="Sailfi Belt +1", augments={'Path: A',}},legs={ name="Gleti's Breeches", augments={'Path: A',}},feet="Vishap Greaves +2"} -- LINKTRI 2027-01-02: was Vishap Greaves +1 (+2: all Jumps Acc+20/Atk+24)
 		-- original: head="Peltast's Mezail +2", body/hands/feet=Gleti's (owned, swapped for Jump TP+35/TP+30/Attack+22%), ring2="Niqmaddu Ring" (not owned), back="Brigantia's Mantle" (not owned), legs="Pelt. Cuissots +2"
 	sets.precast.JA['Soul Jump'] = {ammo={ name="Coiste Bodhar", augments={'Path: A',}},
 		-- LINKTRI 2026-12-21: legs Gleti's Breeches (crit rate +7%, PDL+8%); was Pelt. Cuissots +3, whose +19% attack only applies to Spirit/Soul Jump
 		head="Peltast's Mezail +3",neck="Anu Torque",ear1="Sherida Earring",ear2={ name="Pel. Earring +1", augments={'System: 1 ID: 1676 Val: 0','Accuracy+14','Mag. Acc.+14','Crit.hit rate+5',}},
 		body="Vishap Mail +2",hands="Pel. Vambraces +3",ring1="Hetairoi Ring",ring2="Chirich Ring +1",
-		back="Null Shawl",waist={ name="Sailfi Belt +1", augments={'Path: A',}},legs="Pelt. Cuissots +3",feet="Vishap Greaves +1"}
+		back="Null Shawl",waist={ name="Sailfi Belt +1", augments={'Path: A',}},legs="Pelt. Cuissots +3",feet="Vishap Greaves +2"} -- LINKTRI 2027-01-02: was Vishap Greaves +1 (+2: all Jumps Acc+20/Atk+24)
 		-- original: head="Peltast's Mezail +2", body="Pelt. Plackart +2", hands="Pel. Vambraces +2", ring2="Niqmaddu Ring" (not owned), back="Brigantia's Mantle" (not owned), legs="Pelt. Cuissots +2", feet="Pelt. Schyn. +2"
 	sets.precast.JA['Spirit Jump'] = {ammo={ name="Coiste Bodhar", augments={'Path: A',}},
 		head="Peltast's Mezail +3",neck="Anu Torque",ear1="Sherida Earring",ear2={ name="Pel. Earring +1", augments={'System: 1 ID: 1676 Val: 0','Accuracy+14','Mag. Acc.+14','Crit.hit rate+5',}},
@@ -57,7 +57,7 @@ function init_gear_sets()
 		back="Null Shawl",waist={ name="Sailfi Belt +1", augments={'Path: A',}},legs="Pelt. Cuissots +3",feet="Pelt. Schyn. +3"}
 		-- original: head="Peltast's Mezail +2", body/hands=Gleti's (owned, swapped for Jump TP+35/TP+30), ring2="Niqmaddu Ring" (not owned), back="Brigantia's Mantle" (not owned), legs="Pelt. Cuissots +2", feet="Pelt. Schyn. +2"
 	sets.precast.JA['Super Jump'] = {}
-	sets.precast.JA['Spirit Link'] = {head="Vishap Armet +1",hands="Pel. Vambraces +3",feet="Ptero. Greaves +3"} -- LINKTRI: + Ptero. Greaves +3 (enhances Empathy) -- original: head="Peltast's Mezail +2" (Armet +1 Spirit Link+12, Vambraces +3 Spirit Link+16%)
+	sets.precast.JA['Spirit Link'] = {head="Vishap Armet +2",hands="Pel. Vambraces +3",feet="Ptero. Greaves +3"} -- LINKTRI 2027-01-02: was Vishap Armet +1 (+2: Spirit Link+14). LINKTRI: + Ptero. Greaves +3 (enhances Empathy) -- original: head="Peltast's Mezail +2" (Armet +1 Spirit Link+12, Vambraces +3 Spirit Link+16%)
 	sets.precast.JA['Call Wyvern'] = {body="Pelt. Plackart +3"} -- original: body="Pelt. Plackart +2"
 	sets.precast.JA['Deep Breathing'] = {head="Ptero. Armet +3"} -- LINKTRI: enhances Deep Breathing. original: head="Peltast's Mezail +3" (no Deep Breathing stat)
 	sets.precast.JA['Spirit Surge'] = {body="Ptero. Mail +3"} -- LINKTRI: enhances Spirit Surge. original: body="Pelt. Plackart +3"
